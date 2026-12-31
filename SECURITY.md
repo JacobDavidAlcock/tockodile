@@ -1,6 +1,6 @@
 # Security
 
-Please don't report a security problem in a public issue. Email hello@tockodile.com, or use **Report a vulnerability** on this repository's **Security** tab.
+Don't report a security problem in a public issue. Email hello@tockodile.com, or use **Report a vulnerability** on this repository's **Security** tab.
 
 Say what you found, how to reproduce it, and what someone could do with it. Test only on repositories and accounts that are yours.
 
