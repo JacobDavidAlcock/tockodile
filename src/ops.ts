@@ -200,9 +200,10 @@ export class Ops extends DurableObject<Env> {
   }
 
   async #post(event: OpsEvent): Promise<void> {
-    if (!this.env.OPS_WEBHOOK_URL) return;
+    const url = this.env.OPS_WEBHOOK_URL;
+    if (!url) return;
     const post = async () => {
-      const res = await fetch(this.env.OPS_WEBHOOK_URL, {
+      const res = await fetch(url, {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify(format(event)),
