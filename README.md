@@ -40,58 +40,99 @@ There are no user accounts to store. The session is an encrypted cookie that las
 
 ## Host your own copy
 
-You need Node.js and a Cloudflare account. Replace `YOUR_ADDRESS` below with the address you'll deploy to, such as `tockodile.YOUR_SUBDOMAIN.workers.dev`.
+You need Node.js 22 or later and a Cloudflare account. You don't need your own domain.
 
-1. Install the dependencies and log in to Cloudflare:
+1. Get the code, install the dependencies and log in to Cloudflare:
 
    ```sh
+   git clone https://github.com/JacobDavidAlcock/tockodile.git
+   cd tockodile
    npm install
    npx wrangler login
    ```
 
-2. [Create a GitHub App](https://github.com/settings/apps/new) with these settings:
+2. Choose your address. `YOUR_ADDRESS` below means this address, without `https://`.
+
+   - **On workers.dev:** it's `tockodile.YOUR_SUBDOMAIN.workers.dev`. Your subdomain is under **Workers & Pages** in the Cloudflare dashboard. In `wrangler.jsonc`, delete the `routes` line and set `workers_dev` to `true`.
+   - **On your own domain:** the domain must be on your Cloudflare account. In `wrangler.jsonc`, change `tockodile.com` in `routes` to your domain.
+
+   If you already have a Worker called `tockodile`, change `name` in `wrangler.jsonc`, or deploying will replace it. The name is also the first part of a workers.dev address.
+
+3. [Create a GitHub App](https://github.com/settings/apps/new) with these settings:
 
    | Setting | Value |
    |---|---|
-   | Callback URL | `https://YOUR_ADDRESS/auth/callback` |
+   | Homepage URL | `https://YOUR_ADDRESS` |
+   | Callback URL, which GitHub may call a redirect URI | `https://YOUR_ADDRESS/auth/callback` |
    | Setup URL | `https://YOUR_ADDRESS/app`, with **Redirect on update** ticked |
    | Webhook URL | `https://YOUR_ADDRESS/github/webhook` |
-   | Webhook secret | The output of `openssl rand -hex 32` |
+   | Webhook secret | The output of `openssl rand -hex 32`. Keep it for step 5 |
    | Repository permissions | **Actions**: Read and write |
-   | Account permissions | **Email addresses**: Read-only |
+   | Account permissions | **Email addresses**: Read-only. Leave it out if you won't send emails |
    | Subscribe to events | **Workflow run** |
    | Where can this App be installed? | **Any account**, if other people will use it |
 
    Leave **Request user authorization (OAuth) during installation** unticked. It turns off the Setup URL.
 
-3. In `wrangler.jsonc`, set these values from the App's settings page:
+4. In `wrangler.jsonc`, set these values. The first three are on the App's settings page:
 
    | Variable | Value |
    |---|---|
    | `GITHUB_APP_ID` | The App ID |
    | `GITHUB_CLIENT_ID` | The Client ID, which is different from the App ID |
    | `GITHUB_APP_SLUG` | The last part of the App's public URL, `github.com/apps/YOUR_SLUG` |
+   | `NOT_COUNTED` | `""`, or GitHub user IDs to leave out of your usage figures |
 
-4. On the same page, generate a private key and a client secret. Then store the secrets. For `SESSION_SECRET`, use a new output of `openssl rand -hex 32`. `OPS_WEBHOOK_URL` is a Discord webhook for your own monitoring channel. It receives sign-ups, uninstalls, GitHub Marketplace plan changes, new schedules, agent setups, where people heard about Tockodile, errors and a daily usage summary. `MARKETPLACE_WEBHOOK_SECRET` is another new output of `openssl rand -hex 32`. If you list the App on GitHub Marketplace, enter the same value on the listing's **Webhook** page, with the payload URL `https://YOUR_ADDRESS/github/marketplace` and the content type `application/json`. `RESEND_API_KEY` is a [Resend](https://resend.com/api-keys) key with sending access to your domain.
+5. Under **Credentials** in the App's settings, generate a client secret and a private key. Then store the secrets. For `SESSION_SECRET`, use a new output of `openssl rand -hex 32`. If Wrangler asks to create the Worker, say yes.
 
    ```sh
    npx wrangler secret put GITHUB_PRIVATE_KEY < path/to/private-key.pem
    npx wrangler secret put GITHUB_WEBHOOK_SECRET
-   npx wrangler secret put MARKETPLACE_WEBHOOK_SECRET
    npx wrangler secret put GITHUB_CLIENT_SECRET
    npx wrangler secret put SESSION_SECRET
-   npx wrangler secret put OPS_WEBHOOK_URL
-   npx wrangler secret put RESEND_API_KEY
    ```
 
-5. In `wrangler.jsonc` and `www/wrangler.jsonc`, set `routes` to your own domain. Then deploy the app, and the redirect from `www`:
+6. Replace our address with yours, so that links, share tags and the instructions for AI agents point to your copy. If you skip this, agents that read your copy's guide will set up jobs on tockodile.com instead.
+
+   ```sh
+   git grep -lz 'https://tockodile\.com' -- public src plugins server.json | xargs -0 perl -pi -e 's#https://tockodile\.com#https://YOUR_ADDRESS#g'
+   npm run skill
+   ```
+
+7. Deploy, then check that it's up:
 
    ```sh
    npm run deploy
-   npm run deploy:www
+   curl https://YOUR_ADDRESS/healthz
    ```
 
-6. If other people will use your copy, replace what's ours: `public/privacy.html`, `public/terms.html`, the name, the logo, and the people in `scripts/site-chrome.mjs`. The addresses in `src/email.ts` and `public/` point to tockodile.com. The licence also asks you to offer your users the source code, including your changes.
+   ```json
+   {"ok":true}
+   ```
+
+Next, [schedule a workflow](#schedule-a-workflow).
+
+### Turn on the optional parts
+
+Set these with `npx wrangler secret put NAME`. Tockodile works without them.
+
+| Secret | What it turns on |
+|---|---|
+| `OPS_WEBHOOK_URL` | Messages to your own Discord channel, through a Discord webhook: sign-ups, uninstalls, new schedules, agent setups, errors and usage totals |
+| `RESEND_API_KEY` | Emails, through a [Resend](https://resend.com/api-keys) key with sending access to your domain. Set the sender and reply address at the top of `src/email.ts` first |
+| `MARKETPLACE_WEBHOOK_SECRET` | Plan changes from a GitHub Marketplace listing. Use a new output of `openssl rand -hex 32`, and enter the same value on the listing's **Webhook** page, with the payload URL `https://YOUR_ADDRESS/github/marketplace` and the content type `application/json` |
+
+To send `www` to your own domain, change the domain in `www/index.js` and `www/wrangler.jsonc`, then run `npm run deploy:www`.
+
+### Before other people use your copy
+
+Replace what's ours:
+
+- the privacy policy and terms, in `public/privacy.html` and `public/terms.html`
+- the contact form in `public/contact.html`, which sends messages to us, and the address `hello@tockodile.com`
+- the name, the logo, and the people in `scripts/site-chrome.mjs`. Run `npm run site` after you change that file
+
+The licence also asks you to offer your users the source code, including your changes.
 
 ## Schedule a workflow
 

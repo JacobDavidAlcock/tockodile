@@ -211,7 +211,7 @@ async function listWorkflows(token: string, repo: string): Promise<string[]> {
 }
 
 /** The text of a webhook that GitHub signed with this secret, or the reply to send if it didn't. */
-async function signedBody(request: Request, secret: string): Promise<string | Response> {
+async function signedBody(request: Request, secret: string | undefined): Promise<string | Response> {
   if (Number(request.headers.get("content-length") ?? 0) > MAX_WEBHOOK_BYTES) return error(413, "Too big");
   const text = await request.text();
   const expected = secret && `sha256=${createHmac("sha256", secret).update(text).digest("hex")}`;
