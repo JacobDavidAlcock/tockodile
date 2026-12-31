@@ -1,5 +1,5 @@
 # Copies the skill, plugin and server.json to tockodile-agents when they change here.
-# It fails, and changes nothing, if someone has edited those files there. See "The agents repository" in README.md.
+# It fails, and changes nothing, if someone has edited those files there. See "Keep tockodile-agents in step" in CONTRIBUTING.md.
 name: Agents repository
 on:
   push:
