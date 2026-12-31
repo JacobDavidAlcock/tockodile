@@ -1,0 +1,11 @@
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#FBF6E6;color:#0D2A20;font:400 20px/1.5 Figtree,system-ui,sans-serif}
+main{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:var(--s3) 64px;align-items:center;padding:var(--s4) var(--site-edge)}
+h1{margin:0;font:400 clamp(40px,2rem + 3vw,68px)/1.05 Paytone,"Arial Black",system-ui,sans-serif;letter-spacing:-.012em;text-wrap:balance}
+p{margin:var(--s2) 0 0}
+main img{display:block;width:100%;max-width:360px;height:auto;max-height:min(64vh,340px);object-fit:contain}
+.btn{display:inline-flex;align-items:center;min-height:50px;margin-top:var(--s3);padding:8px 22px;border-radius:13px;background:#0F3B2C;color:#fff;border:0;font:700 1em/1.5 Figtree,system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#1F7A4D}
+main p a{color:inherit}
+main :focus-visible{outline:3px solid #1F7A4D;outline-offset:3px}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}main img{max-width:150px;order:-1}}

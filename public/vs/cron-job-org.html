@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Start GitHub Actions from cron-job.org, or use Tockodile?</title>
+<meta name="description" content="How to start a GitHub Actions workflow from cron-job.org, step by step, and how it compares with Tockodile on tokens, alerts, intervals and price.">
+<link rel="canonical" href="https://tockodile.com/vs/cron-job-org">
+<meta name="theme-color" content="#0F3B2C">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tockodile">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Start GitHub Actions from cron-job.org, or use Tockodile?">
+<meta property="og:description" content="How to start a GitHub Actions workflow from cron-job.org, step by step, and how it compares with Tockodile on tokens, alerts, intervals and price.">
+<meta property="og:url" content="https://tockodile.com/vs/cron-job-org">
+<meta property="og:image" content="https://tockodile.com/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tockodile: start GitHub Actions on time">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preload" href="/fonts/paytone-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/figtree-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/article.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Tockodile or cron-job.org?","description":"How to start a GitHub Actions workflow from cron-job.org, step by step, and how it compares with Tockodile on tokens, alerts, intervals and price.","url":"https://tockodile.com/vs/cron-job-org","mainEntityOfPage":"https://tockodile.com/vs/cron-job-org","image":"https://tockodile.com/share.png","datePublished":"2026-12-31","dateModified":"2026-12-31","inLanguage":"en-GB","author":{"@id":"https://tockodile.com/#org"},"publisher":{"@id":"https://tockodile.com/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tockodile.com/"},{"@type":"ListItem","position":2,"name":"Comparisons","item":"https://tockodile.com/vs"},{"@type":"ListItem","position":3,"name":"cron-job.org","item":"https://tockodile.com/vs/cron-job-org"}]},{"@type":"Organization","@id":"https://tockodile.com/#org","name":"Tockodile","url":"https://tockodile.com/","logo":"https://tockodile.com/favicon.svg","parentOrganization":{"@type":"Organization","name":"Turtledove Cyber","url":"https://turtledovecyber.com"}}]}</script>
+</head>
+<body>
+<!-- site-header -->
+<!-- Written by scripts/site-chrome.mjs. Don't edit it here. -->
+<header class="site-header">
+  <a class="site-skip" href="#site-content">Skip to content</a>
+  <a class="site-logo" href="/"><img src="/logo.svg" width="169" height="34" alt="Tockodile"></a>
+  <button class="site-menu" type="button" popovertarget="site-nav">Menu<span></span></button>
+  <nav class="site-nav" id="site-nav" aria-label="Main" popover>
+    <ul><li><a href="/#install">Set up</a></li><li><a href="/agents">AI agents</a></li><li><a href="/vs" aria-current="true">Compare</a></li><li><a href="/#pricing">Pricing</a></li></ul>
+    <a class="site-start" href="/start">Continue with GitHub</a>
+  </nav>
+  <span id="site-content" tabindex="-1"></span>
+</header>
+<!-- /site-header -->
+<main class="with-side">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/vs">Comparisons</a></nav>
+<article>
+<h1>Tockodile or cron-job.org?</h1>
+<p class="by">Published by Tockodile. Facts and links checked on <time datetime="2026-12-31">31 December 2026</time>. We make Tockodile, so we’re not neutral.</p>
+<p class="lead">cron-job.org is a free service that can call GitHub’s API on a schedule. Choose it if you also want to call other addresses, or run a job every minute. Choose Tockodile if you don’t want to look after a token, or want to hear when the workflow itself fails.</p>
+<table role="table"><thead role="rowgroup"><tr role="row"><td role="cell"></td><th scope="col" role="columnheader">cron-job.org</th><th scope="col" role="columnheader">Tockodile</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th scope="row" role="rowheader">What it does</th><td role="cell" data-l="cron-job.org">Sends any web request on a schedule</td><td role="cell" data-l="Tockodile">Starts GitHub Actions workflows</td></tr>
+<tr role="row"><th scope="row" role="rowheader">Access to GitHub</th><td role="cell" data-l="cron-job.org">A personal access token that you create and store there</td><td role="cell" data-l="Tockodile">A GitHub App. No token to create or renew</td></tr>
+<tr role="row"><th scope="row" role="rowheader">Shortest interval</th><td role="cell" data-l="cron-job.org"><a href="https://cron-job.org/en/faq/">1 minute</a></td><td role="cell" data-l="Tockodile">5 minutes</td></tr>
+<tr role="row"><th scope="row" role="rowheader">Timing</th><td role="cell" data-l="cron-job.org"><a href="https://cron-job.org/en/faq/">Not guaranteed</a></td><td role="cell" data-l="Tockodile">Not guaranteed</td></tr>
+<tr role="row"><th scope="row" role="rowheader">Alerts</th><td role="cell" data-l="cron-job.org"><a href="https://cron-job.org/en/">Email, webhook, Slack, Discord and others</a>, when the request fails</td><td role="cell" data-l="Tockodile">Slack or Discord, when the job doesn’t start or the run fails. Without either, an email to one person, at most once a day</td></tr>
+<tr role="row"><th scope="row" role="rowheader">Workflow inputs</th><td role="cell" data-l="cron-job.org">Yes, in the request body</td><td role="cell" data-l="Tockodile">No</td></tr>
+<tr role="row"><th scope="row" role="rowheader">Track record</th><td role="cell" data-l="cron-job.org"><a href="https://cron-job.org/en/">Over 15 years</a></td><td role="cell" data-l="Tockodile">New</td></tr>
+<tr role="row"><th scope="row" role="rowheader">Source code</th><td role="cell" data-l="cron-job.org"><a href="https://cron-job.org/en/">Open, under the GPL</a></td><td role="cell" data-l="Tockodile"><a href="https://github.com/JacobDavidAlcock/tockodile">Open, under the AGPL-3.0</a></td></tr>
+<tr role="row"><th scope="row" role="rowheader">Price</th><td role="cell" data-l="cron-job.org"><a href="https://cron-job.org/en/">Free, paid for by donations</a></td><td role="cell" data-l="Tockodile">Free for now. Team pricing comes later</td></tr>
+</tbody></table>
+
+<h2>When cron-job.org is the better choice</h2>
+<ul>
+<li>You want one place for all your scheduled requests, not just GitHub.</li>
+<li>You need a job more often than every 5 minutes.</li>
+<li>You need to send different inputs at different times.</li>
+<li>You prefer a service with a long history.</li>
+</ul>
+
+<h2>Set it up</h2>
+<ol>
+<li>Add <code>workflow_dispatch</code> to the workflow on the default branch, and remove <code>schedule</code>:
+<pre tabindex="0"><code>on:
+  workflow_dispatch:</code></pre></li>
+<li>Create a <a href="https://github.com/settings/personal-access-tokens/new">fine-grained personal access token</a>. Limit it to the one repository, and give it one repository permission: <b>Actions</b>, read and write.</li>
+<li>In cron-job.org, create a job with this address:
+<pre tabindex="0"><code>https://api.github.com/repos/OWNER/REPO/actions/workflows/nightly.yml/dispatches</code></pre></li>
+<li>Set the method to <code>POST</code>, and add these headers:
+<pre tabindex="0"><code>Accept: application/vnd.github+json
+Authorization: Bearer YOUR_TOKEN
+Content-Type: application/json
+X-GitHub-Api-Version: 2026-03-10</code></pre></li>
+<li>Set the request body, with the branch to run:
+<pre tabindex="0"><code>{"ref":"main"}</code></pre></li>
+<li>Set the time and timezone, then do a test run. GitHub should answer <code>200</code>, and a new run should appear in the <b>Actions</b> tab.</li>
+<li>Turn on the notification for failed requests. That’s how you’ll find out that the token has expired.</li>
+</ol>
+<p class="note">The request comes from <a href="https://docs.github.com/en/rest/actions/workflows#create-a-workflow-dispatch-event">GitHub’s API docs</a>. <a href="https://zenn.dev/ytkdm/articles/github-actions-cron-unreliable">This write-up in Japanese</a> describes the same setup working for its author.</p>
+
+<h2>What to watch for</h2>
+<ul>
+<li><b>The token can expire.</b> Then every request fails until you replace it. Put the date in your calendar.</li>
+<li><b>Repeated failures turn the job off.</b> cron-job.org can disable a job that fails more than 25 times in a row (<a href="https://cron-job.org/en/faq/">FAQ</a>).</li>
+<li><b>“Successful” means GitHub accepted the request.</b> cron-job.org sees GitHub’s answer, not the run. If the workflow fails a minute later, you need <a href="/blog/github-actions-missed-run-alerts">a separate alert</a>.</li>
+<li><b>The token is held by someone else.</b> Anyone who gets it can start, cancel and delete runs in that repository. Never use a token with wider access.</li>
+</ul>
+
+<h2>How Tockodile differs</h2>
+<p>It’s a GitHub App, so GitHub gives it short-lived tokens and you don’t handle any. If GitHub is down, it retries for about half an hour, and checks first whether the run has already started. Then it watches the run, and messages you if it fails.</p>
+<p>In a small test on 31 December 2026, a handful of jobs were created on GitHub 1 to 2 seconds after they were due. That’s too few to promise anything, and <a href="/terms">our terms</a> don’t guarantee a start time.</p>
+</article>
+<div class="side">
+<aside class="cta">
+<h2>Try Tockodile</h2>
+<p>It starts your workflows at the minute you set, and messages Slack or Discord if one doesn’t start or fails. It’s free for your own projects.</p>
+<p><a class="btn" href="/start">Continue with GitHub</a></p>
+</aside>
+<section class="next">
+<h2>Read next</h2>
+<ul>
+<li><a href="/blog/github-actions-missed-run-alerts">Alerts for failed and missed runs</a></li>
+<li><a href="/vs/cloudflare-worker">Compare: Your own Cloudflare Worker</a></li>
+<li><a href="/vs/actions-cron">Compare: Actions Cron (gha-cron)</a></li>
+<li><a href="/vs/exectly">Compare: Exectly</a></li>
+<li><a href="/blog/trigger-github-actions-workflow-api">Start a workflow from the API</a></li>
+<li><a href="/vs/github-schedule">Compare: GitHub’s own schedule</a></li>
+</ul>
+</section>
+</div>
+</main>
+<!-- site-footer -->
+<!-- Written by scripts/site-chrome.mjs. Don't edit it here. -->
+<footer class="site-footer">
+  <div class="site-footer-top">
+    <div class="site-email"><p>Questions?</p><a href="mailto:hello@tockodile.com">hello@tockodile.com</a></div>
+    <nav aria-label="Product"><h2>Product</h2><ul><li><a href="/start">Continue with GitHub</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/#down">If GitHub is down</a></li><li><a href="/app">Your jobs</a></li></ul></nav>
+    <nav aria-label="Help"><h2>Help</h2><ul><li><a href="/#install">Set up</a></li><li><a href="/agents">AI agents</a></li><li><a href="/when-to-use">When to use it</a></li><li><a href="/contact">Contact</a></li></ul></nav>
+    <nav aria-label="Compare"><h2>Compare</h2><ul><li><a href="/vs/github-schedule">GitHub’s own schedule</a></li><li><a href="/vs/cron-job-org" aria-current="page">cron-job.org</a></li><li><a href="/vs/cloudflare-worker">Cloudflare Worker</a></li><li><a href="/vs/actions-cron">Actions Cron</a></li><li><a href="/vs/exectly">Exectly</a></li><li><a href="/vs" aria-current="true">Compare them all</a></li></ul></nav>
+    <nav aria-label="Guides"><h2>Guides</h2><ul><li><a href="/blog/github-actions-cron-delayed">Jobs that start late</a></li><li><a href="/blog/github-actions-schedule-not-running">Jobs that don’t run</a></li><li><a href="/blog/scheduled-workflow-disabled-60-days">Turned off after 60 days</a></li><li><a href="/blog/github-actions-cron-timezone">Set the timezone</a></li><li><a href="/blog/github-actions-missed-run-alerts">Get told about missed runs</a></li><li><a href="/blog/trigger-github-actions-workflow-api">Start a workflow by API</a></li><li><a href="/blog/workflow-dispatch-api-errors">Fix API errors</a></li><li><a href="/blog/keepalive-workflow-alternatives">Replace a keepalive action</a></li><li><a href="/blog">All guides</a></li></ul></nav>
+    <section class="site-built" aria-label="Who makes Tockodile">
+      <p>Built by <a href="https://turtledovecyber.com">Turtledove Cyber</a>, a cyber security company in Sheffield, UK.</p>
+      <ul><li><a href="https://github.com/JacobDavidAlcock"><img src="/team/jacob.jpg" width="40" height="40" alt="" loading="lazy"><span><b>Jacob</b> Builds Tockodile</span></a></li><li><a href="https://turtledovecyber.com/about/"><img src="/team/savva.jpg" width="40" height="40" alt="" loading="lazy"><span><b>Savva</b> Director, Turtledove Cyber</span></a></li></ul>
+    </section>
+  </div>
+  <img class="site-asleep" src="/asleep.svg" width="252" height="68" alt="" loading="lazy">
+  <div class="site-water"><nav aria-label="Legal"><ul><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></nav><p>We also make <a href="https://sendm8.com">sendm8</a>.</p></div>
+</footer>
+<!-- /site-footer -->
+</body>
+</html>

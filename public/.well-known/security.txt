@@ -1,0 +1,4 @@
+Contact: mailto:hello@tockodile.com
+Expires: 2027-12-30T00:00:00.000Z
+Preferred-Languages: en
+Canonical: https://tockodile.com/.well-known/security.txt

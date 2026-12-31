@@ -1,0 +1,46 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "tockodile",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-29",
+  "compatibility_flags": ["nodejs_compat"],
+  // The Worker answers these pages, so it can count visits and give agents Markdown. Keep in step with src/markdown.ts.
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/", "/agents", "/when-to-use", "/blog", "/blog/*", "/vs", "/vs/*", "/contact", "/privacy", "/terms"] },
+  // Only on our own domain. www/ sends www.tockodile.com here.
+  "routes": [{ "pattern": "tockodile.com", "custom_domain": true }],
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": { "enabled": true },
+  "durable_objects": {
+    "bindings": [
+      { "name": "REPO", "class_name": "Repo" },
+      { "name": "OPS", "class_name": "Ops" },
+      { "name": "SETUP", "class_name": "Setup" },
+      { "name": "MAIL", "class_name": "Mail" },
+      { "name": "STATS", "class_name": "Stats" }
+    ]
+  },
+  "migrations": [
+    { "tag": "v1", "new_sqlite_classes": ["Repo", "Ops", "Setup"] },
+    { "tag": "v2", "new_sqlite_classes": ["Mail"] },
+    { "tag": "v3", "new_sqlite_classes": ["Stats"] }
+  ],
+  // Per IP address. The namespace_id values only need to be different from each other.
+  "ratelimits": [
+    { "name": "SETUP_LIMIT", "namespace_id": "8101", "simple": { "limit": 5, "period": 60 } },
+    { "name": "AGENT_LIMIT", "namespace_id": "8102", "simple": { "limit": 120, "period": 60 } },
+    // This one is per signed-in person.
+    { "name": "USER_LIMIT", "namespace_id": "8103", "simple": { "limit": 180, "period": 60 } }
+  ],
+  // Fill these in from your GitHub App's settings page.
+  "vars": {
+    "GITHUB_APP_ID": "6483604",
+    "GITHUB_APP_SLUG": "tockodile",
+    "GITHUB_CLIENT_ID": "Iv23liny7OknATlccshs",
+    // GitHub IDs to leave out of our figures: us, and anyone who objects. Separate them with commas. Deploying deletes what we had on them.
+    "NOT_COUNTED": "81445455"
+  },
+  "secrets": {
+    "required": ["GITHUB_PRIVATE_KEY", "GITHUB_WEBHOOK_SECRET", "MARKETPLACE_WEBHOOK_SECRET", "GITHUB_CLIENT_SECRET", "SESSION_SECRET", "OPS_WEBHOOK_URL", "RESEND_API_KEY"]
+  }
+}

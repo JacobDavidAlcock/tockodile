@@ -1,0 +1,62 @@
+/* The blog and comparison pages. */
+@font-face{font-family:Paytone;src:url(/fonts/paytone-one-latin.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Figtree;src:url(/fonts/figtree-latin-var.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:light;--swamp:#0F3B2C;--lime:#A9DC4F;--croc:#1F7A4D;--ink:#0D2A20;--cream:#FBF6E6;--line:#E4DCC0;--display:Paytone,"Arial Black",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 18px/1.6 Figtree,system-ui,sans-serif}
+main{padding:var(--s1) var(--site-edge) var(--s5);overflow-wrap:break-word}
+/* Lines of text stop at about 80 characters. Tables and code can be wider. */
+main :is(p,ul,ol){max-width:37em}
+main :is(h1,h2,h3){font-family:var(--display);font-weight:400;letter-spacing:-.012em;line-height:1.12;text-wrap:balance;margin:0}
+main h1{font-size:clamp(32px,1.5rem + 2.2vw,52px)}
+main h2{font-size:clamp(24px,1.25rem + .7vw,30px);margin-top:var(--s4);scroll-margin-top:var(--s3)}
+main h3{font-size:21px;margin-top:24px}
+main :is(p,ul,ol){margin:var(--s2) 0 0}
+main :is(h2,h3)+:is(p,ul,ol){margin-top:var(--s1)}
+main :is(ul,ol){padding-left:1.25em}
+main li{margin-top:8px}
+main li::marker{color:var(--croc)}
+main a{color:inherit;text-underline-offset:.18em}
+main a:hover{text-decoration-thickness:.14em}
+main :focus-visible{outline:3px solid var(--croc);outline-offset:3px;border-radius:6px}
+.crumbs{margin-bottom:var(--s1);font-size:16px;font-weight:600}
+.crumbs a{display:inline-block;padding:10px 0}
+main .by,main .note{max-width:41em;font-size:16px;color:#3D564B}
+main .lead{font-size:clamp(19px,1.1rem + .4vw,22px);line-height:1.5}
+main code{font:.88em ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+main pre{margin:var(--s2) 0 0;padding:14px 18px;overflow-x:auto;border-radius:12px;background:var(--swamp);color:#fff;line-height:1.55;tab-size:2}
+main pre code{font-size:15px;overflow-wrap:normal}
+main table{width:100%;margin-top:var(--s3);border-collapse:collapse;font-size:17px;line-height:1.45}
+main :is(th,td){text-align:left;vertical-align:top;padding:9px 18px 9px 0;border-top:2px solid var(--line)}
+main thead :is(th,td){border:0}
+main tbody th{width:25%;font-weight:700}
+.cta{margin-top:var(--s4);padding:var(--s3);border-radius:16px;background:var(--swamp);color:#fff}
+.cta h2{margin:0}
+.cta .btn{display:inline-block;padding:11px 20px;border-radius:10px;background:var(--lime);color:var(--ink);font-weight:700;text-decoration:none}
+.cta :focus-visible{outline-color:#fff}
+main .list{max-width:none;margin-top:var(--s3);padding:0;list-style:none}
+.list li{margin:0;padding:var(--s2) 0;border-top:2px solid var(--line)}
+.list h2{margin:0;font-size:24px}
+main .list p{margin-top:4px}
+/* On a wide screen, "Try Tockodile" and "Read next" stay beside the article. */
+@media(min-width:62rem){
+  .with-side{display:grid;grid-template-columns:minmax(0,1fr) clamp(290px,30vw,420px);gap:0 56px;align-items:start}
+  .with-side .crumbs{grid-column:1/-1}
+  .side .cta{margin-top:0}
+  .guides .list li{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--s4);align-items:baseline}
+  .guides .list p{max-width:none;margin:0}
+  .options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,auto) 1fr;gap:0 56px;align-items:start}
+  .options>:is(.crumbs,h1,.lead){grid-column:1/-1}
+  .options>.list{grid-row:4/span 3}
+  .options>.list~*{grid-column:2}
+}
+@media(min-width:62rem) and (min-height:640px){.side{position:sticky;top:var(--s3)}}
+@media(max-width:600px){
+  body{font-size:17px}
+  main thead{display:none}
+  main :is(table,tbody){display:block}
+  main tr{display:block;padding:var(--s2) 0;border-top:2px solid var(--line)}
+  main tbody :is(th,td){display:block;width:auto;padding:0;border:0}
+  main tbody td{margin-top:2px}
+  main td[data-l]::before{content:attr(data-l) ": ";font-weight:600;color:var(--croc)}
+}

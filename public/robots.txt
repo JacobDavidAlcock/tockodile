@@ -1,0 +1,8 @@
+# Search engines and AI crawlers are welcome.
+# For AI agents: https://tockodile.com/agents and https://tockodile.com/llms.txt
+User-agent: *
+Allow: /
+Disallow: /auth/
+Disallow: /github/
+
+Sitemap: https://tockodile.com/sitemap.xml

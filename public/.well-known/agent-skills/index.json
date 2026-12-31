@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "schedule-github-actions",
+      "type": "skill-md",
+      "description": "Fix GitHub Actions cron schedules that run late, get skipped or fail without anyone noticing, using Tockodile, a GitHub App that starts workflows at a set minute and sends Slack or Discord alerts. Use when a workflow's schedule trigger is late or unreliable, when someone wants a GitHub Actions workflow started at a set time or wants to be told if it doesn't run, or when they mention Tockodile.",
+      "url": "/.well-known/agent-skills/schedule-github-actions/SKILL.md",
+      "digest": "sha256:186012f720994f3a6b2b3f1c367d8d66052e46353eee4933be8e3083466cdbf3"
+    }
+  ]
+}

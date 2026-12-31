@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Approve a setup: Tockodile</title>
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' role='img' aria-label='Tockodile'%3E%3Crect width='32' height='32' rx='7' fill='%230F3B2C'/%3E%3Cpath fill='%23A9DC4F' d='M2.500 27.500V12h14c4 0 5 3.500 8.500 3.500 3 0 4.500 2 4.500 4.500v3.500c0 2.500-1.500 4-4 4z'/%3E%3Ccircle cx='11' cy='12' r='8.500' fill='%23A9DC4F'/%3E%3Ccircle cx='11' cy='12' r='5.600' fill='%23fff'/%3E%3Cpath fill='none' stroke='%230F3B2C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M11 8.900V12l2.300 1.500'/%3E%3Cpath fill='none' stroke='%230F3B2C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M29.500 20.500h-1.500l-3 3.300-3-3.300-3 3.300-3-3.300'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/paytone-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/figtree-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/app.css">
+<script src="/page.js" defer></script>
+<script src="/setup.js" defer></script>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<!-- site-header -->
+<!-- Written by scripts/site-chrome.mjs. Don't edit it here. -->
+<header class="site-header">
+  <a class="site-skip" href="#site-content">Skip to content</a>
+  <a class="site-logo" href="/"><img src="/logo.svg" width="169" height="34" alt="Tockodile"></a>
+  <form class="site-account" method="post" action="/logout" id="who" hidden><span id="login"></span><button>Sign out</button></form>
+  <a class="site-start" id="headerStart" href="/start" hidden>Continue with GitHub</a>
+  <span id="site-content" tabindex="-1"></span>
+</header>
+<!-- /site-header -->
+<main class="narrow">
+  <div id="loading" aria-hidden="true">
+    <i class="sk-title"></i><i class="sk-line"></i>
+    <div class="panel sk-check"><i></i><i class="sk-code"></i><i></i><i></i></div>
+    <div class="sk-pair"><div><i class="sk-line"></i><i class="sk-row"></i></div><div class="panel"><i></i><i></i><i></i></div></div>
+  </div>
+  <p id="status" class="sr" role="status">Loading the setup…</p>
+
+  <div id="detail" hidden>
+    <h1>Let an agent set up these jobs?</h1>
+    <p class="lead">On <b id="repo"></b></p>
+
+    <section class="panel" id="check">
+      <h2>Did your agent give you this code?</h2>
+      <p id="code"></p>
+      <p>Only approve if you asked an AI agent to set up Tockodile and it gave you this code. If someone sent you this link, or the code is different, reject it.</p>
+      <p>The agent calls itself <b id="client"></b>. We can’t check that.</p>
+    </section>
+
+    <section class="panel" id="install" hidden>
+      <h2>Choose this repository on GitHub first</h2>
+      <p>Tockodile can’t see it yet, or you can’t write to it. If it’s yours, GitHub will ask where to install Tockodile. You’ll come back here to approve.</p>
+      <p class="actions"><a class="btn" id="installLink" href="/install">Choose repositories</a><button class="plain" type="button" id="again">Check again</button></p>
+    </section>
+
+    <form id="approve" hidden>
+      <section>
+        <h2>What gets set up</h2>
+        <ul id="schedules"></ul>
+      </section>
+      <section class="panel">
+        <h2>Alerts</h2>
+        <p id="alertsNow"></p>
+        <label><span id="urlLabel"></span><input id="url" type="url" placeholder="https://hooks.slack.com/services/…" autocomplete="off" spellcheck="false"></label>
+        <p class="help">Make one in <a href="https://api.slack.com/messaging/webhooks" target="_blank" rel="noopener">Slack</a>, or in Discord under <b>Server settings</b>, <b>Integrations</b>. We’ll send a test message to it.</p>
+      </section>
+      <section class="panel">
+        <h2>What the agent can do</h2>
+        <p>It gets a key to see, add, change and delete jobs in this repository, without asking again. It can’t see or change where alerts go. Revoke the key at any time from <a href="/app">your jobs</a>.</p>
+      </section>
+      <label class="tick"><input type="checkbox" id="sure" required><span>I asked an agent for this, and it gave me the code <b id="codeAgain"></b></span></label>
+      <button class="btn" id="yes">Approve</button>
+      <p class="help">By approving, you agree to the <a href="/terms" target="_blank">terms</a>. The <a href="/privacy" target="_blank">privacy policy</a> says what we store.</p>
+    </form>
+
+    <button class="plain" type="button" id="no">Reject</button>
+    <p class="result" id="result" role="status"></p>
+  </div>
+
+  <section id="done" hidden>
+    <h1 id="doneTitle" tabindex="-1"></h1>
+    <p id="doneText"></p>
+    <ul id="results"></ul>
+    <a class="btn" id="toApp" href="/app">See your jobs</a>
+    <section class="panel" id="heard" hidden>
+      <form id="heardForm">
+        <h2>Where did you hear about us?</h2>
+        <p class="help">You don’t have to answer. We only ask once.</p>
+        <div class="chips">
+          <button type="button" class="chip" data-from="ai">AI assistant or agent</button>
+          <button type="button" class="chip" data-from="search">Search</button>
+          <button type="button" class="chip" data-from="github">GitHub</button>
+          <button type="button" class="chip" data-from="friend">Friend or colleague</button>
+          <button type="button" class="chip" data-from="social">Social media</button>
+          <button type="button" class="chip" data-from="other">Somewhere else</button>
+          <button type="button" class="plain" data-from="skipped">Skip</button>
+        </div>
+        <div id="heardOther" class="inline" hidden>
+          <label>Where?<input id="heardWords" maxlength="100" autocomplete="off"></label>
+          <button class="btn">Send</button>
+        </div>
+      </form>
+      <p id="heardThanks" class="result" tabindex="-1" hidden></p>
+    </section>
+  </section>
+</main>
+<!-- site-footer -->
+<!-- Written by scripts/site-chrome.mjs. Don't edit it here. -->
+<footer class="site-footer site-footer-short">
+  <img class="site-asleep" src="/asleep.svg" width="252" height="68" alt="" loading="lazy">
+  <div class="site-water"><nav aria-label="Help and legal"><ul><li><a href="/contact">Contact</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></nav></div>
+</footer>
+<!-- /site-footer -->
+</body>
+</html>

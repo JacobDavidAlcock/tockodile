@@ -1,0 +1,36 @@
+# Copies the skill, plugin and server.json to tockodile-agents when they change here.
+# It fails, and changes nothing, if someone has edited those files there. See "The agents repository" in README.md.
+name: Agents repository
+on:
+  push:
+    branches: [main]
+    paths: [.claude-plugin/**, plugins/**, server.json, scripts/public-repo.mjs, .github/workflows/public-repo.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: public-repo
+jobs:
+  copy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: JacobDavidAlcock/tockodile-agents
+          # A deploy key that can only write to that repository.
+          ssh-key: ${{ secrets.PUBLIC_REPO_KEY }}
+          path: public-repo
+      - run: node scripts/public-repo.mjs push public-repo
+      - name: Commit and push, if anything changed
+        working-directory: public-repo
+        run: |
+          git add -A
+          git diff --cached --quiet && exit 0
+          git config user.name "Tockodile"
+          git config user.email "hello@tockodile.com"
+          git commit -m "Update the shared files"
+          git push

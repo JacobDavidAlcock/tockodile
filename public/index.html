@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tockodile: start GitHub Actions on time</title>
+<meta name="description" content="Tockodile is a GitHub App that starts your scheduled workflows at the minute you set, and messages you if one doesn't start or fails. Free for your own projects.">
+<meta name="theme-color" content="#0F3B2C">
+<link rel="canonical" href="https://tockodile.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tockodile">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Tockodile: start GitHub Actions on time">
+<meta property="og:description" content="Tockodile is a GitHub App that starts your scheduled workflows at the minute you set, and messages you if one doesn't start or fails. Free for your own projects.">
+<meta property="og:url" content="https://tockodile.com/">
+<meta property="og:image" content="https://tockodile.com/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tockodile: start GitHub Actions on time">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://tockodile.com/#site","name":"Tockodile","url":"https://tockodile.com/","inLanguage":"en-GB","publisher":{"@id":"https://tockodile.com/#org"}},{"@type":"Organization","@id":"https://tockodile.com/#org","name":"Tockodile","url":"https://tockodile.com/","logo":"https://tockodile.com/favicon.svg","parentOrganization":{"@type":"Organization","name":"Turtledove Cyber","url":"https://turtledovecyber.com"}},{"@type":"SoftwareApplication","name":"Tockodile","url":"https://tockodile.com/","description":"A GitHub App that starts scheduled GitHub Actions workflows at the minute you set, and messages Slack or Discord if one doesn't start or fails.","applicationCategory":"DeveloperApplication","operatingSystem":"Web","publisher":{"@id":"https://tockodile.com/#org"},"offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"}}]}</script>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preload" href="/fonts/paytone-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/figtree-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Paytone;src:url(fonts/paytone-one-latin.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Figtree;src:url(fonts/figtree-latin-var.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:light;
+  --swamp:#0F3B2C;--lime:#A9DC4F;--white:#fff;--croc:#1F7A4D;--ink:#0D2A20;--cream:#FBF6E6;--missed:#B23A1E;
+  --u:max(1.9px,min(2.7px + .18vw,(100vh - 410px)/105));--u:max(1.9px,min(2.7px + .18vw,(100svh - 410px)/105));
+  --line:calc(var(--u)*23);--fg:calc(var(--u)*82);
+  --display:Paytone,"Arial Black",system-ui,sans-serif;
+  --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--swamp);color:var(--ink);font:400 clamp(18px,1.05rem + .25vw,21px)/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul,dl,dd,figure,pre{margin:0;padding:0}ol,ul{list-style:none}
+h1,h2,h3,.say{font-family:var(--display);font-weight:400;letter-spacing:-.012em;text-wrap:balance}
+h1{font-size:clamp(46px,min(2.3rem + 4.4vw,12svh),112px);line-height:.98}
+h2{font-size:clamp(33px,1.5rem + 2vw,60px);line-height:1.04}
+h3{font-size:clamp(23px,1.15rem + .7vw,30px);line-height:1.15}
+p{text-wrap:pretty}
+a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:.09em}a:hover{text-decoration-thickness:.16em}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;min-height:56px;padding:10px 26px;border-radius:14px;font-weight:700;font-size:19px;text-decoration:none;background:var(--lime);color:var(--ink);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(1px)}
+.btn:focus-visible{outline-color:currentColor;border-radius:14px}
+.band{padding:var(--s5) var(--site-edge)}
+
+/* Hero: one scene, which scrolls away with the page */
+.night{position:relative;background:var(--swamp);color:var(--white);overflow:hidden;min-height:84vh;min-height:84svh}
+.stars{position:absolute;inset:0 0 auto;width:100%;height:1500px;fill:#CFE3C0;opacity:.75}
+.hero{position:relative;z-index:1;padding:clamp(12px,2.5svh,32px) var(--site-edge) calc(var(--u)*51)}
+.hero h1{max-width:9em}
+.lede{max-width:29em;text-wrap:balance;font-size:1.14em;margin-top:var(--s3)}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2) 22px;margin-top:var(--s3);font-weight:600}.acts span{max-width:20em}
+.agree{margin-top:var(--s2);font-size:16px}
+.fg{position:absolute;inset:auto 0 0;height:var(--fg);pointer-events:none;
+  --far:#0B3225;--near:#08281D;--tree:#0A2E22;--water:#175841;--lip:#124A36;--streak:#23704F;--skin:var(--lime);--back:#8CC43F;--refl:#3B8A4C;--mouth:#0B3225;--tongue:#1F7A4D;--reed:#061E15;--reed2:#1F7A4D;--moon:#FBF6E6;--mrefl:#9DBF9C;--pad:#1F7A4D}
+.fg>*{position:absolute}.fg svg{overflow:visible}
+.moon{width:calc(var(--u)*74);aspect-ratio:1;border-radius:50%;background:var(--moon);right:calc(6vw + var(--u)*4);bottom:calc(var(--line) - var(--u)*2)}
+.far,.near{left:0;width:100%;bottom:calc(var(--line) - 1px)}
+.far{height:calc(var(--u)*34);fill:var(--far)}.near{height:calc(var(--u)*31);fill:var(--near)}
+.big-tree{right:-70px;bottom:calc(var(--line) - 4px);height:min(76svh,700px);fill:var(--tree)}
+.water{inset:auto 0 0;height:var(--line);background:var(--water)}.water svg{width:100%;height:100%;fill:var(--streak)}
+.glint{right:calc(6vw + var(--u)*4);bottom:0;width:calc(var(--u)*74);height:var(--line);fill:var(--mrefl)}
+.croc{right:3vw;bottom:0;width:calc(var(--u)*260);height:calc(var(--u)*141);clip-path:inset(-60% -20% 0)}
+.reeds{bottom:0;clip-path:inset(-20% -40% 0);height:calc(var(--u)*52);fill:var(--reed)}
+.rl{left:-10px}.rr{right:-14px;height:calc(var(--u)*34);transform:scaleX(-1)}
+.skin{fill:var(--skin)}.fg .back{fill:var(--back);stroke:var(--back)}.fg path.back{stroke:none}.refl{fill:var(--refl)}
+.lip{fill:var(--water)}
+
+/* Late */
+.late{background:var(--lime)}
+.late .top{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:var(--s2) 56px;align-items:end}
+.race{margin-top:var(--s4);display:grid;gap:var(--s2)}
+.race>div{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:var(--s1) var(--s3);align-items:center}
+.track{position:relative;height:clamp(64px,5.4vw,80px)}
+.dot,.bar{position:absolute;inset-block:0;left:0;display:flex;align-items:center;font-family:var(--display);font-size:clamp(28px,1rem + 2vw,48px);line-height:1;white-space:nowrap}
+.dot{background:var(--white);border-radius:18px;padding-inline:.5em}
+.bar{right:0;background:var(--swamp);color:var(--white);border-radius:18px;padding-inline:.5em;justify-content:space-between}
+.src{margin-top:var(--s3);max-width:46em}
+
+/* Down */
+.down{background:var(--swamp);color:var(--white)}
+.down .top{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:var(--s2) 56px;align-items:end}
+.night-log{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr) minmax(0,4fr);margin-top:var(--s4)}
+.night-log li{position:relative;padding:var(--s4) clamp(20px,2.6vw,40px) 0 0}
+.night-log li::before{content:"";position:absolute;left:0;right:0;top:7px;height:6px;background:var(--croc)}
+.night-log li:last-child::before{background:var(--lime)}
+.night-log li::after{content:"";position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--white)}
+.night-log li:last-child::after{background:var(--lime)}
+.night-log li:last-child{padding-right:0}
+.night-log h3 time{display:block;font-size:clamp(40px,1.5rem + 2vw,60px);line-height:1;margin-bottom:6px}
+.night-log li>p{margin-top:4px;max-width:22em}
+.night-log .msg{margin-top:var(--s2)}
+.msg{display:grid;grid-template-columns:46px 1fr;grid-template-rows:auto 1fr;gap:2px 14px;padding:14px 18px;background:var(--white);color:var(--ink);border-radius:18px 18px 18px 4px;font-size:18px;line-height:1.42}
+.msg svg{grid-row:1/3;width:46px;height:46px;border-radius:11px}
+.msg time{font-weight:500;color:#47604F;margin-left:6px;font-size:15px}
+.msg p{overflow-wrap:anywhere}.msg u{color:#17633D;text-underline-offset:.16em}
+.also{margin-top:var(--s3)}
+.quiet{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:var(--s3) 56px;align-items:center;margin-top:var(--s4)}
+.quiet p{max-width:34em}.quiet b{display:block;margin-bottom:8px;font:400 clamp(25px,1.2rem + 1.2vw,40px)/1.1 var(--display);letter-spacing:-.012em}
+.quiet img,.steps img{display:block;width:100%;height:auto}.quiet img{max-width:420px;justify-self:end}
+
+/* Facts and price */
+.facts{background:var(--cream)}
+.facts .wide{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:var(--s4) 56px;align-items:center}
+.facts dl{display:grid;gap:clamp(20px,2vw,28px)}
+.facts dt{font-family:var(--display);font-size:clamp(25px,1.2rem + 1.2vw,40px);line-height:1.1;letter-spacing:-.012em}
+.facts dd{margin-top:4px;max-width:34em;text-wrap:balance}
+.price{background:var(--croc);color:var(--white);clip-path:polygon(18% 0,82% 0,100% 15%,100% 100%,0 100%,0 15%);padding:28px clamp(24px,2.6vw,36px) 28px;border-radius:0 0 24px 24px}
+.price::before{content:"";display:block;width:34px;height:34px;border-radius:50%;background:var(--cream);margin:0 auto var(--s3)}
+.price .say{font-size:clamp(60px,3rem + 2.6vw,88px);line-height:.95}
+.price .for{font-size:1.15em;font-weight:600;margin:4px 0 var(--s3)}
+.price .btn{display:flex;justify-content:center;padding-inline:12px}
+.price .team{margin-top:var(--s2)}
+
+/* Setup */
+.setup{background:var(--white)}
+.steps{margin-top:var(--s3);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4) clamp(28px,3.5vw,56px)}
+.steps li{display:grid;gap:var(--s2);align-content:start}
+.steps p{margin-top:4px;max-width:34em}.steps p~p{margin-top:var(--s2)}.steps li>p{margin:0}
+.steps img{max-width:340px;margin-top:var(--s1)}
+.steps .btn{justify-self:start;background:var(--swamp);color:var(--white)}
+code{font-family:var(--mono);font-size:.86em}
+pre{background:var(--swamp);color:#E6F1DC;border-radius:18px;padding:14px 18px;font:500 16px/1.6 var(--mono);overflow-x:auto}
+pre code{font:inherit}#call{white-space:pre-wrap;overflow-wrap:anywhere}pre .d{color:#FFB7A1}pre .a{color:var(--lime)}
+pre:focus-visible{outline-color:var(--croc);border-radius:18px}
+
+@media (prefers-reduced-motion:no-preference){
+  html{scroll-behavior:smooth}
+  .sway{animation:sway 5s ease-in-out infinite alternate}.sway.b{animation-duration:6.5s;animation-delay:-2s}
+}
+@keyframes sway{from{transform:translateX(-2.2px)}to{transform:translateX(2.2px)}}
+@media (max-width:1080px){.fg .big-tree{display:none}}
+@media (min-width:761px) and (max-width:1240px){:root{--u:max(1.9px,min(2.7px + .18vw,(100vh - 560px)/85));--u:max(1.9px,min(2.7px + .18vw,(100svh - 560px)/85))}
+  /* The head is under the words here, not beside them. */
+  .hero{padding-bottom:calc(var(--u)*82)}.moon,.glint{width:calc(var(--u)*60)}}
+@media (max-width:900px){
+  .night-log{grid-template-columns:minmax(0,1fr)}
+  .night-log li,.night-log li:last-child{padding:0 0 28px 42px}
+  .night-log li:last-child{padding-bottom:0}
+  .night-log li::before{left:7px;right:auto;top:10px;bottom:-10px;width:6px;height:auto}
+  .night-log li:last-child::before{display:none}
+  .night-log li::after{top:10px}
+  .night-log .msg{max-width:560px}
+}
+@media (max-width:960px){
+  .late .top,.down .top,.steps{grid-template-columns:minmax(0,1fr)}.steps img{max-width:240px}
+  .facts .wide{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:var(--s4)}
+}
+@media (max-width:699px){
+  .facts .wide{grid-template-columns:minmax(0,1fr)}.price{max-width:420px;width:100%}
+}
+@media (max-width:760px){
+  .quiet,.race>div{grid-template-columns:minmax(0,1fr)}.quiet img{max-width:300px;justify-self:start}
+  .stars{display:none}
+  :root{--u:max(1.8px,min(2.4px + .15vw,(100vh - 540px)/75));--u:max(1.8px,min(2.4px + .15vw,(100svh - 540px)/75))}
+  h1{font-size:clamp(42px,14vw,76px)}
+  .hero{padding-top:4px;padding-bottom:calc(var(--u)*82)}
+  .lede{font-size:1.04em;margin-top:var(--s2)}.acts{margin-top:var(--s3)}
+  .croc{right:calc(var(--u)*-4)}.moon,.glint{right:calc(var(--u)*-6);width:calc(var(--u)*60)}
+  .rl{left:-46px}.rr{right:-60px}
+  pre{font-size:14.5px}
+}
+@media (max-height:480px) and (min-width:560px){
+  .hero{padding-top:0;padding-bottom:calc(var(--u)*78)}.hero h1{font-size:clamp(38px,12svh,56px)}
+  .lede{font-size:1em;margin-top:12px;max-width:31em}.acts{margin-top:16px}
+}
+</style>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<g id="mark"><path fill="#A9DC4F" d="M6 58V36C6 22 16 16 28 16h14c14 0 18 12 32 12h6c8 0 12 5 12 12v8c0 6-4 10-10 10z"/><path fill="none" stroke="#0F3B2C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" d="M92 43h-6l-5 6-5-6-5 6-5-6-5 6-5-6-5 6-5-6h-7c-4 0-6-2-7-5"/><circle cx="83" cy="35" r="2.2" fill="#0F3B2C"/><circle cx="27" cy="19" r="14.5" fill="#A9DC4F"/><circle cx="27" cy="19" r="10.5" fill="#FFF"/><path fill="none" stroke="#0F3B2C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" d="M27 12.5V19l5 3.5"/></g>
+<symbol id="avatar" viewBox="-11 -29 120 120"><path fill="#0F3B2C" d="M-11-29h120V91H-11z"/><use href="#mark"/></symbol>
+</defs></svg>
+<div class="night" id="top">
+  <svg class="stars" viewBox="0 0 1440 1500" preserveAspectRatio="xMidYMin slice" aria-hidden="true"><circle cx="902.3" cy="1062.6" r="1.6"/><circle cx="1097" cy="394.6" r="2.4"/><circle cx="1300.9" cy="812.6" r="1.6"/><circle cx="1288.8" cy="109.9" r="2.4"/><circle cx="842.9" cy="1209.2" r="1.6"/><circle cx="1371.3" cy="1068.4" r="2.4"/><circle cx="1418.5" cy="1131.5" r="2.4"/><circle cx="1181.9" cy="138" r="1.6"/><circle cx="1134.9" cy="1068.4" r="1.6"/><circle cx="814.4" cy="1134.8" r="1.2"/><circle cx="877.4" cy="1398.4" r="2.4"/><circle cx="899.9" cy="1117.1" r="2.4"/><circle cx="1100.5" cy="353.5" r="1.2"/><circle cx="1091.4" cy="1246.4" r="1.2"/><circle cx="1283.8" cy="384.1" r="1.2"/><circle cx="875.9" cy="761.6" r="2.4"/><circle cx="924.7" cy="1391.7" r="2.4"/><circle cx="981" cy="1435.9" r="2.4"/><circle cx="997.1" cy="773.1" r="1.6"/><circle cx="816.6" cy="221.5" r="2.4"/><circle cx="801.8" cy="188.9" r="1.6"/><circle cx="1154.3" cy="539.3" r="1.2"/><circle cx="912" cy="329.8" r="1.6"/><circle cx="1316.9" cy="558.7" r="1.6"/><circle cx="952.4" cy="327.9" r="1.6"/><circle cx="1281.8" cy="618.6" r="1.2"/><circle cx="1219.1" cy="1357.2" r="1.6"/><circle cx="1052.3" cy="1484.6" r="1.2"/><circle cx="1347.6" cy="782.2" r="2.4"/><circle cx="1213.5" cy="1410.2" r="1.6"/><circle cx="900.6" cy="187.8" r="2.4"/><circle cx="1279.8" cy="771.3" r="1.6"/><circle cx="832.3" cy="453.7" r="1.6"/><circle cx="821.6" cy="440.5" r="2.4"/><circle cx="843.1" cy="566.7" r="1.6"/><circle cx="1409.7" cy="1141.6" r="2.4"/><circle cx="830.6" cy="286.8" r="2.4"/><circle cx="817.5" cy="389" r="1.6"/><circle cx="1293" cy="1332.8" r="2.4"/><circle cx="1100.4" cy="1362.7" r="2.4"/><circle cx="990.9" cy="843.4" r="1.6"/><circle cx="886.4" cy="1106.3" r="2.4"/><circle cx="1224.9" cy="1435.1" r="1.2"/><circle cx="963.9" cy="549.9" r="1.6"/><circle cx="1328" cy="913.9" r="1.6"/><circle cx="1223.6" cy="1149.8" r="1.6"/></svg>
+<!-- site-header -->
+<!-- Written by scripts/site-chrome.mjs. Don't edit it here. -->
+<header class="site-header">
+  <a class="site-skip" href="#site-content">Skip to content</a>
+  <a class="site-logo" href="/" aria-current="page"><img src="/logo.svg" width="169" height="34" alt="Tockodile"></a>
+  <button class="site-menu" type="button" popovertarget="site-nav">Menu<span></span></button>
+  <nav class="site-nav" id="site-nav" aria-label="Main" popover>
+    <ul><li><a href="/#install">Set up</a></li><li><a href="/agents">AI agents</a></li><li><a href="/vs">Compare</a></li><li><a href="/#pricing">Pricing</a></li></ul>
+    <a class="site-start" href="/start">Continue with GitHub</a>
+  </nav>
+  <span id="site-content" tabindex="-1"></span>
+</header>
+<!-- /site-header -->
+  <div class="hero">
+    <h1>Start GitHub Actions on time.</h1>
+    <p class="lede">Tockodile is a GitHub App that starts your scheduled workflows at the minute you set, and messages you if one doesn’t start or fails.</p>
+    <div class="acts"><a class="btn" href="/start">Continue with GitHub</a><span>Free for your own projects. You sign in, then choose your repositories.</span></div>
+    <p class="agree">By continuing, you agree to the <a href="/terms">terms</a>. The <a href="/privacy">privacy policy</a> says what we store.</p>
+  </div>
+  <div class="fg" aria-hidden="true">
+    <div class="moon"></div>
+    <svg class="far" viewBox="0 0 2000 200" preserveAspectRatio="xMidYMax slice"><path d="M0 200V120q7.5 -42.5 46.6 -42.5t46.6 42.5q3.1 -39.4 19.6 -39.4t19.6 39.4q6 -24.6 37.8 -24.6t37.8 24.6q5.7 -32.3 35.8 -32.3t35.8 32.3q4.9 -27 30.4 -27t30.4 27q7.7 -42.6 47.8 -42.6t47.8 42.6q4.9 -23.5 30.8 -23.5t30.8 23.5q2.9 -29 17.9 -29t17.9 29q4.6 -41 28.8 -41t28.8 41q5.5 -22.6 34.4 -22.6t34.4 22.6q4.3 -19.8 27.1 -19.8t27.1 19.8q7.7 -34.9 48 -34.9t48 34.9q7.2 -38.3 44.7 -38.3t44.7 38.3q7.2 -37.4 45.1 -37.4t45.1 37.4q4.5 -43.5 28 -43.5t28 43.5q3.5 -37.1 22 -37.1t22 37.1q5 -30.8 31.3 -30.8t31.3 30.8q7.3 -30 45.7 -30t45.7 30q4.5 -40.7 28 -40.7t28 40.7q5 -31.9 31.3 -31.9t31.3 31.9q6.3 -29.6 39.4 -29.6t39.4 29.6q4.3 -35.6 27.1 -35.6t27.1 35.6q7.2 -23.5 45.1 -23.5t45.1 23.5q4.3 -42.8 26.6 -42.8t26.6 42.8q5.2 -30.5 32.6 -30.5t32.6 30.5q5.6 -24.7 35.2 -24.7t35.2 24.7q5.3 -42.2 32.9 -42.2t32.9 42.2q3.1 -39 19.3 -39t19.3 39q7.2 -21.4 45.1 -21.4t45.1 21.4q3 -34.3 18.8 -34.3t18.8 34.3V200H0z"/></svg>
+    <svg class="near" viewBox="0 0 2000 200" preserveAspectRatio="xMidYMax slice"><path d="M14 200Q24.9 187.6 26.3 131.2H32.6Q34 187.6 44.9 200zM16.6 123.9h10a7.7 7.7 0 0 1 0 15.4h-10a7.7 7.7 0 0 1 0 -15.4zM4.6 137.2h42.8a7.7 7.7 0 0 1 0 15.4h-42.8a7.7 7.7 0 0 1 0 -15.4zM-15.4 150.5h75.2a7.7 7.7 0 0 1 0 15.4h-75.2a7.7 7.7 0 0 1 0 -15.4zM102.8 200Q115.5 184.6 117.1 114.2H124.5Q126.1 184.6 138.9 200zM121.4 105.7h15.7a9 9 0 0 1 0 18.1h-15.7a9 9 0 0 1 0 -18.1zM104.6 121.3h37.8a9 9 0 0 1 0 18.1h-37.8a9 9 0 0 1 0 -18.1zM81 136.8h70.9a9 9 0 0 1 0 18.1h-70.9a9 9 0 0 1 0 -18.1zM202.9 200Q216.1 185.4 217.8 118.9H225.4Q227.1 185.4 240.2 200zM217.7 110.1h12a9.3 9.3 0 0 1 0 18.6h-12a9.3 9.3 0 0 1 0 -18.6zM194.4 126.1h54.6a9.3 9.3 0 0 1 0 18.6h-54.6a9.3 9.3 0 0 1 0 -18.6zM185.5 142.2h71.2a9.3 9.3 0 0 1 0 18.6h-71.2a9.3 9.3 0 0 1 0 -18.6zM181.4 158.2h97.6a9.3 9.3 0 0 1 0 18.6h-97.6a9.3 9.3 0 0 1 0 -18.6zM409.8 200Q420.3 182.3 421.6 101.9H427.7Q429 182.3 439.4 200zM421.2 94.9h18.8a7.4 7.4 0 0 1 0 14.8h-18.8a7.4 7.4 0 0 1 0 -14.8zM401.4 107.6h46.7a7.4 7.4 0 0 1 0 14.8h-46.7a7.4 7.4 0 0 1 0 -14.8zM395.7 120.3h61a7.4 7.4 0 0 1 0 14.8h-61a7.4 7.4 0 0 1 0 -14.8zM377.3 133.1h83.9a7.4 7.4 0 0 1 0 14.8h-83.9a7.4 7.4 0 0 1 0 -14.8zM539.2 200Q548.4 179.2 549.5 84.4H554.9Q556 179.2 565.2 200zM551.7 78.2h14.7a6.5 6.5 0 0 1 0 13h-14.7a6.5 6.5 0 0 1 0 -13zM536.4 89.4h35.6a6.5 6.5 0 0 1 0 13h-35.6a6.5 6.5 0 0 1 0 -13zM518 100.7h58.6a6.5 6.5 0 0 1 0 13h-58.6a6.5 6.5 0 0 1 0 -13zM628 200Q641.4 188.1 643 133.6H650.9Q652.5 188.1 665.9 200zM629.7 124.7h25.6a9.5 9.5 0 0 1 0 19h-25.6a9.5 9.5 0 0 1 0 -19zM628 141h47.8a9.5 9.5 0 0 1 0 19h-47.8a9.5 9.5 0 0 1 0 -19zM610.2 157.3h75.9a9.5 9.5 0 0 1 0 19h-75.9a9.5 9.5 0 0 1 0 -19zM579.3 173.6h119.2a9.5 9.5 0 0 1 0 19h-119.2a9.5 9.5 0 0 1 0 -19zM754.5 200Q767.2 186.1 768.8 122.9H776.2Q777.7 186.1 790.4 200zM750.5 114.4h29.5a9 9 0 0 1 0 18h-29.5a9 9 0 0 1 0 -18zM739.2 129.9h58.7a9 9 0 0 1 0 18h-58.7a9 9 0 0 1 0 -18zM737.2 145.3h65a9 9 0 0 1 0 18h-65a9 9 0 0 1 0 -18zM734.4 160.8h93.8a9 9 0 0 1 0 18h-93.8a9 9 0 0 1 0 -18zM961.5 200Q972 180.8 973.3 93.4H979.5Q980.8 180.8 991.4 200zM977.1 86.4h13.5a7.5 7.5 0 0 1 0 15h-13.5a7.5 7.5 0 0 1 0 -15zM952.1 99.3h45.9a7.5 7.5 0 0 1 0 15h-45.9a7.5 7.5 0 0 1 0 -15zM942.3 112.1h72a7.5 7.5 0 0 1 0 15h-72a7.5 7.5 0 0 1 0 -15zM926.9 125h92.5a7.5 7.5 0 0 1 0 15h-92.5a7.5 7.5 0 0 1 0 -15zM1064 200Q1073.6 183.6 1074.8 108.7H1080.5Q1081.7 183.6 1091.3 200zM1063.8 102.3h17.8a6.8 6.8 0 0 1 0 13.7h-17.8a6.8 6.8 0 0 1 0 -13.7zM1056.5 114h38.3a6.8 6.8 0 0 1 0 13.7h-38.3a6.8 6.8 0 0 1 0 -13.7zM1047.1 125.8h57.1a6.8 6.8 0 0 1 0 13.7h-57.1a6.8 6.8 0 0 1 0 -13.7zM1042.7 137.5h84.2a6.8 6.8 0 0 1 0 13.7h-84.2a6.8 6.8 0 0 1 0 -13.7zM1218.7 200Q1228.7 183.6 1229.9 109H1235.8Q1237 183.6 1247 200zM1221.5 102.3h9.6a7.1 7.1 0 0 1 0 14.2h-9.6a7.1 7.1 0 0 1 0 -14.2zM1213 114.5h42.7a7.1 7.1 0 0 1 0 14.2h-42.7a7.1 7.1 0 0 1 0 -14.2zM1200.2 126.7h68.6a7.1 7.1 0 0 1 0 14.2h-68.6a7.1 7.1 0 0 1 0 -14.2zM1376.9 200Q1387.5 181.9 1388.8 99.5H1394.9Q1396.2 181.9 1406.8 200zM1387.2 92.5h10.3a7.5 7.5 0 0 1 0 14.9h-10.3a7.5 7.5 0 0 1 0 -14.9zM1367.6 105.4h45.7a7.5 7.5 0 0 1 0 14.9h-45.7a7.5 7.5 0 0 1 0 -14.9zM1355.2 118.2h72.7a7.5 7.5 0 0 1 0 14.9h-72.7a7.5 7.5 0 0 1 0 -14.9zM1446.7 200Q1455.9 184 1457 110.9H1462.4Q1463.5 184 1472.7 200zM1454.5 104.8h14.3a6.5 6.5 0 0 1 0 13h-14.3a6.5 6.5 0 0 1 0 -13zM1438.8 116h34a6.5 6.5 0 0 1 0 13h-34a6.5 6.5 0 0 1 0 -13zM1428.4 127.1h49.8a6.5 6.5 0 0 1 0 13h-49.8a6.5 6.5 0 0 1 0 -13zM1424.6 138.3h70.8a6.5 6.5 0 0 1 0 13h-70.8a6.5 6.5 0 0 1 0 -13zM1636.4 200Q1646.6 183.9 1647.9 110.5H1653.9Q1655.2 183.9 1665.4 200zM1653.1 103.6h8.7a7.3 7.3 0 0 1 0 14.5h-8.7a7.3 7.3 0 0 1 0 -14.5zM1638.2 116.1h40.5a7.3 7.3 0 0 1 0 14.5h-40.5a7.3 7.3 0 0 1 0 -14.5zM1627.2 128.6h59.7a7.3 7.3 0 0 1 0 14.5h-59.7a7.3 7.3 0 0 1 0 -14.5zM1612 141.1h86.7a7.3 7.3 0 0 1 0 14.5h-86.7a7.3 7.3 0 0 1 0 -14.5zM1756.4 200Q1765.9 183 1767 105.4H1772.5Q1773.7 183 1783.2 200zM1759.2 99.1h23.2a6.7 6.7 0 0 1 0 13.4h-23.2a6.7 6.7 0 0 1 0 -13.4zM1743.1 110.6h43.9a6.7 6.7 0 0 1 0 13.4h-43.9a6.7 6.7 0 0 1 0 -13.4zM1742.8 122.1h53.1a6.7 6.7 0 0 1 0 13.4h-53.1a6.7 6.7 0 0 1 0 -13.4zM1850.4 200Q1861.4 185.1 1862.8 117.2H1869.2Q1870.6 185.1 1881.6 200zM1858.4 109.9h21.5a7.8 7.8 0 0 1 0 15.6h-21.5a7.8 7.8 0 0 1 0 -15.6zM1854.2 123.3h37.5a7.8 7.8 0 0 1 0 15.6h-37.5a7.8 7.8 0 0 1 0 -15.6zM1821.3 136.7h75.3a7.8 7.8 0 0 1 0 15.6h-75.3a7.8 7.8 0 0 1 0 -15.6zM1961.5 200Q1973.8 177.4 1975.3 74.5H1982.4Q1983.9 177.4 1996.1 200zM1972 66.4h18a8.6 8.6 0 0 1 0 17.3h-18a8.6 8.6 0 0 1 0 -17.3zM1948.2 81.3h52.8a8.6 8.6 0 0 1 0 17.3h-52.8a8.6 8.6 0 0 1 0 -17.3zM1945 96.1h81.2a8.6 8.6 0 0 1 0 17.3h-81.2a8.6 8.6 0 0 1 0 -17.3z"/></svg>
+    <svg class="big-tree" viewBox="0 0 420 800"><path d="M250 800C300 700 318 560 322 380L318 60H372L376 400C380 580 400 700 440 800zM322 300C280 262 230 250 176 252V240C240 234 296 244 326 272zM320 190C270 150 210 140 140 146V134C214 126 280 136 322 162zM208 0h244a28 28 0 0 1 0 56h-244a28 28 0 0 1 0 -56zM123 40h278a26 26 0 0 1 0 52h-278a26 26 0 0 1 0 -52zM145 82h310a25 25 0 0 1 0 50h-310a25 25 0 0 1 0 -50zM97 118h186a22 22 0 0 1 0 44h-186a22 22 0 0 1 0 -44zM194 152h112a19 19 0 0 1 0 38h-112a19 19 0 0 1 0 -38zM137 226h150a20 20 0 0 1 0 40h-150a20 20 0 0 1 0 -40zM125 252h90a15 15 0 0 1 0 30h-90a15 15 0 0 1 0 -30zM290 120h160a30 30 0 0 1 0 60h-160a30 30 0 0 1 0 -60zM83 150H101Q98.3 205.2 92 242Q83.9 205.2 83 150zM111 150H129Q126.3 240.0 120 300Q111.9 240.0 111 150zM141 150H159Q156.3 192.0 150 220Q141.9 192.0 141 150zM187 148H205Q202.3 220.0 196 268Q187.9 220.0 187 148zM227 170H245Q242.3 206.0 236 230Q227.9 206.0 227 170zM131 270H149Q146.3 327.6 140 366Q131.9 327.6 131 270zM167 268H185Q182.3 352.0 176 408Q167.9 352.0 167 268zM207 256H225Q222.3 300.4 216 330Q207.9 300.4 207 256zM241 250H259Q256.3 316.0 250 360Q241.9 316.0 241 250zM275 180H293Q290.3 234.0 284 270Q275.9 234.0 275 180zM101 120H119Q116.3 156.0 110 180Q101.9 156.0 101 120z"/></svg>
+    <div class="water"><svg viewBox="0 0 1440 130" preserveAspectRatio="xMidYMid slice"><path d="M60 18h150a3 3 0 0 1 0 6H60a3 3 0 0 1 0-6zM300 46h90a3 3 0 0 1 0 6h-90a3 3 0 0 1 0-6zM130 74h210a4 4 0 0 1 0 8H130a4 4 0 0 1 0-8zM470 24h70a3 3 0 0 1 0 6h-70a3 3 0 0 1 0-6zM1180 92h200a4 4 0 0 1 0 8h-200a4 4 0 0 1 0-8zM1330 30h90a3 3 0 0 1 0 6h-90a3 3 0 0 1 0-6zM430 104h130a4 4 0 0 1 0 8H430a4 4 0 0 1 0-8z"/></svg></div>
+    <svg class="glint" viewBox="0 0 74 23" preserveAspectRatio="none"><g class="sway"><path d="M8 1.5h58v2H8zM16 6h42v2H16zM12 10.5h30v2H12zM26 15h26v2H26z"/></g></svg>
+    <svg class="croc" viewBox="-150 -60 260 141">
+      <defs>
+        <path id="ridge" stroke-width="1.6" stroke-linejoin="round" d="M-72.0 48.9L-68.4 37.4 -61.6 47.9zM-62.4 45.8L-58.8 34.3 -52.0 44.8zM-52.8 42.8L-49.2 31.3 -42.4 41.8zM-43.2 41.3L-39.6 29.8 -32.8 40.3zM-33.6 39.8L-30.0 28.3 -23.2 38.8zM-24.0 38.4L-20.4 26.9 -13.6 37.4zM-14.4 36.9L-10.8 25.4 -4.0 35.9zM-4.8 35.4L-1.2 23.9 5.6 34.4zM-134 45l-1-9 8 4zM-126 40l1-9 7 6z"/>
+        <path id="hide" d="M-141 59c4-14 13-23 30-25-6 8-7 16-1 25zM-100 59C-86 48-70 43-52 39.500-30 35-8 31.500 10 25l14 34z"/>
+        <path id="jaw" d="M4 58V41c4-6 12-9 20-7l8 4c1 3 3 5 7 5h7l5 6 5-6 5 6 5-6 5 6 5-6 5 6 5-6h6v5c0 6-4 10-10 10z"/>
+        <path id="skull" d="M8 46V36C8 22 16 16 28 16h14c14 0 18 12 32 12h6c8 0 12 5 12 12v3h-6l-5 6-5-6-5 6-5-6-5 6-5-6-5 6-5-6h-7l-9 9H18z"/>
+      </defs>
+      <g class="sway b"><g class="refl" transform="translate(0 79.800) scale(1 -.4)"><use href="#hide"/><use href="#jaw"/><g class="skull"><use href="#skull"/><circle cx="27" cy="19" r="14.5"/></g></g></g>
+      <g class="lip"><path d="M-150 62H110v1.7H-150zM-150 66.4H110v1.9H-150zM-150 71.3H110v2.2H-150z"/></g>
+      <use class="back" href="#ridge"/><use class="skin" href="#hide"/><path class="back" d="M-66 50h9a1.500 1.500 0 0 1 0 3h-9a1.500 1.500 0 0 1 0-3zM-46 46h9a1.500 1.500 0 0 1 0 3h-9a1.500 1.500 0 0 1 0-3zM-26 42h9a1.500 1.500 0 0 1 0 3h-9a1.500 1.500 0 0 1 0-3zM-35 52h9a1.500 1.500 0 0 1 0 3h-9a1.500 1.500 0 0 1 0-3zM-14 49h9a1.500 1.500 0 0 1 0 3h-9a1.500 1.500 0 0 1 0-3z"/>
+      <use class="skin" href="#jaw"/>
+      <path style="fill:var(--tongue)" d="M47 43C55 35 72 33 87 42v3H47z"/>
+      <g class="skull"><use class="skin" href="#skull"/>
+                <circle cx="83" cy="35" r="2.2" style="fill:var(--mouth)"/>
+        <circle class="skin" cx="27" cy="19" r="14.5"/>
+        <g class="face"><circle cx="27" cy="19" r="10.5" fill="#fff"/>
+          <g fill="none" stroke="#0F3B2C" stroke-width="3" stroke-linecap="round"><path class="hh" d="M27 19v-4.6" transform="rotate(60 27 19)"/><path class="mh" d="M27 19v-6.7" transform="rotate(0 27 19)"/></g></g>
+      </g>
+      <path class="skin" d="M39 43h7l5 6 5-6 5 6 5-6 5 6 5-6 5 6 5-6h6v5c0 6-4 10-10 10H39z"/>
+      <path class="grin" d="M92 43h-6l-5 6-5-6-5 6-5-6-5 6-5-6-5 6-5-6h-7c-4 0-6-2-7-5" fill="none" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" style="stroke:var(--mouth)"/>
+      <path class="lip" d="M-150 58q8-2.600 16 0t16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0 20 0v2.600H-150z"/>
+      <g style="fill:var(--pad)"><ellipse cx="-64" cy="73.500" rx="13" ry="3"/><ellipse cx="-42" cy="77.800" rx="8" ry="2"/></g><path style="fill:var(--water)" d="M-64 73.500l8-4 7 2.200zM-42 77.800l5-3 5 1.600z"/><path fill="#fff" d="M-71 72.200c-3-1-4-2.800-3.800-4.400 1.400.1 2.300.7 2.900 1.500.1-1.600.6-2.800 1.500-3.600.9.800 1.400 2 1.500 3.600.6-.8 1.500-1.400 2.900-1.500.2 1.600-1 3.400-3.800 4.400z"/>
+    </svg>
+    <svg class="reeds rl" viewBox="0 0 260 320"><path d="M54.7 320Q58.3 198.6 60.1 117.6Q68 218.8 66.9 320zM140 320Q139.2 240.5 114.1 187.6Q145.4 253.8 153.8 320zM59.9 320Q71.7 212.8 121.2 141.3Q89 230.7 71.2 320zM189.2 320Q195.4 235.2 217.2 178.6Q206.2 249.3 198.2 320zM142.3 320Q148.3 207.3 162 132.2Q160.8 226.1 155.5 320zM151 320Q159.8 243.2 191.3 192Q174.6 256 163.1 320zM69.2 320Q79.2 223.7 118.8 159.5Q94.8 239.8 80.5 320zM160.4 320Q169.2 211.6 197.9 139.4Q185.3 229.7 174.8 320zM88.4 320Q93.7 196.7 101.7 114.4Q106.2 217.2 103 320zM198.3 320Q197.9 253.5 181.3 209.1Q202.3 264.6 207.9 320zM217.3 320Q223.7 244.1 244.7 193.5Q235.1 256.8 227.4 320zM114.6 320Q117.8 220.4 118.2 154Q127.1 237 126.7 320zM130.5 320Q138.9 203 165.1 125Q154.6 222.5 145 320zM193.6 320Q200.3 214.7 224.5 144.5Q211.5 232.2 202.7 320zM193.1 320Q203.8 216 246.5 146.7Q220.5 233.3 205.1 320zM38.7 320Q43.6 140 57 20h2Q46.2 140 41.5 320zM76.7 320Q83.2 162.8 103 58h2Q85.8 162.8 79.5 320zM120.7 320Q124.8 191.6 135 106h2Q127.4 191.6 123.5 320zM16.7 320Q16.8 180.8 11 88h2Q19.4 180.8 19.5 320z"/><g style="fill:var(--reed2)"><rect x="53" y="28" width="10" height="34" rx="5" transform="rotate(5.1 58 28)"/><rect x="99" y="66" width="10" height="34" rx="5" transform="rotate(8.5 104 66)"/><rect x="131" y="114" width="10" height="34" rx="5" transform="rotate(5.6 136 114)"/><rect x="7" y="96" width="10" height="34" rx="5" transform="rotate(-2.2 12 96)"/></g></svg>
+    <svg class="reeds rr" viewBox="0 0 260 320"><path d="M51.9 320Q52.3 180.4 35.7 87.3Q59.3 203.7 64.8 320zM22.2 320Q33.4 202.4 82.8 124.1Q49.4 222 31.6 320zM144.8 320Q149.2 224.9 157.3 161.5Q159.4 240.8 156.2 320zM45.9 320Q44.9 184 24.7 93.3Q48.7 206.7 55.5 320zM5.3 320Q10 198 15.1 116.6Q21.8 218.3 19.6 320zM84.7 320Q87.6 224.6 81.4 161Q97.9 240.5 99.6 320zM15.7 320Q19.5 185.5 22 95.9Q29.6 207.9 28.3 320zM76.9 320Q82.2 198.1 93.9 116.8Q93.9 218.4 89.4 320zM203.9 320Q203.2 234.4 186.9 177.3Q206.8 248.7 212.3 320zM210.7 320Q212.6 240.8 201.5 188Q221.8 254 225.3 320zM131.5 320Q141.3 210 181.8 136.7Q156.1 228.4 141.5 320zM80.5 320Q81.2 191.3 65.3 105.4Q88.6 212.7 93.9 320zM22.3 320Q31.1 184.5 58.9 94.2Q47.2 207.1 37 320zM44.7 320Q48.8 170 59 70h2Q51.4 170 47.5 320zM90.7 320Q96.8 146 115 30h2Q99.4 146 93.5 320zM28.7 320Q29.2 206 25 130h2Q31.8 206 31.5 320z"/><g style="fill:var(--reed2)"><rect x="55" y="78" width="10" height="34" rx="5" transform="rotate(4.8 60 78)"/><rect x="111" y="38" width="10" height="34" rx="5" transform="rotate(7.1 116 38)"/><rect x="21" y="138" width="10" height="34" rx="5" transform="rotate(-1.8 26 138)"/></g></svg>
+  </div>
+</div>
+
+<main>
+<section class="band late"><div class="wide">
+  <div class="top"><h2>In a study of 392 public workflows, half the daily runs started over 8 hours late.</h2>
+  <p><a href="https://quickstatus.dev/blog/github-actions-cron-delay/">QuickStatus measured 11,306 runs</a> from 16 November to 15 December 2026. It wasn’t a random sample. GitHub can skip runs too: its docs say that under heavy load <a href="https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule">“some queued jobs may be dropped”</a>.</p></div>
+  <div class="race">
+    <div><h3>A 02:00 job with Tockodile</h3><div class="track"><span class="dot">02:00</span></div></div>
+    <div><h3>The same job, 8 hours late</h3><div class="track"><span class="bar"><span>02:00</span><span>10:00</span></span></div></div>
+  </div>
+  <p class="src">Yours may do better. Tockodile sends the start request on time, but GitHub’s runners can still queue.</p>
+</div></section>
+
+<section class="band down" id="down"><div class="wide">
+  <div class="top"><h2>If GitHub is down, it keeps trying.</h2>
+  <p>Tockodile tries ten times in about half an hour. Before each retry it checks whether the job has already started.</p></div>
+  <ol class="night-log">
+    <li><h3><time>02:00</time>GitHub is down</h3><p>nightly-backup is due, but GitHub answers with an error. Tockodile tries again.</p></li>
+    <li><h3><time>02:01</time>You get a message</h3><p>Four tries have failed, so you know about it.</p>
+      <div class="msg"><svg aria-hidden="true"><use href="#avatar"/></svg><b>Tockodile <time>02:01</time></b><p>nightly-backup didn’t start at 02:00. GitHub said 502. Still retrying.</p></div></li>
+    <li><h3><time>02:08</time>The job starts</h3><p>GitHub is back, and the sixth try works.</p>
+      <div class="msg"><svg aria-hidden="true"><use href="#avatar"/></svg><b>Tockodile <time>02:08</time></b><p>nightly-backup was started at 02:08. It was due at 02:00. <u>github.com/you/app/<wbr>actions/<wbr>runs/8412</u></p></div></li>
+  </ol>
+  <p class="also">That’s an example, in Slack or Discord.</p>
+  <div class="quiet"><p><b>If it works, you hear nothing.</b>You only get a message if a job doesn’t start on time, or if a run fails, is cancelled, times out or sits in the queue for 10 minutes.</p><img src="/tockodiles/done-on-dark.svg" width="760" height="420" alt="" loading="lazy"></div>
+</div></section>
+
+<section class="band facts"><div class="wide">
+  <dl>
+    <div><dt>It asks for Actions, not your files.</dt><dd>You choose the repositories. GitHub’s Actions permission also lets an app cancel and delete runs, and read logs and build artifacts, which can include code. Tockodile only starts runs and checks how they went, and you can <a href="https://github.com/JacobDavidAlcock/tockodile">read the code</a>. It reads your email address too, to welcome you and tell you about problems. <a href="/privacy#access">What it can access</a></dd></div>
+    <div><dt>Your jobs stay in GitHub Actions.</dt><dd>Same workflow files, same runners, same logs. Tockodile only starts them.</dd></div>
+    <div><dt>You can forget it’s there.</dt><dd>Set the times once. After that, you only hear from it when something’s wrong.</dd></div>
+  </dl>
+  <div class="price" id="pricing"><p class="say">Free</p><p class="for">for your own projects</p><a class="btn" href="/start">Continue with GitHub</a><p class="team">Repositories in a GitHub organisation count as team use. They’re free too, until team pricing arrives.</p></div>
+</div></section>
+
+<section class="band setup" id="install"><div class="wide">
+  <h2>Move a job over</h2>
+  <ol class="steps">
+    <li><div><h3>Sign in with GitHub</h3><p>There’s no form and no new password. GitHub asks you to authorise Tockodile, then to choose the repositories it can start jobs in.</p></div><div><a class="btn" href="/start">Continue with GitHub</a><p class="agree">By continuing, you agree to the <a href="/terms">terms</a>. The <a href="/privacy">privacy policy</a> says what we store.</p><p>GitHub may say that Tockodile can “act on your behalf”. We only use that to see which repositories you can change, what their workflows are called, and your email address.</p></div></li>
+    <li><div><h3>Set the time</h3><p>Choose a workflow file and when it starts.</p></div><p>Add a Slack or Discord webhook too, so that we can message you about problems. You can do that later. Until then, we only email the last person who saved a job, at most once a day.</p><img src="/tockodiles/setup-on-light.svg" width="660" height="450" alt="" loading="lazy"></li>
+    <li><div><h3>Swap the trigger</h3><p>Take <code>schedule</code> out, so the job doesn’t run twice, and put <code>workflow_dispatch</code> in. If a condition checks for the <code>schedule</code> event, change that too. Merge the change before the job is next due.</p></div>
+<pre tabindex="0" aria-label="Workflow change"><code> on:
+<span class="d">-  schedule:
+-    - cron: "0 2 * * *"</span>
+<span class="a">+  workflow_dispatch:</span></code></pre></li>
+  </ol>
+  <p class="also">Or <a href="/agents">let your AI agent do it</a>, and approve it once.</p>
+</div></section>
+</main>
+<!-- site-footer -->
+<!-- Written by scripts/site-chrome.mjs. Don't edit it here. -->
+<footer class="site-footer">
+  <div class="site-footer-top">
+    <div class="site-email"><p>Questions?</p><a href="mailto:hello@tockodile.com">hello@tockodile.com</a></div>
+    <nav aria-label="Product"><h2>Product</h2><ul><li><a href="/start">Continue with GitHub</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/#down">If GitHub is down</a></li><li><a href="/app">Your jobs</a></li></ul></nav>
+    <nav aria-label="Help"><h2>Help</h2><ul><li><a href="/#install">Set up</a></li><li><a href="/agents">AI agents</a></li><li><a href="/when-to-use">When to use it</a></li><li><a href="/contact">Contact</a></li></ul></nav>
+    <nav aria-label="Compare"><h2>Compare</h2><ul><li><a href="/vs/github-schedule">GitHub’s own schedule</a></li><li><a href="/vs/cron-job-org">cron-job.org</a></li><li><a href="/vs/cloudflare-worker">Cloudflare Worker</a></li><li><a href="/vs/actions-cron">Actions Cron</a></li><li><a href="/vs/exectly">Exectly</a></li><li><a href="/vs">Compare them all</a></li></ul></nav>
+    <nav aria-label="Guides"><h2>Guides</h2><ul><li><a href="/blog/github-actions-cron-delayed">Jobs that start late</a></li><li><a href="/blog/github-actions-schedule-not-running">Jobs that don’t run</a></li><li><a href="/blog/scheduled-workflow-disabled-60-days">Turned off after 60 days</a></li><li><a href="/blog/github-actions-cron-timezone">Set the timezone</a></li><li><a href="/blog/github-actions-missed-run-alerts">Get told about missed runs</a></li><li><a href="/blog/trigger-github-actions-workflow-api">Start a workflow by API</a></li><li><a href="/blog/workflow-dispatch-api-errors">Fix API errors</a></li><li><a href="/blog/keepalive-workflow-alternatives">Replace a keepalive action</a></li><li><a href="/blog">All guides</a></li></ul></nav>
+    <section class="site-built" aria-label="Who makes Tockodile">
+      <p>Built by <a href="https://turtledovecyber.com">Turtledove Cyber</a>, a cyber security company in Sheffield, UK.</p>
+      <ul><li><a href="https://github.com/JacobDavidAlcock"><img src="/team/jacob.jpg" width="40" height="40" alt="" loading="lazy"><span><b>Jacob</b> Builds Tockodile</span></a></li><li><a href="https://turtledovecyber.com/about/"><img src="/team/savva.jpg" width="40" height="40" alt="" loading="lazy"><span><b>Savva</b> Director, Turtledove Cyber</span></a></li></ul>
+    </section>
+  </div>
+  <img class="site-asleep" src="/asleep.svg" width="252" height="68" alt="" loading="lazy">
+  <div class="site-water"><nav aria-label="Legal"><ul><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></nav><p>We also make <a href="https://sendm8.com">sendm8</a>.</p></div>
+</footer>
+<!-- /site-footer -->
+
+<script src="/home.js" defer></script>
+</body>
+</html>

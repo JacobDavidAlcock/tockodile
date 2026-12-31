@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Privacy policy: Tockodile</title>
+<meta name="description" content="What Tockodile collects, why, who receives it, how long it is kept, and your rights.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' role='img' aria-label='Tockodile'%3E%3Crect width='32' height='32' rx='7' fill='%230F3B2C'/%3E%3Cpath fill='%23A9DC4F' d='M2.500 27.500V12h14c4 0 5 3.500 8.500 3.500 3 0 4.500 2 4.500 4.500v3.500c0 2.500-1.500 4-4 4z'/%3E%3Ccircle cx='11' cy='12' r='8.500' fill='%23A9DC4F'/%3E%3Ccircle cx='11' cy='12' r='5.600' fill='%23fff'/%3E%3Cpath fill='none' stroke='%230F3B2C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M11 8.900V12l2.300 1.500'/%3E%3Cpath fill='none' stroke='%230F3B2C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M29.500 20.500h-1.500l-3 3.300-3-3.300-3 3.300-3-3.300'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/paytone-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/figtree-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/legal.css">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<!-- site-header -->
+<!-- Written by scripts/site-chrome.mjs. Don't edit it here. -->
+<header class="site-header">
+  <a class="site-skip" href="#site-content">Skip to content</a>
+  <a class="site-logo" href="/"><img src="/logo.svg" width="169" height="34" alt="Tockodile"></a>
+  <button class="site-menu" type="button" popovertarget="site-nav">Menu<span></span></button>
+  <nav class="site-nav" id="site-nav" aria-label="Main" popover>
+    <ul><li><a href="/#install">Set up</a></li><li><a href="/agents">AI agents</a></li><li><a href="/vs">Compare</a></li><li><a href="/#pricing">Pricing</a></li></ul>
+    <a class="site-start" href="/start">Continue with GitHub</a>
+  </nav>
+  <span id="site-content" tabindex="-1"></span>
+</header>
+<!-- /site-header -->
+<main>
+<h1>Privacy policy</h1>
+<p>Last updated: 31 December 2026</p>
+<p>Tockodile starts GitHub Actions workflows on time, and sends you a message if one doesn’t start or fails. It’s run by m8team, a small group of people based in the United Kingdom (“we”). m8team isn’t a registered company. We’re the controller of the personal data described here. Contact us at <a href="mailto:hello@tockodile.com">hello@tockodile.com</a>.</p>
+<p>We don’t sell data, show ads, or use your data to train AI models.</p>
+<h2>What we collect</h2>
+<h3>When you sign in with GitHub</h3>
+<p>GitHub gives us a token that lets Tockodile act for you, and your GitHub username and ID number. We don’t ask for your name. We put the token, username and ID number in an encrypted cookie in your browser, which lasts up to 8 hours.</p>
+<p>While you’re signed in, we use the token to ask GitHub which repositories have Tockodile and whether you can write to them. We also use it to list a repository’s workflow files by name. We don’t store the answers, except for the repository details below.</p>
+<h3>Your email address</h3>
+<p>GitHub also lets us read your email addresses, if you allow it when you sign in. We only use your main address, and only if GitHub has verified it. We use it to send you two kinds of email:</p>
+<ul><li><strong>A welcome,</strong> once, after you first sign in. We delete the address when it’s sent, and keep only your GitHub ID number, so that we don’t send it again.</li><li><strong>Problems with a job,</strong> if the repository has no Slack or Discord webhook. If you were the last person to save a job there, which includes approving an AI agent’s setup, we store your address, GitHub username and GitHub ID number with the repository’s ID. If a scheduled job doesn’t start, fails, is cancelled or times out, we ask GitHub whether you can still write to the repository, then email you. We send at most one of these a day for each repository, and 5 in 30 days.</li></ul>
+<p>Every email about a problem has a link that stops them, with no sign-in. If you use it, we delete your address straight away and keep only your GitHub ID number, so that we don’t start again. You can also ask us to delete your address at <a href="mailto:hello@tockodile.com">hello@tockodile.com</a>.</p>
+<p>Our emails don’t track whether you open them or select a link. We don’t send marketing.</p>
+<h3 id="access">When you install Tockodile on a repository</h3>
+<p>You choose the repositories. Tockodile asks GitHub for one permission on them: <strong>Actions, read and write</strong>. GitHub also gives every app read access to basic repository details. Tockodile uses this to look up your workflows, start them and see how their runs went. It has no permission to open the files in your repository.</p>
+<p>GitHub doesn’t offer a smaller permission for starting workflows. This one also lets an app cancel, delete, approve and re-run runs, turn workflows on or off, and download run logs and artifacts, which can include code. Tockodile does none of those things.</p>
+<p>When someone sets up a repository, we store:</p>
+<ul><li><strong>The repository’s GitHub ID and name.</strong> The name often includes a person’s username.</li><li><strong>The schedules:</strong> each one’s name, workflow file, branch or tag, times and timezone.</li><li><strong>The runs we started:</strong> when each was due and started, whether someone started it by hand, how it ended, any error from GitHub, and a link to it.</li><li><strong>The Slack or Discord webhook URL</strong> for alerts. We never show it again after it’s saved.</li><li><strong>Alerts waiting to be sent.</strong></li></ul>
+<h3>Messages from GitHub</h3>
+<p>GitHub tells us each time a workflow run is requested, starts or finishes in a repository that has Tockodile, including runs we didn’t start. These messages can include personal data, such as the username of the person who started a run, and a commit’s message, author name and email address. We check whether the run is one of ours. If it is, we keep only how it ended. We don’t store the rest.</p>
+<p>GitHub also tells us when Tockodile is installed or removed, and when you take back its access to your GitHub account. We use that to delete data.</p>
+<h3>When an AI agent sets up Tockodile for you</h3>
+<p>An AI agent can propose a setup for your repository. We store the proposal, including the repository name, the agent’s name, the schedules and any webhook URL it contains. A proposal expires 24 hours after it’s made. Nothing is scheduled until you sign in with GitHub and approve it.</p>
+<p>When you approve or reject a proposal, we delete its schedules and webhook URL straight away. We keep the outcome until the 24 hours are up, so the agent can check it. If you approve, the schedules and any webhook you use are saved for your repository.</p>
+<p>If you approve, the agent gets a key that works for that repository only. We store a one-way hash of the key, not the key itself, with the agent’s name, your GitHub username and ID number, and when the key was made and last used. When the agent uses the key, we ask GitHub whether you can still write to the repository. Anyone who can write to the repository can see those details and revoke the key. The company that makes your agent handles what you tell the agent under its own policy.</p>
+<h3>When you tell us where you heard about us</h3>
+<p>We may ask where you heard about Tockodile. You don’t have to answer. If you do, we use your answer to understand how people find us.</p>
+<h3>When you contact us</h3>
+<p>The form on our contact page is handled by sendm8 (sendm8.com), our other product. It receives what you type, the page you sent it from, your browser type, your country and a one-way hash of your IP address. See <a href="https://sendm8.com/privacy">sendm8’s privacy policy</a>. sendm8 keeps a copy and emails it to <a href="mailto:hello@tockodile.com">hello@tockodile.com</a>. Email to that address is forwarded by Cloudflare to a Gmail inbox, which Google hosts.</p>
+<h3>When you use the website</h3>
+<p>Cloudflare, which hosts Tockodile, logs requests that reach our code. A log can include the address requested, the time, your IP address, your browser type and any error. We use logs to fix faults and stop abuse.</p>
+<h3>How Tockodile is used</h3>
+<p>We keep records of how Tockodile is used, so that we can run, support and improve it. They can include your GitHub account details, when you signed in and which features you’ve used. We also count visits to our pages and the sites people come from, without using cookies.</p>
+<h2>Why we use it, and our lawful basis</h2>
+<table><thead><tr><th>What for</th><th>Lawful basis</th></tr></thead><tbody><tr><td>Signing you in, running your schedules, and sending your alerts or emails about problems</td><td>Our contract with you: the <a href="/terms">terms of service</a></td></tr><tr><td>Sending the welcome email, and keeping a note of who has had it or has stopped our emails</td><td>Legitimate interests: helping people start, and respecting their choices</td></tr><tr><td>Handling data about other people in a repository, such as a name in a message from GitHub</td><td>Legitimate interests: running the service that the repository’s owner asked for</td></tr><tr><td>Keeping the service secure, stopping abuse and fixing faults</td><td>Legitimate interests: keeping Tockodile safe and working</td></tr><tr><td>Understanding how Tockodile is used and how people find it</td><td>Legitimate interests: running, supporting and improving the service</td></tr><tr><td>Answering your messages</td><td>Legitimate interests: replying to people who contact us</td></tr><tr><td>Meeting legal duties, such as answering a data request</td><td>Legal obligation</td></tr></tbody></table>
+<p>You don’t have to give us any data. Without a GitHub sign-in, though, we can’t run schedules for you, and without an alert webhook or an email address we can’t tell you about problems with them. We make no decisions about you by automated means that have legal or similarly significant effects.</p>
+<h2>Your right to object</h2>
+<p><strong>You can object at any time to anything we do on the basis of legitimate interests.</strong> Email <a href="mailto:hello@tockodile.com">hello@tockodile.com</a> and say what you object to. We’ll stop unless we have a compelling reason that the law accepts.</p>
+<h2>Who receives it</h2>
+<table><thead><tr><th>Who</th><th>What for</th></tr></thead><tbody><tr><td>Cloudflare</td><td>Hosting, storage, logs and email forwarding</td></tr><tr><td>GitHub</td><td>Sign-in, starting workflows and checking runs</td></tr><tr><td>Slack or Discord</td><td>Your alerts, sent to the channel you chose</td></tr><tr><td>Resend</td><td>Sending our emails: your address, and what the email says</td></tr><tr><td>Our internal messaging provider</td><td>Running, supporting and improving the service</td></tr><tr><td>sendm8, also run by m8team</td><td>Our contact form</td></tr><tr><td>Google</td><td>The Gmail inbox that receives our email</td></tr></tbody></table>
+<p>We may also share data if the law requires it. If Tockodile passes to a new operator, such as a company we set up, your data would go with it, and we’d tell you here first.</p>
+<p>Anyone who can write to a repository on GitHub can see its schedules and recent runs in Tockodile.</p>
+<h2>Where it’s held</h2>
+<p>We ask Cloudflare to keep repository data in eastern North America, close to GitHub’s servers, so it’s likely to be stored in the United States. The same goes for your email address. Resend sends our emails from Ireland, and stores its records of them in the United States. The other companies above may also handle data in the US and elsewhere. For transfers out of the UK, we rely on UK adequacy regulations, including the UK Extension to the EU-US Data Privacy Framework for companies certified under it, or on contracts approved for the purpose, such as the UK Addendum to the EU’s standard contractual clauses. If you’re in the EU, your data also comes to us in the UK, which the European Commission has decided protects personal data adequately. Email us for a copy of the safeguards that apply.</p>
+<h2>How long we keep it</h2>
+<ul><li><strong>Sign-in cookie:</strong> up to 8 hours, or until you sign out. Signing out also asks GitHub to cancel the token.</li><li><strong>Schedules and alert webhook:</strong> until you delete or replace them, or remove Tockodile from the repository.</li><li><strong>Emails waiting to be sent:</strong> until they’re sent, or we stop trying. That’s usually seconds, and less than a day.</li><li><strong>Your email address, for problems with a job:</strong> until you stop the emails, someone else saves a job in that repository, the repository gets a Slack or Discord webhook, or its last job is deleted. We also delete it if you remove Tockodile from the repository or from your GitHub account, or if you can’t write to the repository when there’s a problem to tell you about.</li><li><strong>When we emailed about a repository:</strong> 30 days or a little longer, so that we keep to the limit.</li><li><strong>The note that you’ve had the welcome:</strong> until you remove Tockodile from your GitHub account.</li><li><strong>The note that you’ve stopped our emails:</strong> until you ask us to delete it.</li><li><strong>Resend’s records of our emails:</strong> about 30 days. If email to your address is refused, or you mark ours as spam, Resend keeps the address for longer so that nothing more is sent to it.</li><li><strong>Finished runs:</strong> about the latest 50 for each schedule. Deleting the schedule deletes them.</li><li><strong>Waiting alerts:</strong> until they’re delivered, or we stop trying.</li><li><strong>Agent proposals:</strong> up to 24 hours.</li><li><strong>Agent keys:</strong> until they’re revoked, or you remove Tockodile from the repository.</li><li><strong>Cloudflare’s logs:</strong> up to 7 days.</li><li><strong>Records of how you use Tockodile:</strong> about 12 months after you last sign in, or until you take back Tockodile’s access to your GitHub account.</li><li><strong>Emails, contact messages and our internal messages:</strong> until we no longer need them to help you, fix a fault or understand how the service is used. Ask us and we’ll delete yours sooner, unless the law says we must keep it.</li></ul>
+<p>When you uninstall Tockodile, or take a repository off its list, GitHub tells us and we delete that repository’s data. If you switch from “All repositories” to “Only select repositories”, GitHub doesn’t tell us which ones you left out. So we also check once a day, and delete a repository’s data after three checks in a row find that Tockodile isn’t on it. Email us if you want it deleted sooner.</p>
+<p>Cloudflare can restore a database to an earlier point for 30 days, so deleted data can be recovered for that long. We’d only do that to undo a serious fault.</p>
+<h2>Your rights</h2>
+<p>You can ask us to:</p>
+<ul><li>give you a copy of your data</li><li>correct it</li><li>delete it</li><li>limit how we use it</li><li>give you the data you provided in a form you can move elsewhere, where we use it under our contract with you.</li></ul>
+<p>You can also object, as described above. Email <a href="mailto:hello@tockodile.com">hello@tockodile.com</a>. It’s free, and we’ll reply within one month. We may need to check that you control the GitHub account or repository.</p>
+<h2>Complaints</h2>
+<p>If you’re unhappy with how we use your data, email <a href="mailto:hello@tockodile.com">hello@tockodile.com</a> with “Data complaint” in the subject. We’ll acknowledge it within 30 days, look into it without undue delay, and tell you the outcome.</p>
+<p>You can also complain to the UK’s Information Commissioner’s Office at <a href="https://ico.org.uk/make-a-complaint/">ico.org.uk/make-a-complaint</a> or on 0303 123 1113. If you’re in the EU, you can complain to your own data protection authority.</p>
+<h2>Cookies</h2>
+<p>We set two cookies. Both are needed for sign-in, so we don’t ask for consent.</p>
+<ul><li><code>__Host-signin</code> protects the sign-in while you’re at GitHub. It lasts up to 10 minutes.</li><li><code>__Host-session</code> keeps you signed in. It lasts up to 8 hours.</li></ul>
+<p>We also keep up to three things in your browser’s own storage, only to make the page work: the repository you last looked at, a note that we’ve asked where you heard about us, and which agent’s setup to go back to while you install Tockodile. The last one goes when you come back from GitHub. The others stay until you clear your browser’s data for this site.</p>
+<p>There are no analytics or advertising cookies.</p>
+<h2>Changes</h2>
+<p><strong>31 December 2026:</strong> we started keeping records of how Tockodile is used, including page visits.</p>
+<p>We’ll post changes here and update the date above. We don’t hold an email address for everyone, so for a significant change we’ll also put a notice on the website before it takes effect.</p>
+</main>
+<!-- site-footer -->
+<!-- Written by scripts/site-chrome.mjs. Don't edit it here. -->
+<footer class="site-footer">
+  <div class="site-footer-top">
+    <div class="site-email"><p>Questions?</p><a href="mailto:hello@tockodile.com">hello@tockodile.com</a></div>
+    <nav aria-label="Product"><h2>Product</h2><ul><li><a href="/start">Continue with GitHub</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/#down">If GitHub is down</a></li><li><a href="/app">Your jobs</a></li></ul></nav>
+    <nav aria-label="Help"><h2>Help</h2><ul><li><a href="/#install">Set up</a></li><li><a href="/agents">AI agents</a></li><li><a href="/when-to-use">When to use it</a></li><li><a href="/contact">Contact</a></li></ul></nav>
+    <nav aria-label="Compare"><h2>Compare</h2><ul><li><a href="/vs/github-schedule">GitHub’s own schedule</a></li><li><a href="/vs/cron-job-org">cron-job.org</a></li><li><a href="/vs/cloudflare-worker">Cloudflare Worker</a></li><li><a href="/vs/actions-cron">Actions Cron</a></li><li><a href="/vs/exectly">Exectly</a></li><li><a href="/vs">Compare them all</a></li></ul></nav>
+    <nav aria-label="Guides"><h2>Guides</h2><ul><li><a href="/blog/github-actions-cron-delayed">Jobs that start late</a></li><li><a href="/blog/github-actions-schedule-not-running">Jobs that don’t run</a></li><li><a href="/blog/scheduled-workflow-disabled-60-days">Turned off after 60 days</a></li><li><a href="/blog/github-actions-cron-timezone">Set the timezone</a></li><li><a href="/blog/github-actions-missed-run-alerts">Get told about missed runs</a></li><li><a href="/blog/trigger-github-actions-workflow-api">Start a workflow by API</a></li><li><a href="/blog/workflow-dispatch-api-errors">Fix API errors</a></li><li><a href="/blog/keepalive-workflow-alternatives">Replace a keepalive action</a></li><li><a href="/blog">All guides</a></li></ul></nav>
+    <section class="site-built" aria-label="Who makes Tockodile">
+      <p>Built by <a href="https://turtledovecyber.com">Turtledove Cyber</a>, a cyber security company in Sheffield, UK.</p>
+      <ul><li><a href="https://github.com/JacobDavidAlcock"><img src="/team/jacob.jpg" width="40" height="40" alt="" loading="lazy"><span><b>Jacob</b> Builds Tockodile</span></a></li><li><a href="https://turtledovecyber.com/about/"><img src="/team/savva.jpg" width="40" height="40" alt="" loading="lazy"><span><b>Savva</b> Director, Turtledove Cyber</span></a></li></ul>
+    </section>
+  </div>
+  <img class="site-asleep" src="/asleep.svg" width="252" height="68" alt="" loading="lazy">
+  <div class="site-water"><nav aria-label="Legal"><ul><li><a href="/privacy" aria-current="page">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></nav><p>We also make <a href="https://sendm8.com">sendm8</a>.</p></div>
+</footer>
+<!-- /site-footer -->
+</body>
+</html>

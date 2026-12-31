@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your jobs: Tockodile</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' role='img' aria-label='Tockodile'%3E%3Crect width='32' height='32' rx='7' fill='%230F3B2C'/%3E%3Cpath fill='%23A9DC4F' d='M2.500 27.500V12h14c4 0 5 3.500 8.500 3.500 3 0 4.500 2 4.500 4.500v3.500c0 2.500-1.500 4-4 4z'/%3E%3Ccircle cx='11' cy='12' r='8.500' fill='%23A9DC4F'/%3E%3Ccircle cx='11' cy='12' r='5.600' fill='%23fff'/%3E%3Cpath fill='none' stroke='%230F3B2C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M11 8.900V12l2.300 1.500'/%3E%3Cpath fill='none' stroke='%230F3B2C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M29.500 20.500h-1.500l-3 3.300-3-3.300-3 3.300-3-3.300'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/paytone-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/figtree-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/app.css">
+<script src="/page.js" defer></script>
+<script src="/app.js" defer></script>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<svg width="0" height="0" class="defs" aria-hidden="true"><defs><symbol id="i-good" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#A9DC4F"/><path d="m6.800 12.400 3.500 3.500 7-7.400" fill="none" stroke="#0D2A20" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-bad" viewBox="0 0 24 24"><path d="M9.700 1.700a2.700 2.700 0 0 1 4.600 0l9.200 16.100a2.700 2.700 0 0 1-2.300 4H2.800a2.700 2.700 0 0 1-2.300-4z" fill="#B23A1E"/><path d="M12 7.500v6.200M12 17.700v.1" stroke="#fff" stroke-width="2.800" stroke-linecap="round"/></symbol><symbol id="i-late" viewBox="0 0 24 24"><circle cx="12" cy="12" r="12" fill="#F2B632"/><path d="M12 6v6.300l4 2.400" fill="none" stroke="#0D2A20" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round"/></symbol><symbol id="i-busy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.500" fill="none" stroke="#CFE3BD" stroke-width="3"/><path d="M12 1.500A10.500 10.500 0 0 1 22.500 12" fill="none" stroke="#1F7A4D" stroke-width="3" stroke-linecap="round"/></symbol><symbol id="i-none" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10.700" fill="none" stroke="#8A9A85" stroke-width="2.600" stroke-dasharray="4.200 4.200"/></symbol></defs></svg>
+<!-- site-header -->
+<!-- Written by scripts/site-chrome.mjs. Don't edit it here. -->
+<header class="site-header">
+  <a class="site-skip" href="#site-content">Skip to content</a>
+  <a class="site-logo" href="/"><img src="/logo.svg" width="169" height="34" alt="Tockodile"></a>
+  <form class="site-account" method="post" action="/logout" id="who" hidden><span id="login"></span><button>Sign out</button></form>
+  <a class="site-start" id="headerStart" href="/start" hidden>Continue with GitHub</a>
+  <span id="site-content" tabindex="-1"></span>
+</header>
+<!-- /site-header -->
+<main>
+  <div id="pick" hidden>
+    <label for="repo" id="repoLabel">Repository</label>
+    <select id="repo"></select>
+    <b id="onlyRepo"></b>
+    <button class="plain" type="button" id="search" hidden>Search</button>
+    <a href="/install">Add a repository</a>
+  </div>
+
+  <noscript><p>This page needs JavaScript to show your jobs. They still run without it.</p></noscript>
+
+  <!-- The same shape as the jobs below, so nothing moves when they arrive. -->
+  <div id="loading" aria-hidden="true">
+    <i class="sk-pick"></i>
+    <div class="top"><div><i class="sk-title"></i><i class="sk-line"></i></div><i class="sk-btn"></i></div>
+    <ul><li class="job"><i class="icon"></i><div class="what"><i></i><i></i></div><div class="last"><i></i><i></i></div><div class="next"><i></i><i></i></div><div class="do"><i></i></div></li><li class="job"><i class="icon"></i><div class="what"><i></i><i></i></div><div class="last"><i></i><i></i></div><div class="next"><i></i><i></i></div><div class="do"><i></i></div></li><li class="job"><i class="icon"></i><div class="what"><i></i><i></i></div><div class="last"><i></i><i></i></div><div class="next"><i></i><i></i></div><div class="do"><i></i></div></li></ul>
+  </div>
+  <p id="status" class="sr" role="status">Loading your repositories…</p>
+  <button class="btn" id="retry" type="button" hidden>Try again</button>
+
+  <!-- Shown instead of everything else when sign-in was cancelled or didn't work. -->
+  <section id="signedOut" hidden>
+    <h1 id="signedOutTitle" tabindex="-1"></h1>
+    <p class="lead" id="signedOutText"></p>
+    <a class="btn" id="signIn" href="/start">Continue with GitHub</a>
+    <p class="help">By continuing, you agree to the <a href="/terms">terms</a>. The <a href="/privacy">privacy policy</a> says what we store.</p>
+    <p>Tockodile asks for access to Actions, not to the files in your repositories. <a href="/privacy#access">See what that covers</a>. GitHub may say that it can “act on your behalf”. We only use that to see which repositories you can change, what their workflows are called, and your email address.</p>
+    <p><a href="/">Back to the homepage</a></p>
+  </section>
+
+  <!-- With several repositories, only the person knows which one they came for. -->
+  <form id="choose" hidden>
+    <h1 id="chooseTitle" tabindex="-1">Which repository?</h1>
+    <p class="lead">Pick one to see its jobs or add the first. You can switch at any time.</p>
+    <label id="findRepo" hidden>Search<input id="find" type="search" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Part of the name"></label>
+    <label>Repository<select id="chosen" required></select></label>
+    <button class="btn">Continue</button>
+    <p class="help">Not in the list? <a href="/install">Choose more repositories on GitHub</a>.</p>
+    <p class="help" id="tooMany" hidden>You have more repositories than we can list, so some are missing. On GitHub, give Tockodile only the ones that need it.</p>
+  </form>
+
+  <section id="waiting" hidden>
+    <h1 id="waitingTitle" tabindex="-1">Waiting for approval</h1>
+    <p class="lead">GitHub has asked an owner of your organisation to approve Tockodile. Come back here when they have.</p>
+    <a class="btn" href="/app?setup_action=request">Check again</a>
+    <p class="help">Don’t want to wait? <a href="/install">Choose a repository of your own</a>.</p>
+  </section>
+
+  <div id="detail" hidden>
+    <div class="top">
+      <div><h1 id="headline" tabindex="-1"></h1><p class="lead" id="sub"></p></div>
+      <button class="btn" id="add" type="button">Add a job</button>
+    </div>
+
+    <div id="alertsBroken" class="warning" role="alert" hidden>
+      <p><b>Your alerts aren’t getting through.</b> <span id="brokenText"></span></p>
+      <button class="btn light" type="button" id="fixAlerts">Fix it</button>
+    </div>
+
+    <div id="setup" hidden>
+      <ol id="guide">
+        <li><h2>Sign in with GitHub</h2><p class="done" id="done1"></p></li>
+        <li><h2>Choose your repositories</h2><p class="done" id="done2"></p>
+          <div class="step" id="step2"><p id="installText">GitHub will ask where to install Tockodile, and which repositories it can start jobs in. It asks for access to Actions, not to your files. Then you’ll come back here.</p>
+            <a class="btn" href="/install">Choose repositories</a>
+            <p class="help">If an owner of your organisation has to approve it, GitHub asks them for you.</p></div></li>
+        <li><h2>Add your first job</h2><p class="done" id="done3"></p>
+          <div class="step" id="step3"></div></li>
+        <li><h2>Change the workflow file</h2>
+          <div class="step" id="step4"></div></li>
+      </ol>
+      <aside><img class="tock" src="/tockodiles/setup-on-light.svg" width="660" height="450" alt="" loading="lazy">
+        <p>Working with an AI agent? <a href="/agents">Let it do this for you</a>. You only approve it.</p></aside>
+    </div>
+
+    <div id="noAlerts" class="panel" hidden>
+      <p><b>There are no alerts yet.</b> Add a Slack or Discord webhook, and we’ll message you if a job doesn’t start or fails. Until then, we only email the last person who saved a job, at most once a day.</p>
+      <button class="btn" type="button" id="addAlerts">Add alerts</button>
+    </div>
+
+    <ul id="jobs"></ul>
+    <p id="full" class="help" hidden>That’s 20 jobs, the most a repository can have.</p>
+
+    <section class="panel" id="heard" hidden>
+      <form id="heardForm">
+        <h2>Where did you hear about us?</h2>
+        <p class="help">You don’t have to answer. We only ask once.</p>
+        <div class="chips">
+          <button type="button" class="chip" data-from="ai">AI assistant or agent</button>
+          <button type="button" class="chip" data-from="search">Search</button>
+          <button type="button" class="chip" data-from="github">GitHub</button>
+          <button type="button" class="chip" data-from="friend">Friend or colleague</button>
+          <button type="button" class="chip" data-from="social">Social media</button>
+          <button type="button" class="chip" data-from="other">Somewhere else</button>
+          <button type="button" class="plain" data-from="skipped">Skip</button>
+        </div>
+        <div id="heardOther" class="inline" hidden>
+          <label>Where?<input id="heardWords" maxlength="100" autocomplete="off"></label>
+          <button class="btn">Send</button>
+        </div>
+      </form>
+      <p id="heardThanks" class="result" tabindex="-1" hidden></p>
+    </section>
+
+    <div id="settings">
+      <section id="alertsSet">
+        <h2>Alerts</h2>
+        <p><span id="alertsNow"></span> <button class="plain" type="button" id="changeAlerts">Change</button></p>
+      </section>
+      <section id="agents" hidden>
+        <h2>Agent keys</h2>
+        <p>Each key lets an AI agent see, add, change and delete jobs in this repository. It can’t see or change where alerts go.</p>
+        <ul id="keys"></ul>
+      </section>
+    </div>
+  </div>
+
+  <dialog id="dialog" aria-labelledby="dialogTitle">
+    <div class="bar"><h2 id="dialogTitle" tabindex="-1"></h2><button class="plain" type="button" id="close">Close</button></div>
+    <div id="dialogBody"></div>
+  </dialog>
+
+  <!-- These move into the guide or the dialog, whichever needs them. -->
+  <div id="parts" hidden>
+    <form id="alerts">
+      <label>Slack or Discord webhook URL<input id="url" type="url" required placeholder="https://hooks.slack.com/services/…" autocomplete="off" spellcheck="false" aria-describedby="urlHelp"></label>
+      <p class="help" id="urlHelp">Make one in <a href="https://api.slack.com/messaging/webhooks" target="_blank" rel="noopener">Slack</a>, or in Discord under <b>Server settings</b>, <b>Integrations</b>. We’ll send it a test message.</p>
+      <button class="btn">Save and send a test</button>
+      <p class="result" id="alertsResult" role="status"></p>
+    </form>
+
+    <form id="schedule">
+      <p id="noFiles" hidden>We can’t see any workflows in this repository. <a id="newFile" target="_blank" rel="noopener">Make one on GitHub</a> first, or pick another repository. If you’re sure it’s there, type its name.</p>
+      <div id="chooseFile"><label for="file">Workflow file</label><select id="file"></select></div>
+      <div id="typeFile"><label for="workflow">Workflow file name</label><input id="workflow" placeholder="nightly-backup.yml" pattern="[A-Za-z0-9_.\-]+\.ya?ml" title="A file name ending in .yml or .yaml" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="fileHelp">
+        <p class="help" id="fileHelp">It has to be in <code>.github/workflows</code> on the default branch. If it’s new, merge it first.</p></div>
+
+      <div class="pair">
+        <label>How often<select id="often">
+          <option value="day">Every day</option><option value="weekdays">Monday to Friday</option><option value="days">Certain days</option>
+          <option value="month">Every month</option><option value="hour">Every hour</option><option value="minutes">Every few minutes</option><option value="cron">Cron expression</option></select></label>
+        <label data-for="day weekdays days month">At<input id="time" type="time" required></label>
+        <label data-for="hour">Minutes past the hour<input id="past" type="number" min="0" max="59" required></label>
+        <label data-for="minutes">Every<select id="step"><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option></select></label>
+        <label data-for="cron">Cron<input id="cron" class="mono" required autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="cronHelp"></label>
+      </div>
+      <fieldset data-for="days"><legend>On</legend><div class="days"><label class="day"><input type="checkbox" name="days" value="1" checked><span aria-hidden="true">Mon</span><span class="sr">Monday</span></label><label class="day"><input type="checkbox" name="days" value="2"><span aria-hidden="true">Tue</span><span class="sr">Tuesday</span></label><label class="day"><input type="checkbox" name="days" value="3"><span aria-hidden="true">Wed</span><span class="sr">Wednesday</span></label><label class="day"><input type="checkbox" name="days" value="4"><span aria-hidden="true">Thu</span><span class="sr">Thursday</span></label><label class="day"><input type="checkbox" name="days" value="5"><span aria-hidden="true">Fri</span><span class="sr">Friday</span></label><label class="day"><input type="checkbox" name="days" value="6"><span aria-hidden="true">Sat</span><span class="sr">Saturday</span></label><label class="day"><input type="checkbox" name="days" value="0"><span aria-hidden="true">Sun</span><span class="sr">Sunday</span></label></div></fieldset>
+      <label data-for="month">Day of the month<select id="date"></select></label>
+      <p class="help" id="cronHelp" data-for="cron">Minute, hour, day, month, weekday. <code>0 9-17 * * *</code> is every hour from 09:00 to 17:00.</p>
+      <label>Timezone<select id="timezone"></select></label>
+      <p id="preview" role="status"></p>
+
+      <details id="more">
+        <summary><span id="moreText"></span> <u>Change</u></summary>
+        <div class="fields">
+          <label>Name, used in alerts<input id="name" required pattern="[A-Za-z0-9_.\-]{1,100}" title="Letters, digits, dots, dashes and underscores" maxlength="100" autocomplete="off" autocapitalize="off" spellcheck="false"></label>
+          <label>Branch or tag<input id="ref" required autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="refHelp"></label>
+          <p class="help" id="refHelp">Tockodile can’t check this until the job runs, so copy it exactly.</p>
+        </div>
+      </details>
+      <div class="actions"><button class="btn" id="save">Save job</button><span id="remove"></span></div>
+      <p class="result" id="scheduleResult" role="status"></p>
+    </form>
+
+    <div id="change">
+      <p id="changeWhy" class="bad"></p>
+      <p>Tockodile can only start <b class="file"></b> if it has <code>workflow_dispatch</code>. If it has <code>schedule</code>, take that out, or the job runs twice. Keep any other triggers.</p>
+      <p class="help">If the file has a condition that checks for <code>schedule</code>, change that too. Otherwise that part is skipped, and we can’t tell.</p>
+      <div class="swap">
+        <figure><figcaption>Take out</figcaption><pre><del>on:
+  schedule:
+    - cron: "…"</del></pre></figure>
+        <figure><figcaption>Put in <button class="plain" type="button" id="copy">Copy</button></figcaption><pre id="yaml">on:
+  workflow_dispatch:</pre></figure>
+      </div>
+      <div class="actions"><a class="btn" id="editFile" target="_blank" rel="noopener">Edit it on GitHub</a><span class="help" id="branches"></span></div>
+      <div class="actions"><button class="btn lime" type="button" id="tryIt">Run it now to check</button><span class="help">This really runs the job.</span></div>
+      <p class="result" id="changeResult" role="status"></p>
+    </div>
+  </div>
+  <p id="toast" role="status"></p>
+</main>
+<!-- site-footer -->
+<!-- Written by scripts/site-chrome.mjs. Don't edit it here. -->
+<footer class="site-footer site-footer-short">
+  <img class="site-asleep" src="/asleep.svg" width="252" height="68" alt="" loading="lazy">
+  <div class="site-water"><nav aria-label="Help and legal"><ul><li><a href="/contact">Contact</a></li><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></nav></div>
+</footer>
+<!-- /site-footer -->
+</body>
+</html>

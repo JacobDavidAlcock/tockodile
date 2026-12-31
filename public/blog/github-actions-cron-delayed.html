@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitHub Actions cron running late or skipped? Causes and fixes</title>
+<meta name="description" content="Why a scheduled GitHub Actions workflow starts hours late or never, how to check yours in one command, and which fixes work, with measurements from 2026.">
+<link rel="canonical" href="https://tockodile.com/blog/github-actions-cron-delayed">
+<meta name="theme-color" content="#0F3B2C">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tockodile">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="GitHub Actions cron running late or skipped? Causes and fixes">
+<meta property="og:description" content="Why a scheduled GitHub Actions workflow starts hours late or never, how to check yours in one command, and which fixes work, with measurements from 2026.">
+<meta property="og:url" content="https://tockodile.com/blog/github-actions-cron-delayed">
+<meta property="og:image" content="https://tockodile.com/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tockodile: start GitHub Actions on time">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preload" href="/fonts/paytone-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/figtree-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/article.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Why your GitHub Actions cron runs late, and what to do","description":"Why a scheduled GitHub Actions workflow starts hours late or never, how to check yours in one command, and which fixes work, with measurements from 2026.","url":"https://tockodile.com/blog/github-actions-cron-delayed","mainEntityOfPage":"https://tockodile.com/blog/github-actions-cron-delayed","image":"https://tockodile.com/share.png","datePublished":"2026-12-31","dateModified":"2026-12-31","inLanguage":"en-GB","author":{"@id":"https://tockodile.com/#org"},"publisher":{"@id":"https://tockodile.com/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tockodile.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://tockodile.com/blog"},{"@type":"ListItem","position":3,"name":"Why GitHub Actions cron runs late","item":"https://tockodile.com/blog/github-actions-cron-delayed"}]},{"@type":"Organization","@id":"https://tockodile.com/#org","name":"Tockodile","url":"https://tockodile.com/","logo":"https://tockodile.com/favicon.svg","parentOrganization":{"@type":"Organization","name":"Turtledove Cyber","url":"https://turtledovecyber.com"}}]}</script>
+</head>
+<body>
+<!-- site-header -->
+<!-- Written by scripts/site-chrome.mjs. Don't edit it here. -->
+<header class="site-header">
+  <a class="site-skip" href="#site-content">Skip to content</a>
+  <a class="site-logo" href="/"><img src="/logo.svg" width="169" height="34" alt="Tockodile"></a>
+  <button class="site-menu" type="button" popovertarget="site-nav">Menu<span></span></button>
+  <nav class="site-nav" id="site-nav" aria-label="Main" popover>
+    <ul><li><a href="/#install">Set up</a></li><li><a href="/agents">AI agents</a></li><li><a href="/vs">Compare</a></li><li><a href="/#pricing">Pricing</a></li></ul>
+    <a class="site-start" href="/start">Continue with GitHub</a>
+  </nav>
+  <span id="site-content" tabindex="-1"></span>
+</header>
+<!-- /site-header -->
+<main class="with-side">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/blog">Blog</a></nav>
+<article>
+<h1>Why your GitHub Actions cron runs late, and what to do</h1>
+<p class="by">Published by Tockodile. Facts and links checked on <time datetime="2026-12-31">31 December 2026</time>. We make Tockodile, one of the options here.</p>
+<p class="lead">GitHub doesn’t promise to start a scheduled workflow on time, or at all. In late 2026, delays of several hours are common. If the time matters, keep the job in GitHub Actions but start it from another clock, through <code>workflow_dispatch</code>.</p>
+
+<h2>Check your own workflow first</h2>
+<p>This lists the last 30 scheduled runs, with the time GitHub created each one and the time it started. Times are in UTC.</p>
+<pre tabindex="0"><code>gh run list -R OWNER/REPO --workflow nightly.yml --event schedule --limit 30 \
+  --json createdAt,startedAt,conclusion \
+  --jq '.[] | [.createdAt, .startedAt, .conclusion] | @tsv'</code></pre>
+<ul>
+<li><b>Created within a few minutes of your cron time:</b> your schedule is fine.</li>
+<li><b>Created hours late:</b> GitHub’s scheduler is late. Changing your YAML is unlikely to fix it.</li>
+<li><b>Created on time but started late:</b> the run is waiting for something else, such as a free runner or a <code>concurrency</code> group. Another clock won’t help.</li>
+<li><b>No recent runs:</b> the schedule may be off. Go through <a href="/blog/github-actions-schedule-not-running">the checklist for schedules that don’t run</a>.</li>
+</ul>
+
+<h2>How late is normal?</h2>
+<p>GitHub’s docs say the schedule event “can be delayed during periods of high loads”, and that “some queued jobs may be dropped” (<a href="https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule">GitHub Docs</a>). They don’t say how late or how often. These people measured it:</p>
+<table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Who measured</th><th scope="col" role="columnheader">What they looked at</th><th scope="col" role="columnheader">What they found</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th scope="row" role="rowheader"><a href="https://quickstatus.dev/blog/github-actions-cron-delay/">QuickStatus</a>, December 2026</th><td role="cell" data-l="What they looked at">11,306 daily runs from 392 public workflows</td><td role="cell" data-l="What they found">Half the runs started at least 8 hours 11 minutes late. About 1 in 5 started within 15 minutes</td></tr>
+<tr role="row"><th scope="row" role="rowheader"><a href="https://runwisp.com/blog/github-actions-cron-every-5-minutes/">RunWisp</a>, December 2026</th><td role="cell" data-l="What they looked at">636 public workflows set to run hourly or more often</td><td role="cell" data-l="What they found">547 ran one to three times a day, whatever their schedule asked for</td></tr>
+<tr role="row"><th scope="row" role="rowheader"><a href="https://www.loopwerk.io/articles/2026/github-actions-schedule-reliability/">Loopwerk</a>, December 2026</th><td role="cell" data-l="What they looked at">56 scheduled times for one workflow</td><td role="cell" data-l="What they found">Median delay 7 hours 48 minutes. Six never ran</td></tr>
+<tr role="row"><th scope="row" role="rowheader"><a href="https://josephhall.org/blog/small-bake-off/">Joseph Lorenzo Hall</a>, August 2026</th><td role="cell" data-l="What they looked at">One daily job over ten days</td><td role="cell" data-l="What they found">Median delay about 26 minutes. The worst was over ten hours</td></tr>
+</tbody></table>
+<p class="note">QuickStatus and RunWisp sell or make tools in this area, and so do we. None of these is a random sample of all workflows.</p>
+<p>We also counted the runs of <a href="https://github.com/riki137/gha-cron-canary">a public test workflow</a> that RunWisp set up. It asks to run every 5 minutes. From 6 to 30 December 2026 that’s 7,200 runs. GitHub’s API shows 84.</p>
+
+<h2>Why it happens</h2>
+<p>The delay comes before the run exists. In <a href="https://github.com/orgs/community/discussions/207346">one report on GitHub’s forum</a>, runs were created hours late but started the same second. Starting the same workflow by hand took seconds. So the runners were free, and the schedule was the slow part.</p>
+<p>Loopwerk published a reply from GitHub support. It describes “a known, platform-side issue affecting the schedule service” since late May 2026, with improvements in progress and no date (<a href="https://www.loopwerk.io/articles/2026/github-actions-schedule-reliability/">Loopwerk</a>). We haven’t found a public statement from GitHub that says the same.</p>
+
+<h2>What to do</h2>
+<h3>1. If late is fine, plan for late</h3>
+<p>Many jobs only need to run once a day, at some point. Leave those on <code>schedule</code>, and make a late or repeated run harmless:</p>
+<ul>
+<li>Work out what to process from the last successful run, not from the current time.</li>
+<li>Don’t assume the date. A job due at 23:00 can start the next day.</li>
+<li><a href="/blog/github-actions-missed-run-alerts">Set up an alert for a run that never happens</a>, because GitHub won’t send one.</li>
+</ul>
+
+<h3>2. Move off the start of the hour, but don’t expect much</h3>
+<p>GitHub recommends this, and it costs nothing: use <code>17 2 * * *</code>, not <code>0 2 * * *</code>. But <a href="https://quickstatus.dev/blog/github-actions-cron-delay/">QuickStatus</a> found that workflows set to minute 17 were no more punctual than those set to minute 0.</p>
+
+<h3>3. If the time matters, use another clock</h3>
+<p>Add <code>workflow_dispatch</code>, so that something else can start the workflow. Remove <code>schedule</code>, or the job can run twice:</p>
+<pre tabindex="0"><code>on:
+  workflow_dispatch:</code></pre>
+<p>Then start it with a request to GitHub’s API at the right time:</p>
+<pre tabindex="0"><code>curl -fsS -X POST \
+  -H "Accept: application/vnd.github+json" \
+  -H "Authorization: Bearer $GITHUB_TOKEN" \
+  -H "X-GitHub-Api-Version: 2026-03-10" \
+  https://api.github.com/repos/OWNER/REPO/actions/workflows/nightly.yml/dispatches \
+  -d '{"ref":"main"}'</code></pre>
+<p>The token needs the <b>Actions</b> repository permission, set to write (<a href="https://docs.github.com/en/rest/actions/workflows#create-a-workflow-dispatch-event">GitHub Docs</a>). A fine-grained token limited to one repository is enough.</p>
+<p>Anything with a reliable clock can send that request:</p>
+<ul>
+<li><b>A server you already run.</b> Put the command in its crontab.</li>
+<li><b>cron-job.org.</b> Free, with nothing to host. <a href="/vs/cron-job-org">How to set it up</a>.</li>
+<li><b>A Cloudflare Worker.</b> About 40 lines of code. <a href="/vs/cloudflare-worker">Copy ours</a>.</li>
+<li><b>A GitHub App,</b> so there’s no token to look after. <a href="/">Tockodile</a> is ours. <a href="/vs/actions-cron">Actions Cron</a> is another.</li>
+</ul>
+<p>Whichever you choose, the job can still wait for a runner after GitHub accepts the request.</p>
+
+<h2 id="backup">Keep GitHub’s schedule as a backup</h2>
+<p>You can keep both triggers, and skip the scheduled run if the other clock has already done the job. This example is for a daily job in <code>nightly.yml</code>:</p>
+<pre tabindex="0"><code>name: Nightly backup
+on:
+  schedule:
+    - cron: "17 2 * * *"
+  workflow_dispatch:
+
+# A second run waits for the first to finish.
+concurrency: nightly-backup
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      recent: ${{ steps.runs.outputs.recent }}
+    steps:
+      - id: runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          since=$(date -u -d '20 hours ago' +%FT%TZ)
+          recent=$(gh run list --workflow nightly.yml --event workflow_dispatch \
+            --status success --created "&gt;=$since" --json databaseId --jq length)
+          echo "recent=$recent" &gt;&gt; "$GITHUB_OUTPUT"
+
+  backup:
+    needs: check
+    if: github.event_name != 'schedule' || needs.check.outputs.recent == '0'
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Your job goes here"</code></pre>
+<p>A backup run can still be hours late, and in a public repository GitHub still <a href="/blog/scheduled-workflow-disabled-60-days">turns the schedule off after 60 days without activity</a>.</p>
+
+<h2>What doesn’t help</h2>
+<p>In <a href="https://github.com/orgs/community/discussions/207346">the same forum report</a>, none of these fixed it: five different cron times, renaming the workflow file, turning the workflow off and on, and pushing more commits.</p>
+</article>
+<div class="side">
+<aside class="cta">
+<h2>Try Tockodile</h2>
+<p>It starts your workflows at the minute you set, and messages Slack or Discord if one doesn’t start or fails. It’s free for your own projects.</p>
+<p><a class="btn" href="/start">Continue with GitHub</a></p>
+</aside>
+<section class="next">
+<h2>Read next</h2>
+<ul>
+<li><a href="/blog/github-actions-missed-run-alerts">Alerts for failed and missed runs</a></li>
+<li><a href="/blog/github-actions-schedule-not-running">GitHub Actions schedule not running</a></li>
+<li><a href="/blog/trigger-github-actions-workflow-api">Start a workflow from the API</a></li>
+<li><a href="/vs/github-schedule">Compare: GitHub’s own schedule</a></li>
+</ul>
+</section>
+</div>
+</main>
+<!-- site-footer -->
+<!-- Written by scripts/site-chrome.mjs. Don't edit it here. -->
+<footer class="site-footer">
+  <div class="site-footer-top">
+    <div class="site-email"><p>Questions?</p><a href="mailto:hello@tockodile.com">hello@tockodile.com</a></div>
+    <nav aria-label="Product"><h2>Product</h2><ul><li><a href="/start">Continue with GitHub</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/#down">If GitHub is down</a></li><li><a href="/app">Your jobs</a></li></ul></nav>
+    <nav aria-label="Help"><h2>Help</h2><ul><li><a href="/#install">Set up</a></li><li><a href="/agents">AI agents</a></li><li><a href="/when-to-use">When to use it</a></li><li><a href="/contact">Contact</a></li></ul></nav>
+    <nav aria-label="Compare"><h2>Compare</h2><ul><li><a href="/vs/github-schedule">GitHub’s own schedule</a></li><li><a href="/vs/cron-job-org">cron-job.org</a></li><li><a href="/vs/cloudflare-worker">Cloudflare Worker</a></li><li><a href="/vs/actions-cron">Actions Cron</a></li><li><a href="/vs/exectly">Exectly</a></li><li><a href="/vs">Compare them all</a></li></ul></nav>
+    <nav aria-label="Guides"><h2>Guides</h2><ul><li><a href="/blog/github-actions-cron-delayed" aria-current="page">Jobs that start late</a></li><li><a href="/blog/github-actions-schedule-not-running">Jobs that don’t run</a></li><li><a href="/blog/scheduled-workflow-disabled-60-days">Turned off after 60 days</a></li><li><a href="/blog/github-actions-cron-timezone">Set the timezone</a></li><li><a href="/blog/github-actions-missed-run-alerts">Get told about missed runs</a></li><li><a href="/blog/trigger-github-actions-workflow-api">Start a workflow by API</a></li><li><a href="/blog/workflow-dispatch-api-errors">Fix API errors</a></li><li><a href="/blog/keepalive-workflow-alternatives">Replace a keepalive action</a></li><li><a href="/blog" aria-current="true">All guides</a></li></ul></nav>
+    <section class="site-built" aria-label="Who makes Tockodile">
+      <p>Built by <a href="https://turtledovecyber.com">Turtledove Cyber</a>, a cyber security company in Sheffield, UK.</p>
+      <ul><li><a href="https://github.com/JacobDavidAlcock"><img src="/team/jacob.jpg" width="40" height="40" alt="" loading="lazy"><span><b>Jacob</b> Builds Tockodile</span></a></li><li><a href="https://turtledovecyber.com/about/"><img src="/team/savva.jpg" width="40" height="40" alt="" loading="lazy"><span><b>Savva</b> Director, Turtledove Cyber</span></a></li></ul>
+    </section>
+  </div>
+  <img class="site-asleep" src="/asleep.svg" width="252" height="68" alt="" loading="lazy">
+  <div class="site-water"><nav aria-label="Legal"><ul><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></nav><p>We also make <a href="https://sendm8.com">sendm8</a>.</p></div>
+</footer>
+<!-- /site-footer -->
+</body>
+</html>

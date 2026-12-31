@@ -1,0 +1,125 @@
+/* The shared header and footer. scripts/site-chrome.mjs writes their HTML. */
+@font-face{font-family:Paytone;src:url(/fonts/paytone-one-latin.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Figtree;src:url(/fonts/figtree-latin-var.woff2) format("woff2");font-weight:300 900;font-display:swap}
+/* Spacing for every page. --site-edge lines the page up with the header. */
+:root{
+  --s1:8px;  /* a heading and its text */
+  --s2:12px; /* paragraphs, fields, rows in a list */
+  --s3:20px; /* inside a panel, and around its groups */
+  --s4:32px; /* sections */
+  --s5:clamp(36px,4vw,60px); /* bands of colour, and the end of a page */
+  --site-edge:max(clamp(18px,5.5vw,96px),calc(50% - 660px))}
+/* The scrollbar is always there, so that the header doesn't move between short and long pages. */
+html{overflow-y:scroll;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* A short page keeps its footer at the bottom of the window. */
+body:has(>.site-footer){display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
+body:has(>.site-footer)>*{flex:none}
+body:has(>.site-footer)>main{width:100%}
+/* While a page loads, the footer waits below the window, so that it doesn't jump when the content arrives. */
+main:has(>#loading:not([hidden])){min-height:100vh;min-height:100svh}
+.site-header,.site-footer{
+  --site-swamp:#0F3B2C;--site-water:#175841;--site-lime:#A9DC4F;--site-ink:#0D2A20;
+  font:500 1.0625rem/1.4 Figtree,system-ui,sans-serif}
+:is(.site-header,.site-footer),:is(.site-header,.site-footer) *{box-sizing:border-box}
+:is(.site-header,.site-footer) :is(ul,li,p,h2,form){margin:0;padding:0;list-style:none}
+:is(.site-header,.site-footer) a{color:inherit;text-decoration-thickness:auto;text-underline-offset:.18em}
+:is(.site-header,.site-footer) p{text-wrap:pretty}
+:is(.site-header,.site-footer) :focus-visible{outline:3px solid var(--site-lime);outline-offset:3px;border-radius:8px}
+#site-content:focus{outline:0}
+
+/* Header */
+.site-header{position:relative;z-index:2;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:clamp(20px,3vw,44px);
+  margin:0;padding:var(--s1) var(--site-edge);background:var(--site-swamp);color:#fff}
+/* The homepage's drawing has the same colour, and hangs from the top of the window. */
+.night .site-header{background:none}
+.site-logo{flex:none;display:flex;align-items:center;min-height:44px}
+.site-logo img{display:block;width:auto;height:34px}
+.site-skip{position:absolute;left:var(--site-edge);top:-80px;z-index:3;padding:11px 18px;border-radius:12px;background:#fff;font-weight:700}
+.site-header .site-skip{color:var(--site-ink)}
+.site-skip:focus{top:12px}
+#site-content{position:absolute;bottom:0}
+
+.site-menu{display:inline-flex;align-items:center;gap:12px;min-height:44px;margin:0 -10px 0 0;padding:0 10px;border:0;background:none;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.site-menu span{display:grid;gap:6px;width:22px}
+.site-menu span::before,.site-menu span::after{content:"";border-top:3px solid;transition:transform .15s}
+.site-header:has(:popover-open) .site-menu span::before{transform:translateY(4.5px) rotate(45deg)}
+.site-header:has(:popover-open) .site-menu span::after{transform:translateY(-4.5px) rotate(-45deg)}
+
+/* The menu, on small screens */
+.site-nav{position:absolute;inset:64px 12px auto;width:auto;height:auto;max-width:none;max-height:none;margin:0;padding:14px 22px 22px;border:0;border-radius:22px;background:var(--site-lime);color:var(--site-ink);overflow:visible}
+/* A gap around it, because the buttons it covers are the same green. */
+.site-nav:popover-open{box-shadow:0 0 0 6px var(--site-swamp)}
+.site-nav a{display:flex;align-items:center;min-height:52px;text-decoration:none}
+.site-nav li a{font:400 1.625rem/1.1 Paytone,"Arial Black",system-ui,sans-serif;letter-spacing:-.012em}
+.site-nav a:hover,.site-nav [aria-current]{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:.3em}
+.site-header .site-nav :focus-visible{outline-color:var(--site-ink);outline-offset:0}
+.site-nav .site-start{justify-content:center;margin-top:8px;padding:8px 20px;border-radius:14px;background:var(--site-swamp);color:#fff;font-weight:700}
+.site-nav .site-start:hover{text-decoration:none}
+.site-header [hidden]{display:none}
+/* Signed in: a username and one button, with no menu. */
+.site-account{display:flex;align-items:center;gap:16px;min-width:0}
+.site-account span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+:is(.site-account button,.site-header>.site-start){flex:none;display:flex;align-items:center;min-height:44px;padding:0 20px;border:0;border-radius:14px;background:var(--site-lime);color:var(--site-ink);font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
+:is(.site-account button,.site-header>.site-start):hover{background:#fff}
+/* Holds the place of the button. */
+body:has(#loading:not([hidden])) .site-header:has(.site-account[hidden])::after{content:"";flex:none;width:105px;height:44px;border-radius:14px;background:var(--site-water)}
+/* No room beside the logo. The page has its own button for signing in. */
+@media (max-width:35.99rem){
+  .site-account span{position:absolute;width:1px;height:1px;clip-path:inset(50%)}
+  .site-header>.site-start{display:none}
+}
+
+/* In rem, so large text gets the menu too. */
+@media (min-width:62rem){
+  .site-menu{display:none}
+  .site-nav:not(:popover-open){position:static;flex:1;display:flex;align-items:center;gap:8px;padding:0;background:none;color:inherit}
+  .site-nav:not(:popover-open) ul{flex:none;display:flex;gap:4px;margin-right:auto}
+  .site-nav:not(:popover-open) a{min-height:44px;padding:0 13px;font:600 1.0625rem/1.2 Figtree,system-ui,sans-serif;letter-spacing:0}
+  .site-nav:not(:popover-open) :is(a:hover,[aria-current]){text-decoration-thickness:3px;text-decoration-color:var(--site-lime);text-underline-offset:.5em}
+  .site-nav:not(:popover-open) .site-start{margin:0 0 0 6px;padding:0 20px;background:var(--site-lime);color:var(--site-ink);font-weight:700}
+  .site-nav:not(:popover-open) .site-start:hover{background:#fff;text-decoration:none}
+  .site-nav:not(:popover-open) :focus-visible{outline-color:var(--site-lime);outline-offset:3px}
+}
+
+/* Footer */
+html:has(.site-footer){background:#175841}
+.site-footer{position:relative;display:block;margin:auto 0 0;padding:var(--s4) 0 0;background:var(--site-swamp);color:#fff}
+.site-footer-top{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1.17fr) minmax(0,.83fr) minmax(0,1.2fr) minmax(0,1.4fr);gap:var(--s3) 28px;padding:0 var(--site-edge)}
+.site-footer h2{font:700 1.0625rem/1.4 Figtree,system-ui,sans-serif;letter-spacing:0;color:var(--site-lime)}
+.site-footer nav{display:block;margin:0}
+.site-footer nav a{display:inline-flex;align-items:center;min-width:44px;min-height:44px;text-decoration:none}
+.site-footer nav a:hover,.site-footer nav [aria-current=page]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em}
+.site-email{font:400 min(1.625rem,8vw)/1.2 Paytone,"Arial Black",system-ui,sans-serif;letter-spacing:-.012em}
+.site-email a{display:inline-flex;align-items:center;min-height:44px;text-underline-offset:.2em;text-decoration-thickness:2px;color:var(--site-lime)}
+.site-built{grid-column:2/-1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s2) 40px;padding:var(--s3) 0;border-top:1px solid #3A6A56}
+.site-built p{flex:1 1 15em;max-width:21em}
+.site-built ul{display:flex;flex-wrap:wrap;gap:12px 28px}
+.site-built li a{display:flex;align-items:center;gap:12px;min-height:44px;text-decoration:none}
+.site-built img{flex:none;width:40px;height:40px;border-radius:50%;object-fit:cover}
+.site-built span{font-size:1rem;line-height:1.35}.site-built b{display:block;font-weight:700}
+.site-built li a:hover b{text-decoration:underline;text-underline-offset:.2em}
+.site-asleep{display:block;width:270px;height:auto;margin:-68px 0 0 var(--site-edge)}
+.site-water{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px;padding:var(--s2) var(--site-edge);background:var(--site-water)}
+.site-water ul{display:flex;gap:0 24px}
+.site-water nav a{min-height:0}
+.site-water a{display:inline-block;padding:11px 0;margin:-11px 0}
+.site-footer-short{padding-top:var(--s3)}
+.site-footer-short .site-asleep{width:200px;margin:0 0 0 var(--site-edge)}
+/* Links are 44px tall for fingers. With only a mouse, they can sit closer. */
+@media not all and (any-pointer:coarse){.site-footer nav a{min-height:36px}}
+@media (max-width:77.99rem){
+  .site-footer-top{grid-template-columns:repeat(4,auto)}
+  .site-email{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px}
+  .site-email,.site-built{grid-column:1/-1}
+  .site-built{padding-bottom:0}
+  .site-asleep{width:200px;margin:0 var(--site-edge) 0 auto}
+}
+@media (max-width:35.99rem){
+  .site-water{row-gap:20px}
+  .site-footer-top{grid-template-columns:repeat(auto-fit,minmax(min(8.5rem,100%),1fr))}
+  .site-built ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(9.5rem,100%),1fr));gap:var(--s2);width:100%}
+  .site-built p{flex-basis:100%;max-width:none}
+}
+
+@media (prefers-reduced-motion:reduce){.site-menu span::before,.site-menu span::after{transition:none}}
+@media print{.site-header,.site-footer{display:none}}

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Terms of service: Tockodile</title>
+<meta name="description" content="The terms for using Tockodile.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' role='img' aria-label='Tockodile'%3E%3Crect width='32' height='32' rx='7' fill='%230F3B2C'/%3E%3Cpath fill='%23A9DC4F' d='M2.500 27.500V12h14c4 0 5 3.500 8.500 3.500 3 0 4.500 2 4.500 4.500v3.500c0 2.500-1.500 4-4 4z'/%3E%3Ccircle cx='11' cy='12' r='8.500' fill='%23A9DC4F'/%3E%3Ccircle cx='11' cy='12' r='5.600' fill='%23fff'/%3E%3Cpath fill='none' stroke='%230F3B2C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M11 8.900V12l2.300 1.500'/%3E%3Cpath fill='none' stroke='%230F3B2C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M29.500 20.500h-1.500l-3 3.300-3-3.300-3 3.300-3-3.300'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/paytone-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/figtree-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/legal.css">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<!-- site-header -->
+<!-- Written by scripts/site-chrome.mjs. Don't edit it here. -->
+<header class="site-header">
+  <a class="site-skip" href="#site-content">Skip to content</a>
+  <a class="site-logo" href="/"><img src="/logo.svg" width="169" height="34" alt="Tockodile"></a>
+  <button class="site-menu" type="button" popovertarget="site-nav">Menu<span></span></button>
+  <nav class="site-nav" id="site-nav" aria-label="Main" popover>
+    <ul><li><a href="/#install">Set up</a></li><li><a href="/agents">AI agents</a></li><li><a href="/vs">Compare</a></li><li><a href="/#pricing">Pricing</a></li></ul>
+    <a class="site-start" href="/start">Continue with GitHub</a>
+  </nav>
+  <span id="site-content" tabindex="-1"></span>
+</header>
+<!-- /site-header -->
+<main>
+<h1>Terms of service</h1>
+<p>Last updated: 31 December 2026</p>
+<p>These terms are an agreement between you and m8team, a small group of people based in the United Kingdom (“we”), who run Tockodile at tockodile.com. m8team isn’t a registered company. Contact us at <a href="mailto:hello@tockodile.com">hello@tockodile.com</a>. By installing Tockodile, signing in or approving a setup, you agree to them. If you do that for a company or other organisation, you confirm you’re allowed to agree on its behalf.</p>
+<p>The <a href="/privacy">privacy policy</a> explains how we use personal data.</p>
+<h2>What Tockodile does</h2>
+<p>Tockodile asks GitHub to start your GitHub Actions workflows at the times you set. It retries for a while if GitHub doesn’t accept the request, and sends a message to Slack or Discord if a job doesn’t start or goes wrong. If the repository has no Slack or Discord webhook, it emails the last person who saved a job there about some problems instead, with limits.</p>
+<p>Your workflows run on GitHub, not on Tockodile.</p>
+<h2>What we don’t promise</h2>
+<p><strong>We don’t promise that a job will start on time, start only once, or start at all. We also don’t promise that every alert will arrive.</strong> Tockodile depends on GitHub, Cloudflare, Slack, Discord and our email provider, and any of them can be slow or unavailable. After GitHub accepts a request, the job can still wait in GitHub’s queue.</p>
+<p>Don’t use Tockodile as the only safeguard for anything where a late, missed or repeated job could hurt someone or cause serious loss. Make important jobs safe to run twice, and check separately that they’ve finished.</p>
+<h2>What you’re responsible for</h2>
+<ul><li><strong>Your workflows:</strong> what they do, what they cost and what happens when they run, including when Tockodile starts them.</li><li><strong>GitHub’s charges:</strong> Actions minutes, storage and anything else GitHub bills for, including for runs that Tockodile starts. GitHub’s own terms apply to your use of GitHub.</li><li><strong>Permission:</strong> you must have the right to install Tockodile on a repository and to schedule its workflows. Anyone who can write to the repository on GitHub can change its schedules.</li><li><strong>Your alert channel:</strong> only add a Slack or Discord webhook that you’re allowed to use, and keep its URL private.</li></ul>
+<h2>AI agents</h2>
+<p>You can let an AI agent propose a setup. Read it before you approve it: check the repository, the workflows and the times. Only approve a setup you asked for.</p>
+<p>After you approve, the agent’s key can manage that repository’s schedules without asking you again. You’re responsible for what your agent does with it. If you stop trusting the agent, or the key leaks, revoke the key straight away.</p>
+<h2>Acceptable use</h2>
+<p>Don’t use Tockodile to:</p>
+<ul><li>break the law, or GitHub’s terms or acceptable use policies</li><li>run workflows for spam, malware, attacks on other systems, or cryptocurrency mining that GitHub doesn’t allow</li><li>start workflows in a repository without permission, or trick someone into approving a setup</li><li>get around our limits, for example by splitting one job across many schedules</li><li>overload, probe or disrupt Tockodile, except to report a security problem to us in good faith</li><li>use our name, logo or crocodiles in a way that suggests we run or approve something we don’t.</li></ul>
+<h2>Price</h2>
+<p>Tockodile is free at the moment. We plan to charge for team use later, and to keep it free for your own projects. Your own projects are repositories in your personal GitHub account. Repositories in a GitHub organisation count as team use, even if you’re its only member. We’ll never charge you unless you’ve chosen a paid plan. If something you use will need one, we’ll put a notice on the website at least 30 days before, so you can decide or leave.</p>
+<h2>Our software</h2>
+<p>Tockodile’s source code is public at <a href="https://github.com/JacobDavidAlcock/tockodile">github.com/JacobDavidAlcock/tockodile</a>, under the GNU Affero General Public License, version 3. A few files, such as our agent skill, are under the MIT licence instead. Those licences say what you can do with the code. These terms cover the service we run at tockodile.com, and don’t limit your rights under those licences. The licences don’t cover our name, logo, drawings, photos or articles, which we own or have permission to use. Your repositories, workflows and data stay yours.</p>
+<h2>Ending your use</h2>
+<p>You can stop at any time by deleting your schedules or uninstalling Tockodile from your repositories on GitHub. Uninstalling deletes a repository’s data, as the <a href="/privacy">privacy policy</a> describes.</p>
+<p>We may pause or block your use if you break these terms, or if we need to protect Tockodile or other people. Where it’s safe and practical, we’ll tell you why and give you a chance to put it right.</p>
+<p>We may also change or close Tockodile. If we close it, we’ll put a notice on the website at least 30 days before, unless something outside our control makes that impossible.</p>
+<h2>If something goes wrong</h2>
+<p><strong>Nothing in these terms limits liability that the law doesn’t allow us to limit.</strong> That includes liability for death or personal injury caused by negligence, and for fraud.</p>
+<p><strong>If you use Tockodile as a consumer</strong>, meaning mainly outside your trade, business or profession, you keep all your legal rights. We’re responsible for loss that’s a foreseeable result of our breaking these terms or not using reasonable care and skill. We’re not responsible for loss that wasn’t foreseeable, or for business losses. Citizens Advice can explain your rights.</p>
+<p><strong>If you use Tockodile for business</strong>, or for any organisation, the rest of this section applies as far as the law allows:</p>
+<ul><li>Tockodile is provided as it is and as available, and we exclude any warranties, conditions or terms that the law would otherwise imply.</li><li>We’re not liable for lost profits, revenue, business, goodwill or data, for GitHub’s charges, for what your workflows or AI agents do, or for indirect loss.</li><li>Our total liability to you for all claims, whether in contract, negligence or anything else, is limited to £100, or what you paid us in the 12 months before the claim if that’s more.</li><li>If someone makes a claim against us because of your workflows, or because you broke these terms, you’ll cover our reasonable costs and losses from it.</li></ul>
+<p><strong>We’re not responsible for delays or failures caused by things outside our control</strong>, such as an outage at GitHub, Cloudflare, Slack or Discord. If you’re a consumer, this doesn’t affect your legal rights.</p>
+<p><strong>These limits also protect each member of m8team</strong>, and anyone who works on Tockodile for us, and they can rely on them directly.</p>
+<h2>Changes to these terms</h2>
+<p>We may update these terms. We’ll post the new version here and change the date above. For a significant change, we’ll put a notice on the website at least 30 days before it takes effect, unless the law or a security problem means we must act sooner. If you don’t agree, stop using Tockodile and uninstall it before then.</p>
+<h2>Law and disputes</h2>
+<p>If something’s wrong, email <a href="mailto:hello@tockodile.com">hello@tockodile.com</a> first so we can try to fix it.</p>
+<p>The law of England and Wales governs these terms, and its courts can hear any dispute. If you’re a consumer living elsewhere, you keep any protection that your own country’s law gives you and can’t be signed away. If you live in Scotland or Northern Ireland, you can also go to court there.</p>
+<p>If a court finds that part of these terms can’t be enforced, the rest still applies. If we don’t enforce a term straight away, we can still do so later.</p>
+<p>We can transfer this agreement to another organisation, such as a company we set up to run Tockodile. We’ll put a notice on the website if we do, and it won’t reduce your rights. Apart from the people protected in “If something goes wrong”, nobody else can enforce these terms.</p>
+</main>
+<!-- site-footer -->
+<!-- Written by scripts/site-chrome.mjs. Don't edit it here. -->
+<footer class="site-footer">
+  <div class="site-footer-top">
+    <div class="site-email"><p>Questions?</p><a href="mailto:hello@tockodile.com">hello@tockodile.com</a></div>
+    <nav aria-label="Product"><h2>Product</h2><ul><li><a href="/start">Continue with GitHub</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/#down">If GitHub is down</a></li><li><a href="/app">Your jobs</a></li></ul></nav>
+    <nav aria-label="Help"><h2>Help</h2><ul><li><a href="/#install">Set up</a></li><li><a href="/agents">AI agents</a></li><li><a href="/when-to-use">When to use it</a></li><li><a href="/contact">Contact</a></li></ul></nav>
+    <nav aria-label="Compare"><h2>Compare</h2><ul><li><a href="/vs/github-schedule">GitHub’s own schedule</a></li><li><a href="/vs/cron-job-org">cron-job.org</a></li><li><a href="/vs/cloudflare-worker">Cloudflare Worker</a></li><li><a href="/vs/actions-cron">Actions Cron</a></li><li><a href="/vs/exectly">Exectly</a></li><li><a href="/vs">Compare them all</a></li></ul></nav>
+    <nav aria-label="Guides"><h2>Guides</h2><ul><li><a href="/blog/github-actions-cron-delayed">Jobs that start late</a></li><li><a href="/blog/github-actions-schedule-not-running">Jobs that don’t run</a></li><li><a href="/blog/scheduled-workflow-disabled-60-days">Turned off after 60 days</a></li><li><a href="/blog/github-actions-cron-timezone">Set the timezone</a></li><li><a href="/blog/github-actions-missed-run-alerts">Get told about missed runs</a></li><li><a href="/blog/trigger-github-actions-workflow-api">Start a workflow by API</a></li><li><a href="/blog/workflow-dispatch-api-errors">Fix API errors</a></li><li><a href="/blog/keepalive-workflow-alternatives">Replace a keepalive action</a></li><li><a href="/blog">All guides</a></li></ul></nav>
+    <section class="site-built" aria-label="Who makes Tockodile">
+      <p>Built by <a href="https://turtledovecyber.com">Turtledove Cyber</a>, a cyber security company in Sheffield, UK.</p>
+      <ul><li><a href="https://github.com/JacobDavidAlcock"><img src="/team/jacob.jpg" width="40" height="40" alt="" loading="lazy"><span><b>Jacob</b> Builds Tockodile</span></a></li><li><a href="https://turtledovecyber.com/about/"><img src="/team/savva.jpg" width="40" height="40" alt="" loading="lazy"><span><b>Savva</b> Director, Turtledove Cyber</span></a></li></ul>
+    </section>
+  </div>
+  <img class="site-asleep" src="/asleep.svg" width="252" height="68" alt="" loading="lazy">
+  <div class="site-water"><nav aria-label="Legal"><ul><li><a href="/privacy">Privacy</a></li><li><a href="/terms" aria-current="page">Terms</a></li></ul></nav><p>We also make <a href="https://sendm8.com">sendm8</a>.</p></div>
+</footer>
+<!-- /site-footer -->
+</body>
+</html>

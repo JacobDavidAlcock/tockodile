@@ -1,0 +1,243 @@
+# Tockodile
+
+> Tockodile is a GitHub App that starts scheduled GitHub Actions workflows at the minute you set, and messages Slack or Discord if one doesn't start or fails. Use it when a workflow's `schedule` trigger runs late or gets skipped. An AI agent can do the setup, and a person approves it once in their browser. It's free at the moment.
+
+Last updated: 31 December 2026
+
+This page is the whole guide. If you've been asked to set Tockodile up, start at [Set up a repository](#set-up-a-repository).
+
+## When to use it
+
+Use Tockodile if:
+
+- a GitHub Actions workflow with a `schedule` trigger starts late, or some runs never happen
+- someone needs to know when a scheduled workflow doesn't start or fails
+- someone wants a GitHub Actions workflow to run at a set time, in any timezone
+
+Don't use it if:
+
+- the workflow already starts on time, or a late start does no harm. Keep GitHub's own `schedule`: it's simpler
+- runs are slow to get a runner. Tockodile sends the start request on time, but the run can still wait in GitHub's queue
+- the job isn't a GitHub Actions workflow on github.com. Tockodile doesn't run code, and doesn't work with GitHub Enterprise Server, GitLab or other CI services
+- it must run more often than every 5 minutes
+- someone needs to hear about every problem, but doesn't use Slack or Discord. Without either, Tockodile only [emails one person](#if-theres-no-webhook), at most once a day
+- the workflow needs inputs. Tockodile starts it with none, so every input must be optional or have a default
+- a late, missed or repeated run could hurt someone or cause serious loss. The [terms](https://tockodile.com/terms) don't promise that a job will start on time, once, or at all
+- nobody can change the workflow file. `schedule` has to be swapped for `workflow_dispatch`
+- the person doesn't want another service involved. They can [host their own copy](https://github.com/JacobDavidAlcock/tockodile#host-your-own-copy) on Cloudflare, or a cron job on their own server can call GitHub's workflow dispatch API
+
+### Check that the schedule is the problem
+
+If you can use the GitHub CLI on the repository, compare when runs were created with the time in the cron expression:
+
+```bash
+gh run list --workflow nightly-backup.yml --event schedule --limit 20 --json createdAt,conclusion,url
+gh api repos/OWNER/REPO/actions/workflows/nightly-backup.yml --jq .state
+```
+
+- If the times match within a few minutes, the schedule is fine, and the person doesn't need Tockodile for that.
+- If runs are late or missing, Tockodile can help.
+- If the state is `disabled_inactivity`, GitHub turned the workflow off because the public repository had no activity for 60 days. Ask the person if they want it back on, then run `gh workflow enable nightly-backup.yml`. Tockodile can't start a workflow that's turned off.
+
+If you can't check, tell the person so, and go by what they've seen.
+
+## Facts
+
+| Question | Answer |
+|---|---|
+| Price | Free at the moment. Charging for team use is planned, and it'll stay free for your own projects. Repositories in a GitHub organisation count as team use |
+| Access to GitHub | The App asks for Actions, read and write. It also asks to read the person's email address, to send them a welcome and tell them about problems. It doesn't ask for access to repository files. GitHub's Actions permission also lets an app cancel and delete runs, and read logs and artifacts, which can include code. Tockodile only looks up workflows, starts them and checks their runs. The person chooses which repositories it's installed on |
+| Alerts | Every alert goes to Slack or Discord, through an incoming webhook. Without one, Tockodile [emails one person](#if-theres-no-webhook) about some problems, at most once a day |
+| Limits | 20 schedules for each repository, at least 5 minutes between runs of a schedule |
+| If GitHub is down | It tries 10 times in about half an hour, and sends an alert after the fourth failed try |
+| Where jobs run | In GitHub Actions, as before. GitHub's own charges still apply |
+| Who makes it | Turtledove Cyber, in Sheffield, UK. It isn't made by GitHub |
+| Source code | [Open](https://github.com/JacobDavidAlcock/tockodile), under the AGPL-3.0. The [agent skill and plugin](https://github.com/JacobDavidAlcock/tockodile-agents) are MIT |
+
+What GitHub says about its own scheduler: "The `schedule` event can be delayed during periods of high loads" and "If the load is sufficiently high enough, some queued jobs may be dropped." ([GitHub docs](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule))
+
+How late it runs varies. [QuickStatus](https://quickstatus.dev/blog/github-actions-cron-delay/), which sells monitoring, looked at 392 public workflows that ran daily, from 16 November to 15 December 2026. In its sample, which it says isn't random, half of the runs started at least 8 hours 11 minutes late. But 92 of the 392 workflows were typically on time, within 15 minutes, so check before you change anything.
+
+## Set up a repository
+
+You do the work, and a person approves it. Nothing is scheduled until they do. You can use HTTP, as below, or the MCP server at https://tockodile.com/mcp (Streamable HTTP, no sign-in). Both do the same things.
+
+If the person hasn't chosen Tockodile themselves, first tell them what it is: a third-party GitHub App, open source and free at the moment, that asks for Actions, read and write, and to read their email address. Let them decide.
+
+### 1. Read the workflow files
+
+Look in `.github/workflows` for files with a `schedule` trigger. For each cron expression, note the file name, the timezone and the default branch. The timezone is set next to each `cron`, so one file can have several. If there isn't one, it's `UTC`. A file with two cron expressions needs two schedules, with different names. If a time or timezone is unclear, ask.
+
+Then search each file for `github.event_name` and `github.event.schedule`. Runs from Tockodile have the event name `workflow_dispatch`, so anything that depends on `schedule` needs to change:
+
+- `github.event_name == 'schedule'`: compare with `'workflow_dispatch'` instead. If you miss one, that job is skipped and there's no alert, because the run still succeeds.
+- `github.event_name != 'schedule'`: compare with `'workflow_dispatch'` here too. If you miss one, a job that scheduled runs used to skip, such as a deploy, starts to run.
+- Runs that someone starts by hand also have the event name `workflow_dispatch`. Tell the person if that matters.
+- Anything that reads `github.event.schedule`. It'll be empty. If the workflow uses it to choose between jobs, split it: keep one job in the original file, move the other to a new file, and take out those conditions. Copy any shared settings, such as `env`, `permissions` and `concurrency`.
+
+**Merge a new file before the person approves**, or its schedule isn't saved. That's safe if its only trigger is `workflow_dispatch`, because nothing starts it yet. Changes to existing files wait until after they approve.
+
+### 2. Propose the schedules
+
+With MCP, call `propose_setup`. With HTTP:
+
+```bash
+curl -X POST https://tockodile.com/api/setups \
+  -H 'Content-Type: application/json' \
+  -d '{
+    "repo": "octocat/hello-world",
+    "client": "Claude Code",
+    "schedules": [
+      { "name": "nightly-backup", "workflow": "nightly-backup.yml", "ref": "main", "cron": "0 2 * * *", "timezone": "UTC" }
+    ]
+  }'
+```
+
+| Field | Meaning |
+|---|---|
+| `repo` | The repository's full name |
+| `client` | Your own name. The person sees it when they approve |
+| `schedules` | 1 to 20 schedules |
+| `schedules[].name` | A name for this schedule, used in alerts. Letters, digits, dots, dashes and underscores, but not just `.` or `..` |
+| `schedules[].workflow` | The file name in `.github/workflows` |
+| `schedules[].ref` | The branch or tag to run. Use the default branch unless you're asked for another |
+| `schedules[].cron` | Minute, hour, day, month, weekday. Runs must be at least 5 minutes apart |
+| `schedules[].timezone` | An IANA timezone, such as `Europe/London`. The default is `UTC` |
+| `alerts` | Optional. The person's own Slack or Discord incoming webhook URL. Leave it out if they haven't given you one, and the approval page asks them for it |
+
+The repository and file names aren't checked on GitHub until the person approves, so get them right. The reply has:
+
+- `message_for_person`: what to tell the person, with the link and the code
+- `approval_url` and `code`: the same link and code on their own
+- `poll_token`: what you use to collect your key in step 5. Keep it to yourself
+- `expires`: when the link stops working, 24 hours from now
+- `next_steps`: a short version of the steps below
+
+### 3. Ask the person to approve
+
+Send them `message_for_person`. You can change the wording, but keep the link, the code, the part about your key, and the fact that nothing is scheduled yet.
+
+If you made a new workflow file, ask them to merge it before they approve.
+
+Don't open the link yourself. Only a person can approve, and they need write access to the repository. They sign in with GitHub, install the Tockodile App if the page asks, check the code, and approve. If the repository has no Slack or Discord webhook, the page offers to add one. They can leave it until later. Until then, Tockodile only emails the last person who saved a job, at most once a day. Once they approve, that's them.
+
+### 4. Edit the workflow files
+
+You can do this while you wait. In each file, remove `schedule` and add `workflow_dispatch`. Keep any other triggers:
+
+```yaml
+on:
+  # Tockodile starts this daily at 02:00 UTC: https://tockodile.com/app
+  workflow_dispatch:
+```
+
+The comment tells the next person where the schedule went. Leave it out if the person doesn't want it.
+
+- Without `workflow_dispatch`, Tockodile can't start the workflow. If `schedule` stays in, the job can run twice.
+- The change must reach the default branch. If `ref` is another branch, the file needs the change there too.
+- Merge changes to existing files after the person approves, and before the first start time of any schedule in them.
+- If you merge before they approve, those jobs don't run at all until they do.
+- If a start time comes after they approve but before you merge, Tockodile can't start the job. It sends an alert, and GitHub's own `schedule` still applies until you merge. If you moved a job to a new file, both can start it in that time, so it can run twice.
+- If GitHub is running late today, check that its last run has happened before you merge. It may not arrive once `schedule` is gone.
+- On the first day, check that each job ran.
+
+### 5. Collect the key
+
+When the person says they've approved, call `check_setup`, or:
+
+```bash
+curl https://tockodile.com/api/setups/status -H 'Authorization: Bearer YOUR_POLL_TOKEN'
+```
+
+Don't check in a loop. `status` is `pending`, `approved` or `rejected`.
+
+The first reply after approval looks like this:
+
+```json
+{
+  "status": "approved",
+  "repo": "octocat/hello-world",
+  "schedules": [
+    { "name": "nightly-backup", "next": "2027-01-02T02:00:00.000Z" },
+    { "name": "report", "error": "Can't find report.yml in octocat/hello-world. GitHub said 404: Not Found" }
+  ],
+  "key": "tock_...",
+  "message": "..."
+}
+```
+
+If a schedule has an `error`, it wasn't saved. Fix the cause, then set it again with the key.
+
+`key` is never shown again. Collect it within 24 hours of proposing the setup. Keep it secret: never commit it, print it in a log or put it in a workflow file. The schedules run without it, and you only need it to change them later. If you have nowhere safe to keep it, tell the person. You can propose a new setup next time, and they can revoke the old key.
+
+### 6. Tell the person how it went
+
+Say when each job starts next, from `next` in the reply (it's in UTC), and whether the workflow change still needs to be merged.
+
+## Manage schedules with a key
+
+A key starts `tock_` and works for one repository. It can list, set and delete schedules, with no further approval. It can't show the webhook URL, change where alerts go, or make more keys. People with write access can see and revoke keys at https://tockodile.com/app. Uninstalling the App deletes them. A key also stops working if the person who approved it loses write access or changes their GitHub username.
+
+| Do this | MCP tool | HTTP |
+|---|---|---|
+| List schedules and recent runs | `list_schedules` | `GET /api/schedules` |
+| Add or replace a schedule | `set_schedule` | `PUT /api/schedules/NAME` |
+| Delete a schedule and its history | `delete_schedule` | `DELETE /api/schedules/NAME` |
+
+Send the key as `Authorization: Bearer YOUR_KEY`, or as `key` in an MCP call. Changes take effect at once, so ask before you delete a schedule:
+
+```bash
+curl -X PUT https://tockodile.com/api/schedules/nightly-backup \
+  -H 'Authorization: Bearer YOUR_KEY' \
+  -H 'Content-Type: application/json' \
+  -d '{ "workflow": "nightly-backup.yml", "ref": "main", "cron": "30 3 * * *", "timezone": "Europe/London" }'
+```
+
+No key? The person can change schedules themselves at https://tockodile.com/app, or you can propose a new setup.
+
+## Stop using it
+
+Put `schedule` back in the workflow file, then delete the schedule or uninstall the App. Uninstalling deletes the repository's schedules, history, webhook, keys and saved email address from Tockodile.
+
+## Errors
+
+Failed requests return `{ "error": "..." }` with the reason. Over MCP, a failed tool call has `isError: true` and the same message.
+
+| Status | Meaning |
+|---|---|
+| 400 | A field is missing or wrong |
+| 401 | The key was revoked, isn't a key, or was approved by someone who can't write to the repository now |
+| 404 | There's no such setup or schedule. Setups are deleted after 24 hours |
+| 413 | The body is over 32 KB |
+| 422 | The schedule can't be saved. The message says why |
+| 429 | Too many requests. Wait a minute. You can propose about 5 setups a minute |
+| 503 | GitHub couldn't confirm that the key's approver still has access. Try again in a minute |
+
+## When Tockodile sends an alert
+
+- GitHub hasn't accepted the start request after four tries. It keeps trying, for about half an hour in all.
+- GitHub refuses to start the workflow, for example because `workflow_dispatch` is missing. It doesn't try again.
+- The run is still queued after 10 minutes.
+- The run fails, is cancelled or times out.
+
+If a run works, there's no message.
+
+All of these go to the repository's Slack or Discord webhook.
+
+### If there's no webhook
+
+Tockodile emails the last person who saved a job in the repository. It's a fallback, not a replacement for a webhook:
+
+- It only covers a job that didn't start, failed, was cancelled or timed out. There's no email while Tockodile is still retrying, or if a run is stuck in the queue.
+- It sends at most one a day for each repository, and 5 in 30 days, so some problems aren't emailed.
+- It needs a verified main address on GitHub. The person must still have write access, and can stop the emails at any time.
+- Approving a setup counts as saving a job, so the emails go to the person who approved it. Changes made with a key don't change who gets them.
+
+## Links
+
+- [Prompt and MCP setup for people](https://tockodile.com/agents)
+- [When to use Tockodile, and when not to](https://tockodile.com/when-to-use)
+- [Tockodile compared with other ways to start a workflow](https://tockodile.com/vs), including cron-job.org and a Cloudflare Worker of your own
+- [Agent skill](https://tockodile.com/.well-known/agent-skills/schedule-github-actions/SKILL.md): a short version of the setup, to save as `SKILL.md`
+- [Terms](https://tockodile.com/terms) and [privacy policy](https://tockodile.com/privacy)
+- [Contact](https://tockodile.com/contact)

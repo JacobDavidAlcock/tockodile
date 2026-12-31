@@ -1,0 +1,11 @@
+{
+  "specVersion": "1.0",
+  "host": { "displayName": "Tockodile", "documentationUrl": "https://tockodile.com/llms.txt" },
+  "entries": [
+    {
+      "identifier": "urn:air:tockodile.com:mcp:tockodile",
+      "type": "application/mcp-server-card+json",
+      "url": "https://tockodile.com/mcp/server-card"
+    }
+  ]
+}

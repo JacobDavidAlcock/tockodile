@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Set up Tockodile with an AI agent</title>
+<meta name="description" content="Give this prompt to your AI agent. It sets up your GitHub Actions schedules, and you approve them once.">
+<link rel="alternate" type="text/markdown" href="/llms.txt">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' role='img' aria-label='Tockodile'%3E%3Crect width='32' height='32' rx='7' fill='%230F3B2C'/%3E%3Cpath fill='%23A9DC4F' d='M2.500 27.500V12h14c4 0 5 3.500 8.500 3.500 3 0 4.500 2 4.500 4.500v3.500c0 2.500-1.500 4-4 4z'/%3E%3Ccircle cx='11' cy='12' r='8.500' fill='%23A9DC4F'/%3E%3Ccircle cx='11' cy='12' r='5.600' fill='%23fff'/%3E%3Cpath fill='none' stroke='%230F3B2C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M11 8.900V12l2.300 1.500'/%3E%3Cpath fill='none' stroke='%230F3B2C' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='M29.500 20.500h-1.500l-3 3.300-3-3.300-3 3.300-3-3.300'/%3E%3C/svg%3E">
+<link rel="preload" href="/fonts/paytone-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/figtree-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/app.css">
+<script src="/agents.js" defer></script>
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<!-- site-header -->
+<!-- Written by scripts/site-chrome.mjs. Don't edit it here. -->
+<header class="site-header">
+  <a class="site-skip" href="#site-content">Skip to content</a>
+  <a class="site-logo" href="/"><img src="/logo.svg" width="169" height="34" alt="Tockodile"></a>
+  <button class="site-menu" type="button" popovertarget="site-nav">Menu<span></span></button>
+  <nav class="site-nav" id="site-nav" aria-label="Main" popover>
+    <ul><li><a href="/#install">Set up</a></li><li><a href="/agents" aria-current="page">AI agents</a></li><li><a href="/vs">Compare</a></li><li><a href="/#pricing">Pricing</a></li></ul>
+    <a class="site-start" href="/start">Continue with GitHub</a>
+  </nav>
+  <span id="site-content" tabindex="-1"></span>
+</header>
+<!-- /site-header -->
+<main class="narrow prose">
+  <div>
+    <h1>Let your agent set it up</h1>
+    <p class="lead">Your AI agent does the work. You approve it once.</p>
+  </div>
+
+  <section class="panel">
+    <h2>Paste this into your agent</h2>
+    <pre id="prompt" tabindex="0">Use Tockodile to start this repository’s scheduled GitHub Actions workflows on time. Read https://tockodile.com/llms.txt and follow it.</pre>
+    <p><button class="btn" type="button" data-copy="prompt">Copy the prompt</button></p>
+  </section>
+
+  <section>
+    <h2>What happens next</h2>
+    <ol>
+      <li>Your agent reads your workflow files and proposes a schedule for each job.</li>
+      <li>It gives you a link and a short code. Open the link, sign in with GitHub, and choose the repository if you’re asked to.</li>
+      <li>Check that the code matches and the schedules are right. Add a Slack or Discord webhook for alerts, now or later, then approve. Until there’s a webhook, we only email the last person who saved a job, at most once a day. Once you approve, that’s you.</li>
+      <li>Your agent edits the workflow files so that Tockodile can start them. Review that change, and merge it after you approve but before the first job is due. If there’s a new workflow file, merge that one before you approve.</li>
+      <li>Tell your agent you’ve approved, so it can check that every schedule was saved.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Is it the right tool?</h2>
+    <p>If your scheduled workflows already start on time, you don’t need Tockodile. <a href="/when-to-use">When to use it, and when not to</a> has the limits, the price and a way to check.</p>
+  </section>
+
+  <section>
+    <h2>Add the skill</h2>
+    <p>A skill teaches your agent the steps, so you don’t need to paste the prompt each time. It’s optional. This works with Claude Code, Codex, Cursor and others:</p>
+    <pre id="skill" tabindex="0">npx skills add https://tockodile.com</pre>
+    <p><button class="btn" type="button" data-copy="skill">Copy the command</button></p>
+  </section>
+
+  <section>
+    <h2>Add the MCP server</h2>
+    <p>MCP lets an agent use Tockodile as a set of tools. It’s optional: the prompt works without it. In Claude Code, run:</p>
+    <pre id="mcp" tabindex="0">claude mcp add --transport http tockodile https://tockodile.com/mcp</pre>
+    <p><button class="btn" type="button" data-copy="mcp">Copy the command</button></p>
+    <p>In other apps, add <code>https://tockodile.com/mcp</code> as a remote server that uses Streamable HTTP. It doesn’t need a sign-in.</p>
+  </section>
+
+  <section>
+    <h2>What your agent can do</h2>
+    <p>Nothing, until you approve. Then it gets a key for that one repository. It can see, add, change and delete schedules. It can’t see your webhook or change where alerts go.</p>
+    <p>You can revoke the key from <a href="/app">your schedules</a>. If you uninstall the App, its keys are deleted.</p>
+  </section>
+</main>
+<!-- site-footer -->
+<!-- Written by scripts/site-chrome.mjs. Don't edit it here. -->
+<footer class="site-footer">
+  <div class="site-footer-top">
+    <div class="site-email"><p>Questions?</p><a href="mailto:hello@tockodile.com">hello@tockodile.com</a></div>
+    <nav aria-label="Product"><h2>Product</h2><ul><li><a href="/start">Continue with GitHub</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/#down">If GitHub is down</a></li><li><a href="/app">Your jobs</a></li></ul></nav>
+    <nav aria-label="Help"><h2>Help</h2><ul><li><a href="/#install">Set up</a></li><li><a href="/agents" aria-current="page">AI agents</a></li><li><a href="/when-to-use">When to use it</a></li><li><a href="/contact">Contact</a></li></ul></nav>
+    <nav aria-label="Compare"><h2>Compare</h2><ul><li><a href="/vs/github-schedule">GitHub’s own schedule</a></li><li><a href="/vs/cron-job-org">cron-job.org</a></li><li><a href="/vs/cloudflare-worker">Cloudflare Worker</a></li><li><a href="/vs/actions-cron">Actions Cron</a></li><li><a href="/vs/exectly">Exectly</a></li><li><a href="/vs">Compare them all</a></li></ul></nav>
+    <nav aria-label="Guides"><h2>Guides</h2><ul><li><a href="/blog/github-actions-cron-delayed">Jobs that start late</a></li><li><a href="/blog/github-actions-schedule-not-running">Jobs that don’t run</a></li><li><a href="/blog/scheduled-workflow-disabled-60-days">Turned off after 60 days</a></li><li><a href="/blog/github-actions-cron-timezone">Set the timezone</a></li><li><a href="/blog/github-actions-missed-run-alerts">Get told about missed runs</a></li><li><a href="/blog/trigger-github-actions-workflow-api">Start a workflow by API</a></li><li><a href="/blog/workflow-dispatch-api-errors">Fix API errors</a></li><li><a href="/blog/keepalive-workflow-alternatives">Replace a keepalive action</a></li><li><a href="/blog">All guides</a></li></ul></nav>
+    <section class="site-built" aria-label="Who makes Tockodile">
+      <p>Built by <a href="https://turtledovecyber.com">Turtledove Cyber</a>, a cyber security company in Sheffield, UK.</p>
+      <ul><li><a href="https://github.com/JacobDavidAlcock"><img src="/team/jacob.jpg" width="40" height="40" alt="" loading="lazy"><span><b>Jacob</b> Builds Tockodile</span></a></li><li><a href="https://turtledovecyber.com/about/"><img src="/team/savva.jpg" width="40" height="40" alt="" loading="lazy"><span><b>Savva</b> Director, Turtledove Cyber</span></a></li></ul>
+    </section>
+  </div>
+  <img class="site-asleep" src="/asleep.svg" width="252" height="68" alt="" loading="lazy">
+  <div class="site-water"><nav aria-label="Legal"><ul><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></nav><p>We also make <a href="https://sendm8.com">sendm8</a>.</p></div>
+</footer>
+<!-- /site-footer -->
+</body>
+</html>

@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tockodile vs Actions Cron (gha-cron): how they differ</title>
+<meta name="description" content="Two GitHub Apps that start GitHub Actions workflows on a schedule. Actions Cron keeps the time in your workflow file. Tockodile adds retries and alerts.">
+<link rel="canonical" href="https://tockodile.com/vs/actions-cron">
+<meta name="theme-color" content="#0F3B2C">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tockodile">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Tockodile vs Actions Cron (gha-cron): how they differ">
+<meta property="og:description" content="Two GitHub Apps that start GitHub Actions workflows on a schedule. Actions Cron keeps the time in your workflow file. Tockodile adds retries and alerts.">
+<meta property="og:url" content="https://tockodile.com/vs/actions-cron">
+<meta property="og:image" content="https://tockodile.com/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tockodile: start GitHub Actions on time">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preload" href="/fonts/paytone-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/figtree-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/article.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Tockodile or Actions Cron?","description":"Two GitHub Apps that start GitHub Actions workflows on a schedule. Actions Cron keeps the time in your workflow file. Tockodile adds retries and alerts.","url":"https://tockodile.com/vs/actions-cron","mainEntityOfPage":"https://tockodile.com/vs/actions-cron","image":"https://tockodile.com/share.png","datePublished":"2026-12-31","dateModified":"2026-12-31","inLanguage":"en-GB","author":{"@id":"https://tockodile.com/#org"},"publisher":{"@id":"https://tockodile.com/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tockodile.com/"},{"@type":"ListItem","position":2,"name":"Comparisons","item":"https://tockodile.com/vs"},{"@type":"ListItem","position":3,"name":"Actions Cron (gha-cron)","item":"https://tockodile.com/vs/actions-cron"}]},{"@type":"Organization","@id":"https://tockodile.com/#org","name":"Tockodile","url":"https://tockodile.com/","logo":"https://tockodile.com/favicon.svg","parentOrganization":{"@type":"Organization","name":"Turtledove Cyber","url":"https://turtledovecyber.com"}}]}</script>
+</head>
+<body>
+<!-- site-header -->
+<!-- Written by scripts/site-chrome.mjs. Don't edit it here. -->
+<header class="site-header">
+  <a class="site-skip" href="#site-content">Skip to content</a>
+  <a class="site-logo" href="/"><img src="/logo.svg" width="169" height="34" alt="Tockodile"></a>
+  <button class="site-menu" type="button" popovertarget="site-nav">Menu<span></span></button>
+  <nav class="site-nav" id="site-nav" aria-label="Main" popover>
+    <ul><li><a href="/#install">Set up</a></li><li><a href="/agents">AI agents</a></li><li><a href="/vs" aria-current="true">Compare</a></li><li><a href="/#pricing">Pricing</a></li></ul>
+    <a class="site-start" href="/start">Continue with GitHub</a>
+  </nav>
+  <span id="site-content" tabindex="-1"></span>
+</header>
+<!-- /site-header -->
+<main class="with-side">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/vs">Comparisons</a></nav>
+<article>
+<h1>Tockodile or Actions Cron?</h1>
+<p class="by">Published by Tockodile. Facts and links checked on <time datetime="2026-12-31">31 December 2026</time>. We make Tockodile, so we’re not neutral.</p>
+<p class="lead">Both are GitHub Apps that start your workflows from Cloudflare, without a token to look after. Choose Actions Cron to keep the schedule in your workflow file, or run a job every minute. Choose Tockodile for retries, and for alerts in Slack or Discord.</p>
+<p>Actions Cron is also called gha-cron. We haven’t used it. This page is based on <a href="https://github30.github.io/gha-cron/">its site</a>, <a href="https://github.com/GitHub30/gha-cron">its README and its code</a>, as they were on 31 December 2026.</p>
+<table role="table"><thead role="rowgroup"><tr role="row"><td role="cell"></td><th scope="col" role="columnheader">Actions Cron</th><th scope="col" role="columnheader">Tockodile</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th scope="row" role="rowheader">Where the time is kept</th><td role="cell" data-l="Actions Cron">A <code>#cf-cron:</code> comment in the workflow file</td><td role="cell" data-l="Tockodile">Tockodile’s website, or its API for AI agents</td></tr>
+<tr role="row"><th scope="row" role="rowheader">Shortest interval</th><td role="cell" data-l="Actions Cron">1 minute</td><td role="cell" data-l="Tockodile">5 minutes</td></tr>
+<tr role="row"><th scope="row" role="rowheader">Timezones</th><td role="cell" data-l="Actions Cron">Yes</td><td role="cell" data-l="Tockodile">Yes</td></tr>
+<tr role="row"><th scope="row" role="rowheader">Workflow inputs</th><td role="cell" data-l="Actions Cron">Yes, up to 25</td><td role="cell" data-l="Tockodile">No</td></tr>
+<tr role="row"><th scope="row" role="rowheader">If GitHub refuses or is down</th><td role="cell" data-l="Actions Cron">Recorded in the run history. We found no retry in the code</td><td role="cell" data-l="Tockodile">Retries outages for about half an hour, then stops and alerts you</td></tr>
+<tr role="row"><th scope="row" role="rowheader">Alerts</th><td role="cell" data-l="Actions Cron">We found none in its site or code</td><td role="cell" data-l="Tockodile">Slack or Discord, if a job doesn’t start, is stuck in the queue or fails. Without either, some problems are emailed to one person, at most once a day</td></tr>
+<tr role="row"><th scope="row" role="rowheader">Permissions</th><td role="cell" data-l="Actions Cron">Actions: write, and Contents: read</td><td role="cell" data-l="Tockodile">Actions: read and write, and your email address: read</td></tr>
+<tr role="row"><th scope="row" role="rowheader">Source code</th><td role="cell" data-l="Actions Cron">Public, and you can host your own copy. We found no licence file</td><td role="cell" data-l="Tockodile"><a href="https://github.com/JacobDavidAlcock/tockodile">Open, under the AGPL-3.0</a></td></tr>
+<tr role="row"><th scope="row" role="rowheader">Price</th><td role="cell" data-l="Actions Cron">None mentioned</td><td role="cell" data-l="Tockodile">Free for now. Team pricing comes later</td></tr>
+</tbody></table>
+
+<h2>When Actions Cron is the better choice</h2>
+<ul>
+<li><b>You want the schedule in the repository.</b> It’s reviewed in pull requests, and moves with the file.</li>
+<li><b>You need inputs, or a run every minute.</b></li>
+<li><b>You use dates such as “the second Monday”.</b> It accepts <code>MON#2</code>, <code>L</code> and <code>@daily</code>.</li>
+</ul>
+<p>This is what it looks like, from its site:</p>
+<pre tabindex="0"><code>on:
+  #cf-cron: 0 9 * * 1-5 timezone=America/New_York
+  workflow_dispatch:</code></pre>
+
+<h2>When Tockodile is the better choice</h2>
+<ul>
+<li><b>You want to be told when something goes wrong,</b> without checking a dashboard.</li>
+<li><b>You don’t want to give access to your files.</b> Actions Cron needs to read files to find its comments. Its site says it only reads workflow files. Tockodile doesn’t ask for that permission.</li>
+<li><b>You want outages handled.</b> Tockodile retries, and first checks whether the run has already started.</li>
+</ul>
+
+<h2>What’s the same</h2>
+<ul>
+<li>Both start the workflow through <code>workflow_dispatch</code>, so remove <code>schedule</code> or it can run twice.</li>
+<li>Both show a bot as the actor, and <code>github.event.schedule</code> is empty.</li>
+<li>Both are new. The <a href="https://github.com/GitHub30/gha-cron">gha-cron repository</a> was created on 13 December 2026, and Tockodile is just as young.</li>
+<li>Neither controls GitHub’s runners. A job can still wait in the queue.</li>
+</ul>
+
+<h2>Timing</h2>
+<p>Actions Cron says it sends its request at second 0 of the minute. We haven’t tested that. In a small test on 31 December 2026, a handful of jobs were created on GitHub 1 to 2 seconds after they were due. That’s too few to promise anything, and <a href="/terms">our terms</a> don’t guarantee a start time.</p>
+<p>If a run matters, don’t rely on either app alone. Add <a href="/blog/github-actions-missed-run-alerts">a heartbeat</a>, which notices when nothing happens.</p>
+</article>
+<div class="side">
+<aside class="cta">
+<h2>Try Tockodile</h2>
+<p>It starts your workflows at the minute you set, and messages Slack or Discord if one doesn’t start or fails. It’s free for your own projects.</p>
+<p><a class="btn" href="/start">Continue with GitHub</a></p>
+</aside>
+<section class="next">
+<h2>Read next</h2>
+<ul>
+<li><a href="/blog/github-actions-missed-run-alerts">Alerts for failed and missed runs</a></li>
+<li><a href="/vs/exectly">Compare: Exectly</a></li>
+<li><a href="/vs/github-schedule">Compare: GitHub’s own schedule</a></li>
+<li><a href="/vs/cron-job-org">Compare: cron-job.org</a></li>
+<li><a href="/vs/cloudflare-worker">Compare: Your own Cloudflare Worker</a></li>
+</ul>
+</section>
+</div>
+</main>
+<!-- site-footer -->
+<!-- Written by scripts/site-chrome.mjs. Don't edit it here. -->
+<footer class="site-footer">
+  <div class="site-footer-top">
+    <div class="site-email"><p>Questions?</p><a href="mailto:hello@tockodile.com">hello@tockodile.com</a></div>
+    <nav aria-label="Product"><h2>Product</h2><ul><li><a href="/start">Continue with GitHub</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/#down">If GitHub is down</a></li><li><a href="/app">Your jobs</a></li></ul></nav>
+    <nav aria-label="Help"><h2>Help</h2><ul><li><a href="/#install">Set up</a></li><li><a href="/agents">AI agents</a></li><li><a href="/when-to-use">When to use it</a></li><li><a href="/contact">Contact</a></li></ul></nav>
+    <nav aria-label="Compare"><h2>Compare</h2><ul><li><a href="/vs/github-schedule">GitHub’s own schedule</a></li><li><a href="/vs/cron-job-org">cron-job.org</a></li><li><a href="/vs/cloudflare-worker">Cloudflare Worker</a></li><li><a href="/vs/actions-cron" aria-current="page">Actions Cron</a></li><li><a href="/vs/exectly">Exectly</a></li><li><a href="/vs" aria-current="true">Compare them all</a></li></ul></nav>
+    <nav aria-label="Guides"><h2>Guides</h2><ul><li><a href="/blog/github-actions-cron-delayed">Jobs that start late</a></li><li><a href="/blog/github-actions-schedule-not-running">Jobs that don’t run</a></li><li><a href="/blog/scheduled-workflow-disabled-60-days">Turned off after 60 days</a></li><li><a href="/blog/github-actions-cron-timezone">Set the timezone</a></li><li><a href="/blog/github-actions-missed-run-alerts">Get told about missed runs</a></li><li><a href="/blog/trigger-github-actions-workflow-api">Start a workflow by API</a></li><li><a href="/blog/workflow-dispatch-api-errors">Fix API errors</a></li><li><a href="/blog/keepalive-workflow-alternatives">Replace a keepalive action</a></li><li><a href="/blog">All guides</a></li></ul></nav>
+    <section class="site-built" aria-label="Who makes Tockodile">
+      <p>Built by <a href="https://turtledovecyber.com">Turtledove Cyber</a>, a cyber security company in Sheffield, UK.</p>
+      <ul><li><a href="https://github.com/JacobDavidAlcock"><img src="/team/jacob.jpg" width="40" height="40" alt="" loading="lazy"><span><b>Jacob</b> Builds Tockodile</span></a></li><li><a href="https://turtledovecyber.com/about/"><img src="/team/savva.jpg" width="40" height="40" alt="" loading="lazy"><span><b>Savva</b> Director, Turtledove Cyber</span></a></li></ul>
+    </section>
+  </div>
+  <img class="site-asleep" src="/asleep.svg" width="252" height="68" alt="" loading="lazy">
+  <div class="site-water"><nav aria-label="Legal"><ul><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></nav><p>We also make <a href="https://sendm8.com">sendm8</a>.</p></div>
+</footer>
+<!-- /site-footer -->
+</body>
+</html>

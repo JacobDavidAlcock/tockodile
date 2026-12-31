@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitHub Actions schedule running late? When to use Tockodile</title>
+<meta name="description" content="Use Tockodile when a scheduled GitHub Actions workflow starts late or gets skipped. When not to use it, how to check first, the price and the limits.">
+<link rel="canonical" href="https://tockodile.com/when-to-use">
+<link rel="alternate" type="text/markdown" href="/llms.txt">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preload" href="/fonts/paytone-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/figtree-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/legal.css">
+<link rel="stylesheet" href="/when-to-use.css">
+<link rel="stylesheet" href="/site.css">
+</head>
+<body>
+<!-- site-header -->
+<!-- Written by scripts/site-chrome.mjs. Don't edit it here. -->
+<header class="site-header">
+  <a class="site-skip" href="#site-content">Skip to content</a>
+  <a class="site-logo" href="/"><img src="/logo.svg" width="169" height="34" alt="Tockodile"></a>
+  <button class="site-menu" type="button" popovertarget="site-nav">Menu<span></span></button>
+  <nav class="site-nav" id="site-nav" aria-label="Main" popover>
+    <ul><li><a href="/#install">Set up</a></li><li><a href="/agents">AI agents</a></li><li><a href="/vs">Compare</a></li><li><a href="/#pricing">Pricing</a></li></ul>
+    <a class="site-start" href="/start">Continue with GitHub</a>
+  </nav>
+  <span id="site-content" tabindex="-1"></span>
+</header>
+<!-- /site-header -->
+<main>
+<h1>When to use Tockodile, and when not to</h1>
+<p>Last updated: 31 December 2026</p>
+<p><strong>Use Tockodile when a scheduled GitHub Actions workflow starts late or gets skipped, or when you need to know that it didn’t run.</strong> It’s a GitHub App that starts workflows at the minute you set, and messages Slack or Discord if one doesn’t start or fails. It’s free at the moment. If your workflow already starts on time, you don’t need it.</p>
+
+<h2>Use it if</h2>
+<ul>
+<li>a workflow with a <code>schedule</code> trigger starts late, or some runs never happen</li>
+<li>you need to know when a scheduled workflow doesn’t start or fails</li>
+<li>you want a workflow to run at a set time, in any timezone</li>
+</ul>
+
+<h2>Don’t use it if</h2>
+<ul>
+<li><strong>Your workflow starts on time, or a late start does no harm.</strong> Keep GitHub’s own <code>schedule</code>. It’s simpler.</li>
+<li><strong>Your runs are slow to get a runner.</strong> Tockodile sends the start request on time, but the run can still wait in GitHub’s queue.</li>
+<li><strong>Your job isn’t a GitHub Actions workflow on github.com.</strong> Tockodile doesn’t run code, and doesn’t work with GitHub Enterprise Server, GitLab or other CI services.</li>
+<li><strong>It must run more often than every 5 minutes.</strong></li>
+<li><strong>You need to hear about every problem, but don’t use Slack or Discord.</strong> Without either, we only email one person, at most once a day.</li>
+<li><strong>Your workflow needs inputs.</strong> Tockodile starts it with none, so every input must be optional or have a default.</li>
+<li><strong>You can’t change the workflow file.</strong> You need to swap <code>schedule</code> for <code>workflow_dispatch</code>. Conditions that check for the <code>schedule</code> event need changing too.</li>
+<li><strong>A late, missed or repeated run could hurt someone or cause serious loss.</strong> <a href="/terms">Our terms</a> don’t promise that a job will start on time, once, or at all.</li>
+<li><strong>You don’t want to rely on our service.</strong> You can <a href="https://github.com/JacobDavidAlcock/tockodile">host your own copy</a> on Cloudflare, or call GitHub’s workflow dispatch API from a cron job on your own server. <a href="/vs">Compare the other ways to do it</a>.</li>
+</ul>
+
+<h2>Check whether your schedule runs late</h2>
+<p>With the GitHub CLI, compare when runs were created with the time in your cron expression. GitHub shows times in UTC.</p>
+<pre tabindex="0">gh run list --workflow nightly-backup.yml --event schedule --limit 20 --json createdAt,conclusion,url</pre>
+<p>If the times match within a few minutes, your schedule is fine.</p>
+<p>If the runs have stopped, GitHub may have turned the workflow off. It does that to scheduled workflows in a public repository after 60 days without activity. This prints <code>disabled_inactivity</code> if so:</p>
+<pre tabindex="0">gh api repos/OWNER/REPO/actions/workflows/nightly-backup.yml --jq .state</pre>
+<p>Turn it back on with <code>gh workflow enable nightly-backup.yml</code>. Tockodile can’t start a workflow that’s turned off.</p>
+
+<h2>How late does GitHub’s scheduler run?</h2>
+<p>It varies. <a href="https://quickstatus.dev/blog/github-actions-cron-delay/">QuickStatus</a>, which sells monitoring, looked at 392 public workflows that ran daily, from 16 November to 15 December 2026. In its sample, which it says isn’t random, half of the runs started at least 8 hours 11 minutes late. But 92 of the 392 workflows were typically on time, within 15 minutes.</p>
+<p><a href="https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule">GitHub’s documentation</a> says that scheduled runs “can be delayed during periods of high loads”, and that “some queued jobs may be dropped”.</p>
+
+<h2>Facts</h2>
+<table><thead><tr><th>Question</th><th>Answer</th></tr></thead><tbody>
+<tr><td>Price</td><td>Free at the moment. We plan to charge for team use, and to keep it free for your own projects. Repositories in a GitHub organisation count as team use</td></tr>
+<tr><td>Access to GitHub</td><td>Actions, read and write. The App also asks to read your email address, so that we can send you a welcome and tell you about problems. It doesn’t ask for access to your repository’s files. GitHub’s Actions permission also covers logs and artifacts, which can include code, but Tockodile doesn’t read them. <a href="/privacy#access">What it can access</a></td></tr>
+<tr><td>Alerts</td><td>Every alert goes to Slack or Discord, through an incoming webhook. Without one, we email the last person who saved a job there if a job doesn’t start, fails, is cancelled or times out. That’s at most one email a day for each repository, and 5 in 30 days. It needs a verified address on GitHub</td></tr>
+<tr><td>Limits</td><td>20 schedules for each repository, at least 5 minutes between runs of a schedule</td></tr>
+<tr><td>If GitHub is down</td><td>It tries 10 times in about half an hour, and sends an alert after the fourth failed try</td></tr>
+<tr><td>Where jobs run</td><td>In GitHub Actions, as before. GitHub’s own charges still apply</td></tr>
+<tr><td>Who makes it</td><td>Turtledove Cyber, in Sheffield, UK. It isn’t made by GitHub</td></tr>
+<tr><td>Source code</td><td><a href="https://github.com/JacobDavidAlcock/tockodile">Open, under the AGPL-3.0</a></td></tr>
+</tbody></table>
+
+<h2>Set it up</h2>
+<p><a href="/agents">Let your AI agent do it</a>, and approve it once. Or <a href="/start">sign in with GitHub</a> and set the times yourself.</p>
+<p>If you’re an AI agent, read <a href="/llms.txt">the setup guide</a>.</p>
+</main>
+<!-- site-footer -->
+<!-- Written by scripts/site-chrome.mjs. Don't edit it here. -->
+<footer class="site-footer">
+  <div class="site-footer-top">
+    <div class="site-email"><p>Questions?</p><a href="mailto:hello@tockodile.com">hello@tockodile.com</a></div>
+    <nav aria-label="Product"><h2>Product</h2><ul><li><a href="/start">Continue with GitHub</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/#down">If GitHub is down</a></li><li><a href="/app">Your jobs</a></li></ul></nav>
+    <nav aria-label="Help"><h2>Help</h2><ul><li><a href="/#install">Set up</a></li><li><a href="/agents">AI agents</a></li><li><a href="/when-to-use" aria-current="page">When to use it</a></li><li><a href="/contact">Contact</a></li></ul></nav>
+    <nav aria-label="Compare"><h2>Compare</h2><ul><li><a href="/vs/github-schedule">GitHub’s own schedule</a></li><li><a href="/vs/cron-job-org">cron-job.org</a></li><li><a href="/vs/cloudflare-worker">Cloudflare Worker</a></li><li><a href="/vs/actions-cron">Actions Cron</a></li><li><a href="/vs/exectly">Exectly</a></li><li><a href="/vs">Compare them all</a></li></ul></nav>
+    <nav aria-label="Guides"><h2>Guides</h2><ul><li><a href="/blog/github-actions-cron-delayed">Jobs that start late</a></li><li><a href="/blog/github-actions-schedule-not-running">Jobs that don’t run</a></li><li><a href="/blog/scheduled-workflow-disabled-60-days">Turned off after 60 days</a></li><li><a href="/blog/github-actions-cron-timezone">Set the timezone</a></li><li><a href="/blog/github-actions-missed-run-alerts">Get told about missed runs</a></li><li><a href="/blog/trigger-github-actions-workflow-api">Start a workflow by API</a></li><li><a href="/blog/workflow-dispatch-api-errors">Fix API errors</a></li><li><a href="/blog/keepalive-workflow-alternatives">Replace a keepalive action</a></li><li><a href="/blog">All guides</a></li></ul></nav>
+    <section class="site-built" aria-label="Who makes Tockodile">
+      <p>Built by <a href="https://turtledovecyber.com">Turtledove Cyber</a>, a cyber security company in Sheffield, UK.</p>
+      <ul><li><a href="https://github.com/JacobDavidAlcock"><img src="/team/jacob.jpg" width="40" height="40" alt="" loading="lazy"><span><b>Jacob</b> Builds Tockodile</span></a></li><li><a href="https://turtledovecyber.com/about/"><img src="/team/savva.jpg" width="40" height="40" alt="" loading="lazy"><span><b>Savva</b> Director, Turtledove Cyber</span></a></li></ul>
+    </section>
+  </div>
+  <img class="site-asleep" src="/asleep.svg" width="252" height="68" alt="" loading="lazy">
+  <div class="site-water"><nav aria-label="Legal"><ul><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></nav><p>We also make <a href="https://sendm8.com">sendm8</a>.</p></div>
+</footer>
+<!-- /site-footer -->
+</body>
+</html>

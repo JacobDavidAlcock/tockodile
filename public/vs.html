@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GitHub Actions cron alternatives: five options compared</title>
+<meta name="description" content="How Tockodile compares with GitHub’s own schedule, cron-job.org, a Cloudflare Worker and Actions Cron, including when each one is the better choice.">
+<link rel="canonical" href="https://tockodile.com/vs">
+<meta name="theme-color" content="#0F3B2C">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Tockodile">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="GitHub Actions cron alternatives: five options compared">
+<meta property="og:description" content="How Tockodile compares with GitHub’s own schedule, cron-job.org, a Cloudflare Worker and Actions Cron, including when each one is the better choice.">
+<meta property="og:url" content="https://tockodile.com/vs">
+<meta property="og:image" content="https://tockodile.com/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tockodile: start GitHub Actions on time">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preload" href="/fonts/paytone-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/figtree-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/article.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"GitHub Actions cron alternatives","description":"How Tockodile compares with GitHub’s own schedule, cron-job.org, a Cloudflare Worker and Actions Cron, including when each one is the better choice.","url":"https://tockodile.com/vs","inLanguage":"en-GB","publisher":{"@id":"https://tockodile.com/#org"},"hasPart":[{"@type":"Article","headline":"Tockodile or GitHub’s own schedule?","url":"https://tockodile.com/vs/github-schedule"},{"@type":"Article","headline":"Tockodile or cron-job.org?","url":"https://tockodile.com/vs/cron-job-org"},{"@type":"Article","headline":"Tockodile or your own Cloudflare Worker?","url":"https://tockodile.com/vs/cloudflare-worker"},{"@type":"Article","headline":"Tockodile or Actions Cron?","url":"https://tockodile.com/vs/actions-cron"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tockodile.com/"},{"@type":"ListItem","position":2,"name":"Comparisons","item":"https://tockodile.com/vs"}]},{"@type":"Organization","@id":"https://tockodile.com/#org","name":"Tockodile","url":"https://tockodile.com/","logo":"https://tockodile.com/favicon.svg","parentOrganization":{"@type":"Organization","name":"Turtledove Cyber","url":"https://turtledovecyber.com"}}]}</script>
+</head>
+<body>
+<!-- site-header -->
+<!-- Written by scripts/site-chrome.mjs. Don't edit it here. -->
+<header class="site-header">
+  <a class="site-skip" href="#site-content">Skip to content</a>
+  <a class="site-logo" href="/"><img src="/logo.svg" width="169" height="34" alt="Tockodile"></a>
+  <button class="site-menu" type="button" popovertarget="site-nav">Menu<span></span></button>
+  <nav class="site-nav" id="site-nav" aria-label="Main" popover>
+    <ul><li><a href="/#install">Set up</a></li><li><a href="/agents">AI agents</a></li><li><a href="/vs" aria-current="page">Compare</a></li><li><a href="/#pricing">Pricing</a></li></ul>
+    <a class="site-start" href="/start">Continue with GitHub</a>
+  </nav>
+  <span id="site-content" tabindex="-1"></span>
+</header>
+<!-- /site-header -->
+<main class="options">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a></nav>
+<h1>GitHub Actions cron alternatives</h1>
+<p class="lead">Five other ways to start a scheduled workflow, each compared with Tockodile. We make Tockodile, so every page says where the other option is better.</p>
+<ul class="list">
+<li><h2><a href="/vs/github-schedule">GitHub’s own schedule</a></h2><p>Built in, and fine when late is fine.</p></li>
+<li><h2><a href="/vs/cron-job-org">cron-job.org</a></h2><p>Free, long-running and general. You look after a GitHub token.</p></li>
+<li><h2><a href="/vs/cloudflare-worker">Your own Cloudflare Worker</a></h2><p>About 40 lines of code and full control. You maintain it.</p></li>
+<li><h2><a href="/vs/actions-cron">Actions Cron (gha-cron)</a></h2><p>A similar GitHub App that keeps the schedule in your workflow file.</p></li>
+<li><h2><a href="/vs/exectly">Exectly</a></h2><p>A free GitHub App that also chains workflows and shows every run on one page.</p></li>
+</ul>
+<h2>Which one should you use?</h2>
+<ul>
+<li><b>Any time that day will do:</b> GitHub’s own schedule.</li>
+<li><b>You also call other addresses on a schedule:</b> cron-job.org.</li>
+<li><b>You want full control, and don’t mind maintaining code:</b> your own Cloudflare Worker.</li>
+<li><b>You want the time in the workflow file:</b> Actions Cron.</li>
+<li><b>You want one workflow to start another, across repositories:</b> Exectly.</li>
+<li><b>You want retries and Slack or Discord alerts, with no token:</b> Tockodile.</li>
+</ul>
+<p>Something not working? <a href="/blog">Read the guides</a>.</p>
+</main>
+<!-- site-footer -->
+<!-- Written by scripts/site-chrome.mjs. Don't edit it here. -->
+<footer class="site-footer">
+  <div class="site-footer-top">
+    <div class="site-email"><p>Questions?</p><a href="mailto:hello@tockodile.com">hello@tockodile.com</a></div>
+    <nav aria-label="Product"><h2>Product</h2><ul><li><a href="/start">Continue with GitHub</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/#down">If GitHub is down</a></li><li><a href="/app">Your jobs</a></li></ul></nav>
+    <nav aria-label="Help"><h2>Help</h2><ul><li><a href="/#install">Set up</a></li><li><a href="/agents">AI agents</a></li><li><a href="/when-to-use">When to use it</a></li><li><a href="/contact">Contact</a></li></ul></nav>
+    <nav aria-label="Compare"><h2>Compare</h2><ul><li><a href="/vs/github-schedule">GitHub’s own schedule</a></li><li><a href="/vs/cron-job-org">cron-job.org</a></li><li><a href="/vs/cloudflare-worker">Cloudflare Worker</a></li><li><a href="/vs/actions-cron">Actions Cron</a></li><li><a href="/vs/exectly">Exectly</a></li><li><a href="/vs" aria-current="page">Compare them all</a></li></ul></nav>
+    <nav aria-label="Guides"><h2>Guides</h2><ul><li><a href="/blog/github-actions-cron-delayed">Jobs that start late</a></li><li><a href="/blog/github-actions-schedule-not-running">Jobs that don’t run</a></li><li><a href="/blog/scheduled-workflow-disabled-60-days">Turned off after 60 days</a></li><li><a href="/blog/github-actions-cron-timezone">Set the timezone</a></li><li><a href="/blog/github-actions-missed-run-alerts">Get told about missed runs</a></li><li><a href="/blog/trigger-github-actions-workflow-api">Start a workflow by API</a></li><li><a href="/blog/workflow-dispatch-api-errors">Fix API errors</a></li><li><a href="/blog/keepalive-workflow-alternatives">Replace a keepalive action</a></li><li><a href="/blog">All guides</a></li></ul></nav>
+    <section class="site-built" aria-label="Who makes Tockodile">
+      <p>Built by <a href="https://turtledovecyber.com">Turtledove Cyber</a>, a cyber security company in Sheffield, UK.</p>
+      <ul><li><a href="https://github.com/JacobDavidAlcock"><img src="/team/jacob.jpg" width="40" height="40" alt="" loading="lazy"><span><b>Jacob</b> Builds Tockodile</span></a></li><li><a href="https://turtledovecyber.com/about/"><img src="/team/savva.jpg" width="40" height="40" alt="" loading="lazy"><span><b>Savva</b> Director, Turtledove Cyber</span></a></li></ul>
+    </section>
+  </div>
+  <img class="site-asleep" src="/asleep.svg" width="252" height="68" alt="" loading="lazy">
+  <div class="site-water"><nav aria-label="Legal"><ul><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></nav><p>We also make <a href="https://sendm8.com">sendm8</a>.</p></div>
+</footer>
+<!-- /site-footer -->
+</body>
+</html>

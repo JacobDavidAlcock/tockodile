@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Trigger a GitHub Actions workflow from the API, with examples</title>
+<meta name="description" content="Start a GitHub Actions workflow with curl, the GitHub CLI, Python or Node. Which token to use, how to send inputs, and how to get the run’s ID back.">
+<link rel="canonical" href="https://tockodile.com/blog/trigger-github-actions-workflow-api">
+<meta name="theme-color" content="#0F3B2C">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tockodile">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="Trigger a GitHub Actions workflow from the API, with examples">
+<meta property="og:description" content="Start a GitHub Actions workflow with curl, the GitHub CLI, Python or Node. Which token to use, how to send inputs, and how to get the run’s ID back.">
+<meta property="og:url" content="https://tockodile.com/blog/trigger-github-actions-workflow-api">
+<meta property="og:image" content="https://tockodile.com/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tockodile: start GitHub Actions on time">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preload" href="/fonts/paytone-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/figtree-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/article.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Start a GitHub Actions workflow from the API","description":"Start a GitHub Actions workflow with curl, the GitHub CLI, Python or Node. Which token to use, how to send inputs, and how to get the run’s ID back.","url":"https://tockodile.com/blog/trigger-github-actions-workflow-api","mainEntityOfPage":"https://tockodile.com/blog/trigger-github-actions-workflow-api","image":"https://tockodile.com/share.png","datePublished":"2026-12-31","dateModified":"2026-12-31","inLanguage":"en-GB","author":{"@id":"https://tockodile.com/#org"},"publisher":{"@id":"https://tockodile.com/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tockodile.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://tockodile.com/blog"},{"@type":"ListItem","position":3,"name":"Start a workflow from the API","item":"https://tockodile.com/blog/trigger-github-actions-workflow-api"}]},{"@type":"Organization","@id":"https://tockodile.com/#org","name":"Tockodile","url":"https://tockodile.com/","logo":"https://tockodile.com/favicon.svg","parentOrganization":{"@type":"Organization","name":"Turtledove Cyber","url":"https://turtledovecyber.com"}}]}</script>
+</head>
+<body>
+<!-- site-header -->
+<!-- Written by scripts/site-chrome.mjs. Don't edit it here. -->
+<header class="site-header">
+  <a class="site-skip" href="#site-content">Skip to content</a>
+  <a class="site-logo" href="/"><img src="/logo.svg" width="169" height="34" alt="Tockodile"></a>
+  <button class="site-menu" type="button" popovertarget="site-nav">Menu<span></span></button>
+  <nav class="site-nav" id="site-nav" aria-label="Main" popover>
+    <ul><li><a href="/#install">Set up</a></li><li><a href="/agents">AI agents</a></li><li><a href="/vs">Compare</a></li><li><a href="/#pricing">Pricing</a></li></ul>
+    <a class="site-start" href="/start">Continue with GitHub</a>
+  </nav>
+  <span id="site-content" tabindex="-1"></span>
+</header>
+<!-- /site-header -->
+<main class="with-side">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/blog">Blog</a></nav>
+<article>
+<h1>Start a GitHub Actions workflow from the API</h1>
+<p class="by">Published by Tockodile. Facts and links checked on <time datetime="2026-12-31">31 December 2026</time>. We make Tockodile, which uses this API.</p>
+<p class="lead">Add <code>workflow_dispatch</code> to the workflow, make a token that can write to Actions, and send one <code>POST</code> request. With API version <code>2026-03-10</code>, GitHub’s reply includes the ID of the run it started.</p>
+<h2>1. Add the trigger</h2>
+<p>Put this in the workflow file, and merge it to the default branch. GitHub ignores <code>workflow_dispatch</code> in a file that <a href="https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_dispatch">isn’t on the default branch</a>.</p>
+<pre tabindex="0"><code>name: Deploy
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        type: choice
+        options: [staging, production]
+        default: staging
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "Deploying to $TARGET"
+        env:
+          TARGET: ${{ inputs.environment }}</code></pre>
+<p>The input goes through <code>env</code> so that nobody can use it to run their own commands. If you don’t need inputs, leave out everything under <code>workflow_dispatch:</code>.</p>
+
+<h2>2. Get a token</h2>
+<table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Token</th><th scope="col" role="columnheader">Use it when</th><th scope="col" role="columnheader">What it needs</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th scope="row" role="rowheader">Fine-grained personal access token</th><td role="cell" data-l="Use it when">You’re calling from your own script or server</td><td role="cell" data-l="What it needs"><b>Actions</b>, read and write, on that one repository</td></tr>
+<tr role="row"><th scope="row" role="rowheader">GitHub App installation token</th><td role="cell" data-l="Use it when">Several people or repositories depend on it</td><td role="cell" data-l="What it needs"><b>Actions</b>, read and write. It lasts an hour, so your code has to renew it</td></tr>
+<tr role="row"><th scope="row" role="rowheader"><code>GITHUB_TOKEN</code></th><td role="cell" data-l="Use it when">Another workflow in the same repository starts this one</td><td role="cell" data-l="What it needs"><code>permissions: actions: write</code> in the job</td></tr>
+<tr role="row"><th scope="row" role="rowheader">Classic personal access token</th><td role="cell" data-l="Use it when">Nothing else works</td><td role="cell" data-l="What it needs">The <code>repo</code> scope, which also gives access to your code</td></tr>
+</tbody></table>
+<p>For most scripts, <a href="https://github.com/settings/personal-access-tokens/new">create a fine-grained token</a>. Choose <b>Only select repositories</b>, then set the repository permission <b>Actions</b> to <b>Read and write</b>. An organisation may have to approve it first. GitHub lists <a href="https://docs.github.com/en/rest/authentication/permissions-required-for-fine-grained-personal-access-tokens#repository-permissions-for-actions">what each permission allows</a>: this one also covers cancelling runs and deleting logs, so keep the token secret.</p>
+<p>The examples read it from an environment variable:</p>
+<pre tabindex="0"><code>export GITHUB_TOKEN=YOUR_TOKEN</code></pre>
+
+<h2>3. Send the request</h2>
+<p>Change <code>OWNER</code>, <code>REPO</code> and <code>deploy.yml</code> to your own. <code>ref</code> is the branch or tag to run.</p>
+
+<h3>GitHub CLI</h3>
+<pre tabindex="0"><code>gh workflow run deploy.yml -R OWNER/REPO --ref main -f environment=staging</code></pre>
+<p>Recent versions print the address of the new run. If <code>GITHUB_TOKEN</code> isn’t set, <code>gh</code> uses the account you logged in with.</p>
+
+<h3>curl</h3>
+<pre tabindex="0"><code>curl --fail-with-body -sS -X POST \
+  https://api.github.com/repos/OWNER/REPO/actions/workflows/deploy.yml/dispatches \
+  -H "Accept: application/vnd.github+json" \
+  -H "Authorization: Bearer $GITHUB_TOKEN" \
+  -H "X-GitHub-Api-Version: 2026-03-10" \
+  -d '{"ref": "main", "inputs": {"environment": "staging"}}'</code></pre>
+<p><code>--fail-with-body</code> makes curl exit with an error if GitHub refuses, and still shows the reason. It needs curl 7.76 or later.</p>
+
+<h3>Python</h3>
+<p>This needs nothing beyond Python 3:</p>
+<pre tabindex="0"><code>import json
+import os
+import urllib.error
+import urllib.request
+
+request = urllib.request.Request(
+    "https://api.github.com/repos/OWNER/REPO/actions/workflows/deploy.yml/dispatches",
+    data=json.dumps({"ref": "main", "inputs": {"environment": "staging"}}).encode(),
+    headers={
+        "Accept": "application/vnd.github+json",
+        "Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}",
+        "X-GitHub-Api-Version": "2026-03-10",
+    },
+    method="POST",
+)
+try:
+    with urllib.request.urlopen(request, timeout=15) as response:
+        run = json.load(response)
+except urllib.error.HTTPError as error:
+    raise SystemExit(f"GitHub said {error.code}: {error.read().decode()}")
+print(run["workflow_run_id"], run["html_url"])</code></pre>
+
+<h3>Node</h3>
+<p>Save this as <code>start.mjs</code>. It needs Node 18 or later, and no packages:</p>
+<pre tabindex="0"><code>const response = await fetch(
+  "https://api.github.com/repos/OWNER/REPO/actions/workflows/deploy.yml/dispatches",
+  {
+    method: "POST",
+    headers: {
+      Accept: "application/vnd.github+json",
+      Authorization: `Bearer ${process.env.GITHUB_TOKEN}`,
+      "X-GitHub-Api-Version": "2026-03-10",
+    },
+    body: JSON.stringify({ ref: "main", inputs: { environment: "staging" } }),
+    signal: AbortSignal.timeout(15_000),
+  },
+);
+if (!response.ok) {
+  throw new Error(`GitHub said ${response.status}: ${await response.text()}`);
+}
+const run = await response.json();
+console.log(run.workflow_run_id, run.html_url);</code></pre>
+<p class="note">We ran all four against a stand-in for GitHub’s API on our own computer, not against GitHub. If GitHub refuses yours, <a href="/blog/workflow-dispatch-api-errors">look up the error</a>.</p>
+
+<h2>4. Read the reply</h2>
+<p>A reply looks like this:</p>
+<pre tabindex="0"><code>{
+  "workflow_run_id": 1234567890,
+  "run_url": "https://api.github.com/repos/OWNER/REPO/actions/runs/1234567890",
+  "html_url": "https://github.com/OWNER/REPO/actions/runs/1234567890"
+}</code></pre>
+<p>What you get depends on the API version you ask for:</p>
+<table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">X-GitHub-Api-Version</th><th scope="col" role="columnheader">Reply</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th scope="row" role="rowheader"><code>2026-03-10</code></th><td role="cell" data-l="Reply"><code>200</code> with the run’s ID and addresses, always</td></tr>
+<tr role="row"><th scope="row" role="rowheader"><code>2022-11-28</code>, or no header</th><td role="cell" data-l="Reply"><code>204</code> with no body, unless you add <code>"return_run_details": true</code> beside <code>ref</code>. Then it’s <code>200</code> with the same details</td></tr>
+</tbody></table>
+<p>GitHub added <code>return_run_details</code> <a href="https://github.blog/changelog/2026-02-19-workflow-dispatch-api-now-returns-run-ids/">in February 2026</a>, and <a href="https://docs.github.com/en/rest/about-the-rest-api/breaking-changes">removed it again</a> in version <code>2026-03-10</code>, where the details always come back. Older guides that say the reply is always empty, and that you have to search for the run, are out of date.</p>
+
+<h2>5. See how the run ends</h2>
+<p>A <code>200</code> or <code>204</code> means that GitHub accepted the request. The run can still wait for a runner, or fail. Ask again with the ID:</p>
+<pre tabindex="0"><code>gh api repos/OWNER/REPO/actions/runs/1234567890 --jq '.status, .conclusion'</code></pre>
+<p><code>conclusion</code> is empty until <code>status</code> is <code>completed</code>. Check every 30 seconds or so, not in a tight loop.</p>
+
+<h2>Things to know about inputs</h2>
+<ul>
+<li>You can send <a href="https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_dispatch">up to 25</a>, and 65,535 characters in all.</li>
+<li>If you leave them out, GitHub uses the defaults in the workflow file.</li>
+<li>In the workflow, <code>inputs</code> keeps true and false as Booleans. In <code>github.event.inputs</code>, everything is text, so <code>'false'</code> counts as true in a condition.</li>
+<li>Don’t send secrets as inputs. Store them in the repository’s secrets.</li>
+</ul>
+
+<h2>If the request times out</h2>
+<p>GitHub may have started the run even though you didn’t get a reply. Look for it before you send another, or the job can run twice:</p>
+<pre tabindex="0"><code>gh run list -R OWNER/REPO --workflow deploy.yml --event workflow_dispatch --limit 5</code></pre>
+
+<h2>Start it on a schedule</h2>
+<p>If a late start is fine, GitHub’s own <code>schedule</code> trigger is simpler, and needs no token. If the time matters, call this API from cron on a server you already run, from <a href="/vs/cron-job-org">cron-job.org</a> or from <a href="/vs/cloudflare-worker">a Cloudflare Worker</a>. <a href="/">Tockodile</a> does it without a token for you to look after, but can’t send inputs. <a href="/vs">Compare the options</a>.</p>
+</article>
+<div class="side">
+<aside class="cta">
+<h2>Try Tockodile</h2>
+<p>It starts your workflows at the minute you set, and tells you if one doesn’t start or fails. It’s free for your own projects.</p>
+<p><a class="btn" href="/start">Continue with GitHub</a></p>
+</aside>
+<section class="next">
+<h2>Read next</h2>
+<ul>
+<li><a href="/blog/workflow-dispatch-api-errors">Fix 422, 404 and 403 errors from this API</a></li>
+<li><a href="/blog/github-actions-missed-run-alerts">Alerts for failed and missed runs</a></li>
+<li><a href="/vs">Compare ways to start a workflow on time</a></li>
+</ul>
+</section>
+</div>
+</main>
+<!-- site-footer -->
+<!-- Written by scripts/site-chrome.mjs. Don't edit it here. -->
+<footer class="site-footer">
+  <div class="site-footer-top">
+    <div class="site-email"><p>Questions?</p><a href="mailto:hello@tockodile.com">hello@tockodile.com</a></div>
+    <nav aria-label="Product"><h2>Product</h2><ul><li><a href="/start">Continue with GitHub</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/#down">If GitHub is down</a></li><li><a href="/app">Your jobs</a></li></ul></nav>
+    <nav aria-label="Help"><h2>Help</h2><ul><li><a href="/#install">Set up</a></li><li><a href="/agents">AI agents</a></li><li><a href="/when-to-use">When to use it</a></li><li><a href="/contact">Contact</a></li></ul></nav>
+    <nav aria-label="Compare"><h2>Compare</h2><ul><li><a href="/vs/github-schedule">GitHub’s own schedule</a></li><li><a href="/vs/cron-job-org">cron-job.org</a></li><li><a href="/vs/cloudflare-worker">Cloudflare Worker</a></li><li><a href="/vs/actions-cron">Actions Cron</a></li><li><a href="/vs/exectly">Exectly</a></li><li><a href="/vs">Compare them all</a></li></ul></nav>
+    <nav aria-label="Guides"><h2>Guides</h2><ul><li><a href="/blog/github-actions-cron-delayed">Jobs that start late</a></li><li><a href="/blog/github-actions-schedule-not-running">Jobs that don’t run</a></li><li><a href="/blog/scheduled-workflow-disabled-60-days">Turned off after 60 days</a></li><li><a href="/blog/github-actions-cron-timezone">Set the timezone</a></li><li><a href="/blog/github-actions-missed-run-alerts">Get told about missed runs</a></li><li><a href="/blog/trigger-github-actions-workflow-api" aria-current="page">Start a workflow by API</a></li><li><a href="/blog/workflow-dispatch-api-errors">Fix API errors</a></li><li><a href="/blog/keepalive-workflow-alternatives">Replace a keepalive action</a></li><li><a href="/blog" aria-current="true">All guides</a></li></ul></nav>
+    <section class="site-built" aria-label="Who makes Tockodile">
+      <p>Built by <a href="https://turtledovecyber.com">Turtledove Cyber</a>, a cyber security company in Sheffield, UK.</p>
+      <ul><li><a href="https://github.com/JacobDavidAlcock"><img src="/team/jacob.jpg" width="40" height="40" alt="" loading="lazy"><span><b>Jacob</b> Builds Tockodile</span></a></li><li><a href="https://turtledovecyber.com/about/"><img src="/team/savva.jpg" width="40" height="40" alt="" loading="lazy"><span><b>Savva</b> Director, Turtledove Cyber</span></a></li></ul>
+    </section>
+  </div>
+  <img class="site-asleep" src="/asleep.svg" width="252" height="68" alt="" loading="lazy">
+  <div class="site-water"><nav aria-label="Legal"><ul><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></nav><p>We also make <a href="https://sendm8.com">sendm8</a>.</p></div>
+</footer>
+<!-- /site-footer -->
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>workflow_dispatch API errors: how to fix 422, 404 and 403</title>
+<meta name="description" content="What GitHub’s API means by “Workflow does not have 'workflow_dispatch' trigger”, “No ref found”, 404 and 403 when you start a workflow, and how to fix each.">
+<link rel="canonical" href="https://tockodile.com/blog/workflow-dispatch-api-errors">
+<meta name="theme-color" content="#0F3B2C">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Tockodile">
+<meta property="og:locale" content="en_GB">
+<meta property="og:title" content="workflow_dispatch API errors: how to fix 422, 404 and 403">
+<meta property="og:description" content="What GitHub’s API means by “Workflow does not have 'workflow_dispatch' trigger”, “No ref found”, 404 and 403 when you start a workflow, and how to fix each.">
+<meta property="og:url" content="https://tockodile.com/blog/workflow-dispatch-api-errors">
+<meta property="og:image" content="https://tockodile.com/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Tockodile: start GitHub Actions on time">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preload" href="/fonts/paytone-one-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/figtree-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/article.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Fix errors when you start a workflow through GitHub’s API","description":"What GitHub’s API means by “Workflow does not have 'workflow_dispatch' trigger”, “No ref found”, 404 and 403 when you start a workflow, and how to fix each.","url":"https://tockodile.com/blog/workflow-dispatch-api-errors","mainEntityOfPage":"https://tockodile.com/blog/workflow-dispatch-api-errors","image":"https://tockodile.com/share.png","datePublished":"2026-12-31","dateModified":"2026-12-31","inLanguage":"en-GB","author":{"@id":"https://tockodile.com/#org"},"publisher":{"@id":"https://tockodile.com/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tockodile.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://tockodile.com/blog"},{"@type":"ListItem","position":3,"name":"workflow_dispatch API errors","item":"https://tockodile.com/blog/workflow-dispatch-api-errors"}]},{"@type":"Organization","@id":"https://tockodile.com/#org","name":"Tockodile","url":"https://tockodile.com/","logo":"https://tockodile.com/favicon.svg","parentOrganization":{"@type":"Organization","name":"Turtledove Cyber","url":"https://turtledovecyber.com"}}]}</script>
+</head>
+<body>
+<!-- site-header -->
+<!-- Written by scripts/site-chrome.mjs. Don't edit it here. -->
+<header class="site-header">
+  <a class="site-skip" href="#site-content">Skip to content</a>
+  <a class="site-logo" href="/"><img src="/logo.svg" width="169" height="34" alt="Tockodile"></a>
+  <button class="site-menu" type="button" popovertarget="site-nav">Menu<span></span></button>
+  <nav class="site-nav" id="site-nav" aria-label="Main" popover>
+    <ul><li><a href="/#install">Set up</a></li><li><a href="/agents">AI agents</a></li><li><a href="/vs">Compare</a></li><li><a href="/#pricing">Pricing</a></li></ul>
+    <a class="site-start" href="/start">Continue with GitHub</a>
+  </nav>
+  <span id="site-content" tabindex="-1"></span>
+</header>
+<!-- /site-header -->
+<main class="with-side">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/blog">Blog</a></nav>
+<article>
+<h1>Fix errors when you start a workflow through GitHub’s API</h1>
+<p class="by">Published by Tockodile. Facts and links checked on <time datetime="2026-12-31">31 December 2026</time>. We make Tockodile, which starts workflows through this API.</p>
+<p class="lead">A 422 means GitHub found the workflow but won’t start it: the trigger, branch or inputs are wrong, or it’s turned off. A 404 or 403 usually means the token can’t do it, or the address is wrong.</p>
+<p>These are errors from <a href="https://docs.github.com/en/rest/actions/workflows#create-a-workflow-dispatch-event">the endpoint that starts a workflow</a>, <code>POST /repos/OWNER/REPO/actions/workflows/FILE/dispatches</code>. You’ll see the same messages from <code>gh workflow run</code>, after “could not create workflow dispatch event”.</p>
+<table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Message</th><th scope="col" role="columnheader">Status</th><th scope="col" role="columnheader">Usual cause</th></tr></thead>
+<tbody role="rowgroup">
+<tr role="row"><th scope="row" role="rowheader"><a href="#trigger">Workflow does not have 'workflow_dispatch' trigger</a></th><td role="cell" data-l="Status">422</td><td role="cell" data-l="Usual cause">The trigger is missing on that branch</td></tr>
+<tr role="row"><th scope="row" role="rowheader"><a href="#ref">No ref found for: …</a></th><td role="cell" data-l="Status">422</td><td role="cell" data-l="Usual cause">The branch or tag doesn’t exist</td></tr>
+<tr role="row"><th scope="row" role="rowheader"><a href="#disabled">Cannot trigger a 'workflow_dispatch' on a disabled workflow</a></th><td role="cell" data-l="Status">422</td><td role="cell" data-l="Usual cause">The workflow is turned off</td></tr>
+<tr role="row"><th scope="row" role="rowheader"><a href="#actions-off">Actions has been disabled for this repository</a></th><td role="cell" data-l="Status">422</td><td role="cell" data-l="Usual cause">Often a fork where nobody has turned workflows on</td></tr>
+<tr role="row"><th scope="row" role="rowheader"><a href="#required">Required input '…' not provided</a></th><td role="cell" data-l="Status">422</td><td role="cell" data-l="Usual cause">The workflow needs an input you didn’t send</td></tr>
+<tr role="row"><th scope="row" role="rowheader"><a href="#unexpected">Unexpected inputs provided: […]</a></th><td role="cell" data-l="Status">422</td><td role="cell" data-l="Usual cause">You sent an input the workflow doesn’t have</td></tr>
+<tr role="row"><th scope="row" role="rowheader"><a href="#not-found">Not Found</a></th><td role="cell" data-l="Status">404</td><td role="cell" data-l="Usual cause">Wrong name, or the token can’t see the repository</td></tr>
+<tr role="row"><th scope="row" role="rowheader"><a href="#forbidden">Resource not accessible by …</a></th><td role="cell" data-l="Status">403</td><td role="cell" data-l="Usual cause">The token doesn’t have write access to Actions</td></tr>
+<tr role="row"><th scope="row" role="rowheader"><a href="#credentials">Bad credentials</a></th><td role="cell" data-l="Status">401</td><td role="cell" data-l="Usual cause">The token is wrong, expired or revoked</td></tr>
+</tbody></table>
+<p class="note">GitHub’s docs don’t list the 422 messages. We took their wording from public error reports, linked below, and haven’t triggered each one ourselves. GitHub can change them.</p>
+
+<h2 id="trigger">Workflow does not have 'workflow_dispatch' trigger</h2>
+<p><b>Cause:</b> GitHub can’t find <code>workflow_dispatch</code> in the file (<a href="https://github.com/s-a-c/dotfiles-20260513/issues/14">example</a>). It has to be there on the default branch (<a href="https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_dispatch">GitHub Docs</a>), and on the branch or tag in <code>ref</code>. See what GitHub has for each:</p>
+<pre tabindex="0"><code>gh workflow view nightly.yml -R OWNER/REPO --ref main --yaml</code></pre>
+<p><b>Fix:</b> add the trigger under <code>on</code>, and merge it:</p>
+<pre tabindex="0"><code>on:
+  workflow_dispatch:</code></pre>
+<p>If it’s already there, check the indentation, and that the change has been pushed to that branch. In the report above, the author had the trigger in place and still got this error. We don’t know of a confirmed cause for that.</p>
+
+<h2 id="ref">No ref found for: …</h2>
+<p><b>Cause:</b> the <code>ref</code> you sent isn’t a branch or tag in that repository. It may be misspelt, or <a href="https://github.com/diggerhq/digger/issues/1095">deleted after a merge</a>. A common slip is <code>main</code> where the branch is called <code>master</code>. Look for it:</p>
+<pre tabindex="0"><code>git ls-remote --heads --tags https://github.com/OWNER/REPO main</code></pre>
+<p><b>Fix:</b> send a branch or tag that exists. GitHub’s docs don’t allow a commit SHA here.</p>
+
+<h2 id="disabled">Cannot trigger a 'workflow_dispatch' on a disabled workflow</h2>
+<p><b>Cause:</b> the workflow is turned off (<a href="https://github.com/rufat325/heldfast-feed/issues/21">example</a>). A person may have done it, or GitHub may have, <a href="/blog/scheduled-workflow-disabled-60-days">after 60 days without activity</a>. Ask which:</p>
+<pre tabindex="0"><code>gh api repos/OWNER/REPO/actions/workflows/nightly.yml --jq .state</code></pre>
+<p><b>Fix:</b> if nobody turned it off on purpose, turn it back on:</p>
+<pre tabindex="0"><code>gh workflow enable nightly.yml -R OWNER/REPO</code></pre>
+
+<h2 id="actions-off">Actions has been disabled for this repository</h2>
+<p><b>Cause:</b> all of Actions is off, not only this workflow. People <a href="https://github.com/HumanAndMachines/Lazurio/issues/666">report this on forks</a>, where GitHub turns workflows off. They also say that the API still shows Actions as enabled, so don’t rely on that.</p>
+<p><b>Fix:</b> open the repository’s <b>Actions</b> tab, and turn workflows on there. If there’s nothing to turn on, look in <b>Settings</b>, then <b>Actions</b>. An organisation can also restrict it.</p>
+
+<h2 id="required">Required input '…' not provided</h2>
+<p><b>Cause:</b> the workflow has an input with <code>required: true</code> and no default, and you didn’t send it (<a href="https://github.com/HexaHexes/neoforge-mod-template/issues/140">example</a>).</p>
+<p><b>Fix:</b> send it under <code>inputs</code>, not at the top level:</p>
+<pre tabindex="0"><code>{"ref": "main", "inputs": {"environment": "staging"}}</code></pre>
+<p>Or give it a default. GitHub uses the defaults when you <a href="https://docs.github.com/en/rest/actions/workflows#create-a-workflow-dispatch-event">leave the inputs out</a>:</p>
+<pre tabindex="0"><code>on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        required: true
+        default: staging</code></pre>
+
+<h2 id="unexpected">Unexpected inputs provided</h2>
+<p><b>Cause:</b> you sent an input that the workflow doesn’t define (<a href="https://github.com/ROCm/TheRock/issues/10608">example</a>). The message lists the names.</p>
+<p><b>Fix:</b> correct the name, or add the input to the workflow file. If you’ve added it on one branch, make sure <code>ref</code> points to that branch.</p>
+
+<h2 id="not-found">404: Not Found</h2>
+<p><b>Cause:</b> GitHub gives the same answer when something doesn’t exist and when your token isn’t allowed to see it. That’s <a href="https://docs.github.com/en/rest/using-the-rest-api/troubleshooting-the-rest-api#404-not-found-for-an-existing-resource">deliberate</a>, to keep private repositories private.</p>
+<p><b>Fix:</b> check these in order.</p>
+<ol>
+<li>The owner, repository and file name are right. Use the file name, such as <code>nightly.yml</code>, or the workflow’s ID, not its display name.</li>
+<li>The workflow file is on the default branch. If it isn’t, <code>gh</code> may say <a href="https://github.com/kyverno/kyverno/issues/19494">“workflow nightly.yml not found on the default branch”</a>.</li>
+<li>The request is a <code>POST</code>, and there’s no slash at the end of the address. GitHub answers 404 for either mistake.</li>
+<li>The token hasn’t expired, and has access to this repository. For a fine-grained token, the resource owner must be the account that owns the repository.</li>
+</ol>
+<p>This lists the workflows that your token can see:</p>
+<pre tabindex="0"><code>gh api repos/OWNER/REPO/actions/workflows --jq '.workflows[] | [.path, .state] | @tsv'</code></pre>
+
+<h2 id="forbidden">403: Resource not accessible</h2>
+<p><b>Cause:</b> the token doesn’t have the permission this needs, which is <b>Actions</b>, read and write (<a href="https://docs.github.com/en/rest/using-the-rest-api/troubleshooting-the-rest-api#resource-not-accessible">GitHub Docs</a>). The end of the message says which kind of token GitHub saw.</p>
+<ul>
+<li><b>“…by personal access token”</b> is a fine-grained token (<a href="https://github.com/posit-dev/team-operator/issues/197">example</a>). Edit it, and set the repository permission <b>Actions</b> to <b>Read and write</b>. Check that the repository is on its list.</li>
+<li><b>“…by integration”</b> is a GitHub App (<a href="https://github.com/nextoo-io/nextoomio/issues/204">example</a>) or the <code>GITHUB_TOKEN</code> in a workflow. For an App, change its permission, then have the new permission approved where it’s installed. For <code>GITHUB_TOKEN</code>, add this to the job:
+<pre tabindex="0"><code>permissions:
+  actions: write</code></pre></li>
+</ul>
+<p>Other 403 errors:</p>
+<ul>
+<li><b>“Must have admin rights to Repository.”</b> We found <a href="https://github.com/omdsh-dev/dsh-supermesh/issues/296">one public report</a>, from someone whose account couldn’t write to Actions there. GitHub’s docs ask for <a href="https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow">write access</a> to run a workflow, not admin, so check that first.</li>
+<li><b>A rate limit.</b> The <code>x-ratelimit-remaining</code> header is <code>0</code>, or the message mentions a secondary rate limit. Wait as long as <a href="https://docs.github.com/en/rest/using-the-rest-api/troubleshooting-the-rest-api#rate-limit-errors">the headers say</a>.</li>
+<li><b>Single sign-on.</b> If a classic token hasn’t been authorised for the organisation, the <a href="https://docs.github.com/en/rest/authentication/authenticating-to-the-rest-api">X-GitHub-SSO header</a> has a link to do it.</li>
+</ul>
+
+<h2 id="credentials">401: Bad credentials</h2>
+<p><b>Cause:</b> GitHub doesn’t recognise the token. It’s been mistyped, revoked, or has expired. An App’s installation token lasts an hour.</p>
+<p><b>Fix:</b> make a new one. If it’s in a secret or environment variable, check that the variable isn’t empty and has no line break at the end.</p>
+
+<h2>Which errors are worth retrying?</h2>
+<ul>
+<li><b>Don’t retry</b> a 401, 404 or 422, or a 403 about permissions. The answer won’t change until you change something.</li>
+<li><b>Wait, then retry</b> a rate limit, or any status of 500 or above.</li>
+<li><b>Look first</b> if the request timed out. GitHub may have started the run and the reply got lost, so a retry could start a second one:</li>
+</ul>
+<pre tabindex="0"><code>gh run list -R OWNER/REPO --workflow nightly.yml --event workflow_dispatch --limit 5</code></pre>
+
+<h2>What we couldn’t confirm</h2>
+<ul>
+<li>What GitHub says if <code>ref</code> is a commit SHA. The docs only allow a branch or tag.</li>
+<li>The exact message when you send more than 25 inputs, which is <a href="https://docs.github.com/en/rest/actions/workflows#create-a-workflow-dispatch-event">the limit</a>.</li>
+<li>Whether GitHub Enterprise Server uses the same wording. Every example here is from github.com.</li>
+</ul>
+<p>If you use Tockodile, its alerts include GitHub’s message, and the fix when the message makes it clear.</p>
+</article>
+<div class="side">
+<aside class="cta">
+<h2>Try Tockodile</h2>
+<p>It starts your workflows at the minute you set, and tells you if one doesn’t start or fails. It’s free for your own projects.</p>
+<p><a class="btn" href="/start">Continue with GitHub</a></p>
+</aside>
+<section class="next">
+<h2>Read next</h2>
+<ul>
+<li><a href="/blog/trigger-github-actions-workflow-api">Start a workflow from the API</a></li>
+<li><a href="/blog/github-actions-schedule-not-running">GitHub Actions schedule not running</a></li>
+<li><a href="/blog/scheduled-workflow-disabled-60-days">Scheduled workflow disabled after 60 days</a></li>
+</ul>
+</section>
+</div>
+</main>
+<!-- site-footer -->
+<!-- Written by scripts/site-chrome.mjs. Don't edit it here. -->
+<footer class="site-footer">
+  <div class="site-footer-top">
+    <div class="site-email"><p>Questions?</p><a href="mailto:hello@tockodile.com">hello@tockodile.com</a></div>
+    <nav aria-label="Product"><h2>Product</h2><ul><li><a href="/start">Continue with GitHub</a></li><li><a href="/#pricing">Pricing</a></li><li><a href="/#down">If GitHub is down</a></li><li><a href="/app">Your jobs</a></li></ul></nav>
+    <nav aria-label="Help"><h2>Help</h2><ul><li><a href="/#install">Set up</a></li><li><a href="/agents">AI agents</a></li><li><a href="/when-to-use">When to use it</a></li><li><a href="/contact">Contact</a></li></ul></nav>
+    <nav aria-label="Compare"><h2>Compare</h2><ul><li><a href="/vs/github-schedule">GitHub’s own schedule</a></li><li><a href="/vs/cron-job-org">cron-job.org</a></li><li><a href="/vs/cloudflare-worker">Cloudflare Worker</a></li><li><a href="/vs/actions-cron">Actions Cron</a></li><li><a href="/vs/exectly">Exectly</a></li><li><a href="/vs">Compare them all</a></li></ul></nav>
+    <nav aria-label="Guides"><h2>Guides</h2><ul><li><a href="/blog/github-actions-cron-delayed">Jobs that start late</a></li><li><a href="/blog/github-actions-schedule-not-running">Jobs that don’t run</a></li><li><a href="/blog/scheduled-workflow-disabled-60-days">Turned off after 60 days</a></li><li><a href="/blog/github-actions-cron-timezone">Set the timezone</a></li><li><a href="/blog/github-actions-missed-run-alerts">Get told about missed runs</a></li><li><a href="/blog/trigger-github-actions-workflow-api">Start a workflow by API</a></li><li><a href="/blog/workflow-dispatch-api-errors" aria-current="page">Fix API errors</a></li><li><a href="/blog/keepalive-workflow-alternatives">Replace a keepalive action</a></li><li><a href="/blog" aria-current="true">All guides</a></li></ul></nav>
+    <section class="site-built" aria-label="Who makes Tockodile">
+      <p>Built by <a href="https://turtledovecyber.com">Turtledove Cyber</a>, a cyber security company in Sheffield, UK.</p>
+      <ul><li><a href="https://github.com/JacobDavidAlcock"><img src="/team/jacob.jpg" width="40" height="40" alt="" loading="lazy"><span><b>Jacob</b> Builds Tockodile</span></a></li><li><a href="https://turtledovecyber.com/about/"><img src="/team/savva.jpg" width="40" height="40" alt="" loading="lazy"><span><b>Savva</b> Director, Turtledove Cyber</span></a></li></ul>
+    </section>
+  </div>
+  <img class="site-asleep" src="/asleep.svg" width="252" height="68" alt="" loading="lazy">
+  <div class="site-water"><nav aria-label="Legal"><ul><li><a href="/privacy">Privacy</a></li><li><a href="/terms">Terms</a></li></ul></nav><p>We also make <a href="https://sendm8.com">sendm8</a>.</p></div>
+</footer>
+<!-- /site-footer -->
+</body>
+</html>
