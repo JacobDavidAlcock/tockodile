@@ -44,6 +44,7 @@ const FOOTER = {
     ["Start a workflow by API", "/blog/trigger-github-actions-workflow-api"],
     ["Fix API errors", "/blog/workflow-dispatch-api-errors"],
     ["Replace a keepalive action", "/blog/keepalive-workflow-alternatives"],
+    ["Study: GitHub’s scheduler", "/blog/github-actions-scheduler-study"],
     ["All guides", "/blog"],
   ],
 };
