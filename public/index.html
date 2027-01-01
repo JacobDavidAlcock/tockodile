@@ -101,7 +101,7 @@ a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:.09em}a:ho
 .also{margin-top:var(--s3)}
 .quiet{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:var(--s3) 56px;align-items:center;margin-top:var(--s4)}
 .quiet p{max-width:34em}.quiet b{display:block;margin-bottom:8px;font:400 clamp(25px,1.2rem + 1.2vw,40px)/1.1 var(--display);letter-spacing:-.012em}
-.quiet img,.steps img{display:block;width:100%;height:auto}.quiet img{max-width:420px;justify-self:end}
+.quiet img{display:block;width:100%;height:auto}.quiet img{max-width:420px;justify-self:end}
 
 /* Facts and price */
 .facts{background:var(--cream)}
@@ -118,11 +118,16 @@ a{color:inherit;text-underline-offset:.18em;text-decoration-thickness:.09em}a:ho
 
 /* Setup */
 .setup{background:var(--white)}
-.steps{margin-top:var(--s3);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s4) clamp(28px,3.5vw,56px)}
-.steps li{display:grid;gap:var(--s2);align-content:start}
-.steps p{margin-top:4px;max-width:34em}.steps p~p{margin-top:var(--s2)}.steps li>p{margin:0}
-.steps img{max-width:340px;margin-top:var(--s1)}
-.steps .btn{justify-self:start;background:var(--swamp);color:var(--white)}
+.setup .wide{display:grid;grid-template:"steps title" auto "steps croc" 1fr/minmax(0,1.1fr) minmax(0,1fr);gap:var(--s3) clamp(40px,7vw,112px)}
+.setup h2{grid-area:title}.setup img{grid-area:croc;display:block;width:100%;max-width:400px;height:auto}
+.steps{grid-area:steps;display:grid;gap:var(--s4);align-content:start;counter-reset:step}
+.steps li{position:relative;padding-left:68px;counter-increment:step}
+.steps li::before{content:counter(step);position:absolute;left:0;top:-5px;width:44px;height:44px;border-radius:50%;background:var(--lime);font:400 22px/44px var(--display);text-align:center}
+.steps p{margin-top:6px}.steps pre{margin-top:var(--s2)}
+.steps a{text-decoration-thickness:3px;text-underline-offset:.16em}.steps a:hover{color:var(--croc)}
+.steps a::after{content:"";position:absolute;inset:-12px}
+.steps li:has(a:hover)::before{background:var(--swamp);color:var(--lime)}
+@media (min-width:761px){.setup h2{text-align:right}.setup img{justify-self:end;transform:translateX(7%)}}
 code{font-family:var(--mono);font-size:.86em}
 pre{background:var(--swamp);color:#E6F1DC;border-radius:18px;padding:14px 18px;font:500 16px/1.6 var(--mono);overflow-x:auto}
 pre code{font:inherit}#call{white-space:pre-wrap;overflow-wrap:anywhere}pre .d{color:#FFB7A1}pre .a{color:var(--lime)}
@@ -147,13 +152,15 @@ pre:focus-visible{outline-color:var(--croc);border-radius:18px}
   .night-log .msg{max-width:560px}
 }
 @media (max-width:960px){
-  .late .top,.down .top,.steps{grid-template-columns:minmax(0,1fr)}.steps img{max-width:240px}
+  .late .top,.down .top{grid-template-columns:minmax(0,1fr)}
   .facts .wide{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:var(--s4)}
 }
 @media (max-width:699px){
   .facts .wide{grid-template-columns:minmax(0,1fr)}.price{max-width:420px;width:100%}
 }
 @media (max-width:760px){
+  .setup .wide{grid-template:"title" "steps"/minmax(0,1fr)}.setup img{display:none}
+  .steps{gap:var(--s3)}.steps li{padding-left:58px}.steps pre{margin-left:-58px}
   .quiet,.race>div{grid-template-columns:minmax(0,1fr)}.quiet img{max-width:300px;justify-self:start}
   .stars{display:none}
   :root{--u:max(1.8px,min(2.4px + .15vw,(100vh - 540px)/75));--u:max(1.8px,min(2.4px + .15vw,(100svh - 540px)/75))}
@@ -268,16 +275,16 @@ pre:focus-visible{outline-color:var(--croc);border-radius:18px}
 
 <section class="band setup" id="install"><div class="wide">
   <h2>Move a job over</h2>
+  <img src="/tockodiles/setup-on-light.svg" width="660" height="450" alt="" loading="lazy">
   <ol class="steps">
-    <li><div><h3>Sign in with GitHub</h3><p>There’s no form and no new password. GitHub asks you to authorise Tockodile, then to choose the repositories it can start jobs in.</p></div><div><a class="btn" href="/start">Continue with GitHub</a><p class="agree">By continuing, you agree to the <a href="/terms">terms</a>. The <a href="/privacy">privacy policy</a> says what we store.</p><p>GitHub may say that Tockodile can “act on your behalf”. We only use that to see which repositories you can change, what their workflows are called, and your email address.</p></div></li>
-    <li><div><h3>Set the time</h3><p>Choose a workflow file and when it starts.</p></div><p>Add a Slack or Discord webhook too, so that we can message you about problems. You can do that later. Until then, we only email the last person who saved a job, at most once a day.</p><img src="/tockodiles/setup-on-light.svg" width="660" height="450" alt="" loading="lazy"></li>
-    <li><div><h3>Swap the trigger</h3><p>Take <code>schedule</code> out, so the job doesn’t run twice, and put <code>workflow_dispatch</code> in. If a condition checks for the <code>schedule</code> event, change that too. Merge the change before the job is next due.</p></div>
+    <li><h3><a href="/start">Sign in with GitHub</a></h3><p>Choose which repositories Tockodile can start jobs in.</p></li>
+    <li><h3>Set the time</h3><p>Pick a workflow file and when it starts.</p></li>
+    <li><h3>Swap the trigger</h3><p>Change this in the workflow file, so only Tockodile starts it.</p>
 <pre tabindex="0" aria-label="Workflow change"><code> on:
 <span class="d">-  schedule:
 -    - cron: "0 2 * * *"</span>
 <span class="a">+  workflow_dispatch:</span></code></pre></li>
   </ol>
-  <p class="also">Or <a href="/agents">let your AI agent do it</a>, and approve it once.</p>
 </div></section>
 </main>
 <!-- site-footer -->
