@@ -23,7 +23,7 @@
 <link rel="preload" href="/fonts/figtree-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/article.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"GitHub disabled your scheduled workflow after 60 days","description":"GitHub turns off scheduled workflows in public repositories after 60 days without activity. How to turn yours back on, and three ways to stop it happening.","url":"https://tockodile.com/blog/scheduled-workflow-disabled-60-days","mainEntityOfPage":"https://tockodile.com/blog/scheduled-workflow-disabled-60-days","image":"https://tockodile.com/share.png","datePublished":"2026-12-31","dateModified":"2026-12-31","inLanguage":"en-GB","author":{"@id":"https://tockodile.com/#org"},"publisher":{"@id":"https://tockodile.com/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tockodile.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://tockodile.com/blog"},{"@type":"ListItem","position":3,"name":"Scheduled workflow disabled after 60 days","item":"https://tockodile.com/blog/scheduled-workflow-disabled-60-days"}]},{"@type":"Organization","@id":"https://tockodile.com/#org","name":"Tockodile","url":"https://tockodile.com/","logo":"https://tockodile.com/favicon.svg","parentOrganization":{"@type":"Organization","name":"Turtledove Cyber","url":"https://turtledovecyber.com"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"GitHub disabled your scheduled workflow after 60 days","description":"GitHub turns off scheduled workflows in public repositories after 60 days without activity. How to turn yours back on, and three ways to stop it happening.","url":"https://tockodile.com/blog/scheduled-workflow-disabled-60-days","mainEntityOfPage":"https://tockodile.com/blog/scheduled-workflow-disabled-60-days","image":"https://tockodile.com/share.png","datePublished":"2026-12-31","dateModified":"2027-01-01","inLanguage":"en-GB","author":{"@id":"https://tockodile.com/#org"},"publisher":{"@id":"https://tockodile.com/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tockodile.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://tockodile.com/blog"},{"@type":"ListItem","position":3,"name":"Scheduled workflow disabled after 60 days","item":"https://tockodile.com/blog/scheduled-workflow-disabled-60-days"}]},{"@type":"Organization","@id":"https://tockodile.com/#org","name":"Tockodile","url":"https://tockodile.com/","logo":"https://tockodile.com/favicon.svg","parentOrganization":{"@type":"Organization","name":"Turtledove Cyber","url":"https://turtledovecyber.com"}}]}</script>
 </head>
 <body>
 <!-- site-header -->
@@ -43,14 +43,14 @@
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/blog">Blog</a></nav>
 <article>
 <h1>GitHub disabled your scheduled workflow after 60 days</h1>
-<p class="by">Published by Tockodile. Facts and links checked on <time datetime="2026-12-31">31 December 2026</time>. We make Tockodile, one of the options here.</p>
-<p class="lead">In a public repository, GitHub turns off scheduled workflows after 60 days without activity. Turn yours back on with one command. To stop it happening again, remove the <code>schedule</code> trigger and start the workflow another way, or keep the repository active.</p>
+<p class="by">Published by Tockodile on 31 December 2026 and updated on <time datetime="2027-01-01">1 January 2027</time>. We make Tockodile, one of the options here.</p>
+<p class="lead">In a public repository, GitHub turns off scheduled workflows after 60 days without activity. Nothing fails when it happens, so it’s easy to miss. Turn yours back on with one command. To stop it happening again, remove the <code>schedule</code> trigger and start the workflow another way, or keep the repository active.</p>
 
 <p>GitHub shows <a href="https://github.com/orgs/community/discussions/184653">this message</a> on the workflow’s page: “This scheduled workflow is disabled because there hasn’t been activity in this repository for at least 60 days.”</p>
 
 <h2>Turn it back on</h2>
 <pre tabindex="0"><code>gh workflow enable nightly.yml -R OWNER/REPO</code></pre>
-<p>Or open the <b>Actions</b> tab, choose the workflow and select <b>Enable workflow</b> (<a href="https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows">GitHub Docs</a>). Changing the cron line in a commit also turns it back on (<a href="https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule">GitHub Docs</a>).</p>
+<p>Or open the <b>Actions</b> tab, choose the workflow and <a href="https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows">select <b>Enable workflow</b></a>. <a href="https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule">Changing the cron line in a commit</a> also turns it back on.</p>
 <p>GitHub doesn’t say that it runs the jobs you missed, so start one now if you need it:</p>
 <pre tabindex="0"><code>gh workflow run nightly.yml -R OWNER/REPO</code></pre>
 
@@ -60,9 +60,9 @@
 
 <h2>What the rule covers</h2>
 <ul>
-<li><b>Public repositories.</b> That’s how GitHub words the rule. It doesn’t mention private ones.</li>
-<li><b>Scheduled workflows.</b> The docs don’t mention workflows with only other triggers.</li>
-<li><b>Forks are different.</b> Schedules in a new fork of a public repository start turned off.</li>
+<li>It covers public repositories. GitHub’s wording doesn’t mention private ones.</li>
+<li>It covers scheduled workflows. The docs don’t mention workflows with only other triggers.</li>
+<li>Forks are different. Schedules in a new fork of a public repository start turned off.</li>
 </ul>
 <p>GitHub doesn’t define “activity”. A successful scheduled run doesn’t seem to count, or the rule would never apply to a working schedule. <a href="https://stackoverflow.com/questions/67184368/prevent-scheduled-github-actions-from-becoming-disabled">People on Stack Overflow</a> report that commits count and comments on issues don’t.</p>
 <p>GitHub may warn you. <a href="https://github.com/orgs/community/discussions/184653">One person’s post</a> shows an email saying a workflow “will be disabled soon”. Check that those emails go to someone who reads them.</p>
@@ -72,17 +72,17 @@
 <p>Remove <code>schedule</code>, add <code>workflow_dispatch</code>, and have something outside GitHub start it:</p>
 <pre tabindex="0"><code>on:
   workflow_dispatch:</code></pre>
-<p>Then there’s no schedule for GitHub to turn off. You can use <a href="/vs/cron-job-org">cron-job.org</a>, <a href="/vs/cloudflare-worker">a Cloudflare Worker</a> or <a href="/">Tockodile</a>. This also avoids <a href="/blog/github-actions-cron-delayed">late scheduled runs</a>.</p>
+<p>Then there’s no schedule for GitHub to turn off. You can use <a href="/vs/cron-job-org">cron-job.org</a>, <a href="/vs/cloudflare-worker">a Cloudflare Worker</a> or <a href="/">Tockodile</a>. This also avoids <a href="/blog/github-actions-cron-delayed">late scheduled runs</a>, which are common. Daily jobs in most smaller public projects typically start <a href="/blog/github-actions-scheduler-study">about 7 hours late</a>.</p>
 
 <h3>Turn it on again before the 60 days are up</h3>
 <p><a href="https://github.com/PhrozenByte/gh-workflow-immortality">GitHub Workflow Immortality</a> is a free action that calls GitHub’s “enable” API once a month. Its author says this resets the 60-day count. GitHub’s docs don’t confirm that. It needs a personal access token with the <b>Actions</b> permission, so note when the token expires.</p>
 <p>Older guides suggest Keepalive Workflow. On 31 December 2026, <a href="https://github.com/gautamkrishnar/keepalive-workflow">its repository</a> said GitHub had disabled it for breaking the terms of service. If one of your workflows uses it, <a href="/blog/keepalive-workflow-alternatives">replace it</a>.</p>
 
 <h3>Commit something real</h3>
-<p>If the job produces data, such as a daily report, committing the result keeps the repository active. We’d avoid empty commits made only to reset the count: they clutter the history.</p>
+<p>If the job produces data, such as a daily report, committing the result keeps the repository active. We’d avoid empty commits made only to reset the count, because they clutter the history.</p>
 
 <h2>Find out next time</h2>
-<p>A disabled workflow doesn’t fail, so there’s no failure email. <a href="/blog/github-actions-missed-run-alerts">Set up an alert for runs that don’t happen</a>.</p>
+<p>A disabled workflow doesn’t fail, so there’s no failure email. To hear about it next time, <a href="/blog/github-actions-missed-run-alerts">set up an alert for runs that don’t happen</a>.</p>
 </article>
 <div class="side">
 <aside class="cta">

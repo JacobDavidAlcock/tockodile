@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GitHub’s scheduler broke in August and hasn’t recovered</title>
+<title>GitHub said Actions was fixed. It’s not</title>
 <meta name="description" content="We measured 671 public projects. Four months after an outage GitHub called over, daily jobs in most smaller projects still start about 7 hours late.">
 <link rel="canonical" href="https://tockodile.com/blog/github-actions-scheduler-study">
 <meta name="theme-color" content="#0F3B2C">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Tockodile">
 <meta property="og:locale" content="en_GB">
-<meta property="og:title" content="GitHub’s scheduler broke in August and hasn’t recovered">
+<meta property="og:title" content="GitHub said Actions was fixed. It’s not">
 <meta property="og:description" content="We measured 671 public projects. Four months after an outage GitHub called over, daily jobs in most smaller projects still start about 7 hours late.">
 <meta property="og:url" content="https://tockodile.com/blog/github-actions-scheduler-study">
 <meta property="og:image" content="https://tockodile.com/share-scheduler-study.png">
@@ -23,7 +23,7 @@
 <link rel="preload" href="/fonts/figtree-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/article.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"GitHub’s scheduler broke in August, and most smaller projects haven’t recovered","description":"We measured 671 public projects. Four months after an outage GitHub called over, daily jobs in most smaller projects still start about 7 hours late.","url":"https://tockodile.com/blog/github-actions-scheduler-study","mainEntityOfPage":"https://tockodile.com/blog/github-actions-scheduler-study","image":"https://tockodile.com/share-scheduler-study.png","datePublished":"2027-01-01","dateModified":"2027-01-01","inLanguage":"en-GB","author":{"@id":"https://tockodile.com/#org"},"publisher":{"@id":"https://tockodile.com/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tockodile.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://tockodile.com/blog"},{"@type":"ListItem","position":3,"name":"GitHub’s scheduler study","item":"https://tockodile.com/blog/github-actions-scheduler-study"}]},{"@type":"Organization","@id":"https://tockodile.com/#org","name":"Tockodile","url":"https://tockodile.com/","logo":"https://tockodile.com/favicon.svg","parentOrganization":{"@type":"Organization","name":"Turtledove Cyber","url":"https://turtledovecyber.com"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"GitHub said Actions was fixed. It’s not","description":"We measured 671 public projects. Four months after an outage GitHub called over, daily jobs in most smaller projects still start about 7 hours late.","url":"https://tockodile.com/blog/github-actions-scheduler-study","mainEntityOfPage":"https://tockodile.com/blog/github-actions-scheduler-study","image":"https://tockodile.com/share-scheduler-study.png","datePublished":"2027-01-01","dateModified":"2027-01-01","inLanguage":"en-GB","author":{"@id":"https://tockodile.com/#org"},"publisher":{"@id":"https://tockodile.com/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tockodile.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://tockodile.com/blog"},{"@type":"ListItem","position":3,"name":"GitHub’s scheduler study","item":"https://tockodile.com/blog/github-actions-scheduler-study"}]},{"@type":"Organization","@id":"https://tockodile.com/#org","name":"Tockodile","url":"https://tockodile.com/","logo":"https://tockodile.com/favicon.svg","parentOrganization":{"@type":"Organization","name":"Turtledove Cyber","url":"https://turtledovecyber.com"}}]}</script>
 </head>
 <body>
 <!-- site-header -->
@@ -42,10 +42,10 @@
 <main class="with-side">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/blog">Blog</a></nav>
 <article>
-<h1>GitHub’s scheduler broke in August, and most smaller projects haven’t recovered</h1>
+<h1>GitHub said Actions was fixed. It’s not</h1>
 <p class="by">Published by Tockodile on <time datetime="2027-01-01">1 January 2027</time>.</p>
-<p class="lead">On 26 August, GitHub Actions went down for about three hours. GitHub then posted that it was “operating as expected”. Four months later, daily jobs in most smaller projects still typically start about 7 hours late.</p>
-<p>We measured 671 public projects with 100 to 9,999 stars and found that they split into two groups, fast and slow. In the fast group a daily job set for midnight UTC typically starts at 00:11. In the slow group the same job starts at 05:27, and jobs set for later in the morning wait even longer. We estimate that 63% of projects this size are in the slow group.</p>
+<p class="lead">On 26 August, GitHub Actions jobs stopped starting for 43 minutes, then ran late for two more hours. GitHub then posted that Actions was “operating as expected”. Four months later, daily jobs in most smaller projects still typically start about 7 hours late.</p>
+<p>We measured 671 public projects with 100 to 9,999 stars and found that they split into two groups, fast and slow. In the fast group a daily job set for midnight UTC typically starts at 00:11. In the slow group the same job starts at 05:27, and jobs set for later in the morning wait even longer. We estimate that 63% of projects this size with a daily job are in the slow group.</p>
 <p>The slow group had delays before August too, but it was catching up. The gap blew open on the day of the outage and hasn’t closed since. GitHub hasn’t publicly linked the two, as far as we can find.</p>
 <p>This study was run by Tockodile, which makes a scheduler for GitHub Actions.</p>
 
@@ -138,7 +138,7 @@
 </svg>
 <figcaption>Every scheduled run in the GHARuns dataset, which covers active public repositories with 100 or more stars.</figcaption>
 </figure>
-<p>Scheduled workflows hadn’t recovered. For two more days, GitHub started about half as many of them as it had a week earlier.</p>
+<p>Scheduled workflows hadn’t recovered. In the 54 hours after the outage began, GitHub started about 51,000 scheduled runs in the projects GHARuns tracks, against 102,000 a week earlier.</p>
 <p>The numbers came back up on the evening of 28 August, but not for everyone. By the next morning the fast group was close to on time again, while the slow group was still more than six hours late. It has been hours late ever since.</p>
 <figure class="chart">
 <p class="chart-title">After the outage, only one group recovered</p>
@@ -385,7 +385,7 @@
 </svg>
 <figcaption>The same 890 public repositories with 100 or more stars all year, grouped by their speed in December 2026. Sources: GHARuns to 20 September, GitHub run lists after that.</figcaption>
 </figure>
-<p>GitHub publishes a report each month on what went wrong and what it’s doing about it. The reports for August to November, <a href="https://github.blog/news-insights/company-news/github-availability-report-august-2026/">starting with this one</a>, don’t mention scheduled workflows.</p>
+<p>GitHub publishes a report each month on what went wrong and what it’s doing about it. <a href="https://github.blog/news-insights/company-news/github-availability-report-august-2026/">The August report</a> says 386 organisations saw at least some impact from the outage. It doesn’t mention scheduled workflows, and neither do the reports for September to November.</p>
 
 <h2>Why are there two groups at all?</h2>
 <p>If GitHub were simply overloaded, we’d expect the delays to fall on everyone, or to move around. They do neither. Of 296 projects that were slow in September, 8 had become fast by December. When one owner has several projects, they end up in the same group far more often than chance would put them there.</p>
@@ -452,26 +452,17 @@
 <figcaption>671 public repositories with 100 to 9,999 stars, December 2026. n = repositories measured.</figcaption>
 </figure>
 <p>Personal accounts do worse than organisations, young accounts do worse than old ones, and small projects do worse than popular ones. Of 67 projects started under personal accounts in 2026, 64 are in the slow group. Among projects with more than 10,000 stars, 5% are.</p>
-<p>The obvious explanation is that paying customers go first. But of the 91 projects we checked whose owners show GitHub’s paid Pro badge on their profile, 62 are in the slow group.</p>
+<p>The obvious explanation is that paying customers go first. But 68% of projects whose owners show GitHub’s paid Pro badge are in the slow group, against 82% of those whose owners don’t. Paying may help, but it doesn’t get most people out.</p>
 <p>It isn’t only about who the owner is, either. We found 31 owners who have both a fast project and a slow one, and in 30 of those cases the slow project was the one with fewer stars.</p>
 <p>What this looks like from outside is a ranking, with established projects at the front and newcomers at the back. We can’t see the rule behind it, and GitHub doesn’t publish one.</p>
 
 <h2>The people at the back haven’t been told</h2>
 <p>Scheduled jobs run security scans, backups and nightly builds. For a daily job, being in the slow group means running hours late.</p>
-<p>For a job set to run every half hour or so, it’s far worse. In the slow group, those jobs typically miss 95% of their runs. In the fast group, they typically miss none.</p>
+<p>For a job set to run every half hour or so, it’s far worse. In the slow group, those jobs typically miss 95% of their runs. We measured 15 of them, and 14 missed more than 90%. In the fast group, they typically miss none.</p>
 <p>GitHub doesn’t send a notification when that happens. There’s no failed run to look at either, because the run never existed.</p>
 <p><a href="https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule">The documentation</a> says schedules can be delayed or dropped when load is high. Anyone reading it would assume that everybody is in the same queue.</p>
 <p>GitHub knows there’s more to it. In December, <a href="https://www.loopwerk.io/articles/2026/github-actions-schedule-reliability/">developer Kevin Renskers published a reply</a> from GitHub support, which said scheduled workflows had been delayed since late May. It said engineers had confirmed “a platform-side limitation in how scheduled runs are queued and prioritized”, and that improvements were in progress.</p>
 <p>That reply is the only acknowledgement we’ve found. Everyone else has been left to work it out for themselves.</p>
-
-<h2>What GitHub should answer</h2>
-<p>Actions is free for public projects, and GitHub is entitled to put some of them ahead of others. But people are relying on these schedules, and they can’t plan around a rule they don’t know exists.</p>
-<ol>
-<li>What decides which projects wait?</li>
-<li>Did the 26 August outage cause this, and is anything that was put in place then still switched on?</li>
-<li>If GitHub has known since May, why hasn’t it told the people affected?</li>
-<li>When will it be fixed?</li>
-</ol>
 
 <h2>Check your own workflow</h2>
 <p>This command lists the start times of your last 30 scheduled runs, in UTC. Compare them with your cron line.</p>
@@ -480,13 +471,16 @@
 <p>If your runs are hours late and the time matters, you can start the workflow from outside GitHub’s scheduler. Add a <code>workflow_dispatch</code> trigger and have another scheduler call GitHub’s API at the right time. Cron on your own server can do this, and so can <a href="/">Tockodile</a>. Remember to remove the <code>schedule</code> block, or the job will run twice.</p>
 <p>If it doesn’t matter when the job runs, you can leave it on GitHub’s schedule, as long as a late start does no harm.</p>
 
+<h2>Conclusion</h2>
+<p>Actions is free for public projects, and GitHub is entitled to put some of them ahead of others. But people are relying on these schedules, and they can’t plan around a rule they don’t know exists.</p>
+
 <h2>Method</h2>
 <p>We collected every public repository with 100 to 9,999 stars created on 500 randomly chosen days since 2012, leaving out forks and archived projects. Of those 16,615 repositories, 671 had a daily job at a fixed UTC time and at least 10 runs in the 28 days we measured, giving 28,061 runs.</p>
-<p>Lateness is the time GitHub created a run minus the latest scheduled time before it, so the real delay may be longer. A repository is slow if its median run is at least two hours late. The 95% interval for the 63% slow share is 60% to 67%.</p>
-<p>An earlier sample of 1,945 repositories first showed us the two groups, and we set three tests before collecting the new one. All three passed. The earlier sample also supplies the figure for projects with more than 10,000 stars, and we combined both samples to compare owners and Pro badges. The badge is optional, so some owners without it also pay. Of the projects whose owners don’t show it, 295 of 358 were slow.</p>
-<p>The figures for frequent jobs are medians for jobs set to run at least 40 times a day, 15 in the slow group and 14 in the fast group.</p>
+<p>Lateness is the time GitHub created a run minus the latest scheduled time before it, so the real delay may be longer. A repository is slow if its median run is at least two hours late. We sampled more days for projects with 1,000 stars or more, so the 63% slow share is weighted to correct for that. Without weighting it’s 61.5%. The 95% interval is 60% to 67%.</p>
+<p>An earlier sample of 1,945 repositories first showed us the two groups, and we set three tests before collecting the new one. All three passed. The earlier sample also supplies the figure for projects with more than 10,000 stars, and we combined both samples to compare owners and Pro badges. The badge figures cover personal accounts with projects of 100 to 9,999 stars, 62 of 91 slow with the badge and 295 of 358 without. The badge is optional, so some owners without it also pay.</p>
+<p>The figures for frequent jobs are medians for jobs set to run at least 40 times a day, 15 in the slow group (from 13 projects) and 14 in the fast group (from 9).</p>
 <p>For the 2026 history, we grouped repositories by their December speed and traced them back. The August run counts and the yearly chart up to 20 September use <a href="https://zenodo.org/records/23458821">GHARuns</a>, an independent public dataset (CC BY 4.0).</p>
-<p>The delays and the outage began within hours of each other, but only GitHub can confirm the cause.</p>
+<p>The sharp rise in delays and the outage began within hours of each other, but only GitHub can confirm the cause.</p>
 
 <h2>Related work</h2>
 <p>Nurbol Sakenov of QuickStatus <a href="https://dev.to/nsakenov/how-late-do-github-actions-cron-jobs-run-320c">first reported the two groups</a> on 18 December 2026, in a study of 392 workflows. It also found that organisations and popular repositories did better.</p>

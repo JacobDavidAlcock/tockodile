@@ -23,7 +23,7 @@
 <link rel="preload" href="/fonts/figtree-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/article.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Fix errors when you start a workflow through GitHub’s API","description":"What GitHub’s API means by “Workflow does not have 'workflow_dispatch' trigger”, “No ref found”, 404 and 403 when you start a workflow, and how to fix each.","url":"https://tockodile.com/blog/workflow-dispatch-api-errors","mainEntityOfPage":"https://tockodile.com/blog/workflow-dispatch-api-errors","image":"https://tockodile.com/share.png","datePublished":"2026-12-31","dateModified":"2026-12-31","inLanguage":"en-GB","author":{"@id":"https://tockodile.com/#org"},"publisher":{"@id":"https://tockodile.com/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tockodile.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://tockodile.com/blog"},{"@type":"ListItem","position":3,"name":"workflow_dispatch API errors","item":"https://tockodile.com/blog/workflow-dispatch-api-errors"}]},{"@type":"Organization","@id":"https://tockodile.com/#org","name":"Tockodile","url":"https://tockodile.com/","logo":"https://tockodile.com/favicon.svg","parentOrganization":{"@type":"Organization","name":"Turtledove Cyber","url":"https://turtledovecyber.com"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Fix errors when you start a workflow through GitHub’s API","description":"What GitHub’s API means by “Workflow does not have 'workflow_dispatch' trigger”, “No ref found”, 404 and 403 when you start a workflow, and how to fix each.","url":"https://tockodile.com/blog/workflow-dispatch-api-errors","mainEntityOfPage":"https://tockodile.com/blog/workflow-dispatch-api-errors","image":"https://tockodile.com/share.png","datePublished":"2026-12-31","dateModified":"2027-01-01","inLanguage":"en-GB","author":{"@id":"https://tockodile.com/#org"},"publisher":{"@id":"https://tockodile.com/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tockodile.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://tockodile.com/blog"},{"@type":"ListItem","position":3,"name":"workflow_dispatch API errors","item":"https://tockodile.com/blog/workflow-dispatch-api-errors"}]},{"@type":"Organization","@id":"https://tockodile.com/#org","name":"Tockodile","url":"https://tockodile.com/","logo":"https://tockodile.com/favicon.svg","parentOrganization":{"@type":"Organization","name":"Turtledove Cyber","url":"https://turtledovecyber.com"}}]}</script>
 </head>
 <body>
 <!-- site-header -->
@@ -43,8 +43,8 @@
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/blog">Blog</a></nav>
 <article>
 <h1>Fix errors when you start a workflow through GitHub’s API</h1>
-<p class="by">Published by Tockodile. Facts and links checked on <time datetime="2026-12-31">31 December 2026</time>. We make Tockodile, which starts workflows through this API.</p>
-<p class="lead">A 422 means GitHub found the workflow but won’t start it: the trigger, branch or inputs are wrong, or it’s turned off. A 404 or 403 usually means the token can’t do it, or the address is wrong.</p>
+<p class="by">Published by Tockodile on 31 December 2026 and updated on <time datetime="2027-01-01">1 January 2027</time>. We make Tockodile, which starts workflows through this API.</p>
+<p class="lead">A 422 means GitHub found the workflow but won’t start it, because the trigger, branch or inputs are wrong, or it’s turned off. A 404 or 403 usually means the token can’t do it, or the address is wrong.</p>
 <p>These are errors from <a href="https://docs.github.com/en/rest/actions/workflows#create-a-workflow-dispatch-event">the endpoint that starts a workflow</a>, <code>POST /repos/OWNER/REPO/actions/workflows/FILE/dispatches</code>. You’ll see the same messages from <code>gh workflow run</code>, after “could not create workflow dispatch event”.</p>
 <table role="table"><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Message</th><th scope="col" role="columnheader">Status</th><th scope="col" role="columnheader">Usual cause</th></tr></thead>
 <tbody role="rowgroup">
@@ -61,7 +61,7 @@
 <p class="note">GitHub’s docs don’t list the 422 messages. We took their wording from public error reports, linked below, and haven’t triggered each one ourselves. GitHub can change them.</p>
 
 <h2 id="trigger">Workflow does not have 'workflow_dispatch' trigger</h2>
-<p><b>Cause:</b> GitHub can’t find <code>workflow_dispatch</code> in the file (<a href="https://github.com/s-a-c/dotfiles-20260513/issues/14">example</a>). It has to be there on the default branch (<a href="https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_dispatch">GitHub Docs</a>), and on the branch or tag in <code>ref</code>. See what GitHub has for each:</p>
+<p><b>Cause:</b> GitHub can’t find <code>workflow_dispatch</code> in the file (<a href="https://github.com/s-a-c/dotfiles-20260513/issues/14">example</a>). It has to be there <a href="https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#workflow_dispatch">on the default branch</a>, and on the branch or tag in <code>ref</code>. See what GitHub has for each:</p>
 <pre tabindex="0"><code>gh workflow view nightly.yml -R OWNER/REPO --ref main --yaml</code></pre>
 <p><b>Fix:</b> add the trigger under <code>on</code>, and merge it:</p>
 <pre tabindex="0"><code>on:
@@ -80,7 +80,7 @@
 <pre tabindex="0"><code>gh workflow enable nightly.yml -R OWNER/REPO</code></pre>
 
 <h2 id="actions-off">Actions has been disabled for this repository</h2>
-<p><b>Cause:</b> all of Actions is off, not only this workflow. People <a href="https://github.com/HumanAndMachines/Lazurio/issues/666">report this on forks</a>, where GitHub turns workflows off. They also say that the API still shows Actions as enabled, so don’t rely on that.</p>
+<p><b>Cause:</b> Actions is off for the whole repository. People <a href="https://github.com/HumanAndMachines/Lazurio/issues/666">report this on forks</a>, where GitHub turns workflows off. They also say that the API still shows Actions as enabled, so don’t rely on that.</p>
 <p><b>Fix:</b> open the repository’s <b>Actions</b> tab, and turn workflows on there. If there’s nothing to turn on, look in <b>Settings</b>, then <b>Actions</b>. An organisation can also restrict it.</p>
 
 <h2 id="required">Required input '…' not provided</h2>
@@ -112,7 +112,7 @@
 <pre tabindex="0"><code>gh api repos/OWNER/REPO/actions/workflows --jq '.workflows[] | [.path, .state] | @tsv'</code></pre>
 
 <h2 id="forbidden">403: Resource not accessible</h2>
-<p><b>Cause:</b> the token doesn’t have the permission this needs, which is <b>Actions</b>, read and write (<a href="https://docs.github.com/en/rest/using-the-rest-api/troubleshooting-the-rest-api#resource-not-accessible">GitHub Docs</a>). The end of the message says which kind of token GitHub saw.</p>
+<p><b>Cause:</b> <a href="https://docs.github.com/en/rest/using-the-rest-api/troubleshooting-the-rest-api#resource-not-accessible">the token doesn’t have the permission this needs</a>, which is <b>Actions</b>, read and write. The end of the message says which kind of token GitHub saw.</p>
 <ul>
 <li><b>“…by personal access token”</b> is a fine-grained token (<a href="https://github.com/posit-dev/team-operator/issues/197">example</a>). Edit it, and set the repository permission <b>Actions</b> to <b>Read and write</b>. Check that the repository is on its list.</li>
 <li><b>“…by integration”</b> is a GitHub App (<a href="https://github.com/nextoo-io/nextoomio/issues/204">example</a>) or the <code>GITHUB_TOKEN</code> in a workflow. For an App, change its permission, then have the new permission approved where it’s installed. For <code>GITHUB_TOKEN</code>, add this to the job:
@@ -132,9 +132,9 @@
 
 <h2>Which errors are worth retrying?</h2>
 <ul>
-<li><b>Don’t retry</b> a 401, 404 or 422, or a 403 about permissions. The answer won’t change until you change something.</li>
-<li><b>Wait, then retry</b> a rate limit, or any status of 500 or above.</li>
-<li><b>Look first</b> if the request timed out. GitHub may have started the run and the reply got lost, so a retry could start a second one:</li>
+<li>Don’t retry a 401, 404 or 422, or a 403 about permissions. The answer won’t change until you change something.</li>
+<li>Wait, then retry, after a rate limit or any status of 500 or above.</li>
+<li>Look for the run first if the request timed out. GitHub may have started it and the reply got lost, so a retry could start a second one:</li>
 </ul>
 <pre tabindex="0"><code>gh run list -R OWNER/REPO --workflow nightly.yml --event workflow_dispatch --limit 5</code></pre>
 

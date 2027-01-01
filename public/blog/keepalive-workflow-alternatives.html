@@ -23,7 +23,7 @@
 <link rel="preload" href="/fonts/figtree-latin-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
 <link rel="stylesheet" href="/article.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Replace a keepalive action in GitHub Actions","description":"GitHub has blocked the Keepalive Workflow action’s repository. How to find it in your workflows, and five other ways to keep a schedule on past 60 days.","url":"https://tockodile.com/blog/keepalive-workflow-alternatives","mainEntityOfPage":"https://tockodile.com/blog/keepalive-workflow-alternatives","image":"https://tockodile.com/share.png","datePublished":"2026-12-31","dateModified":"2026-12-31","inLanguage":"en-GB","author":{"@id":"https://tockodile.com/#org"},"publisher":{"@id":"https://tockodile.com/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tockodile.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://tockodile.com/blog"},{"@type":"ListItem","position":3,"name":"Keepalive Workflow alternatives","item":"https://tockodile.com/blog/keepalive-workflow-alternatives"}]},{"@type":"Organization","@id":"https://tockodile.com/#org","name":"Tockodile","url":"https://tockodile.com/","logo":"https://tockodile.com/favicon.svg","parentOrganization":{"@type":"Organization","name":"Turtledove Cyber","url":"https://turtledovecyber.com"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BlogPosting","headline":"Replace a keepalive action in GitHub Actions","description":"GitHub has blocked the Keepalive Workflow action’s repository. How to find it in your workflows, and five other ways to keep a schedule on past 60 days.","url":"https://tockodile.com/blog/keepalive-workflow-alternatives","mainEntityOfPage":"https://tockodile.com/blog/keepalive-workflow-alternatives","image":"https://tockodile.com/share.png","datePublished":"2026-12-31","dateModified":"2027-01-01","inLanguage":"en-GB","author":{"@id":"https://tockodile.com/#org"},"publisher":{"@id":"https://tockodile.com/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tockodile.com/"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://tockodile.com/blog"},{"@type":"ListItem","position":3,"name":"Keepalive Workflow alternatives","item":"https://tockodile.com/blog/keepalive-workflow-alternatives"}]},{"@type":"Organization","@id":"https://tockodile.com/#org","name":"Tockodile","url":"https://tockodile.com/","logo":"https://tockodile.com/favicon.svg","parentOrganization":{"@type":"Organization","name":"Turtledove Cyber","url":"https://turtledovecyber.com"}}]}</script>
 </head>
 <body>
 <!-- site-header -->
@@ -43,20 +43,20 @@
 <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/blog">Blog</a></nav>
 <article>
 <h1>Replace a keepalive action in GitHub Actions</h1>
-<p class="by">Published by Tockodile. Facts and links checked on <time datetime="2026-12-31">31 December 2026</time>. We make Tockodile, one of the options here.</p>
-<p class="lead">Keepalive actions stop GitHub turning off schedules in quiet public repositories. GitHub has blocked access to a well-known one, Keepalive Workflow, so steps that use it can fail. You can replace it with one line of your own, or remove the need for it.</p>
+<p class="by">Published by Tockodile on 31 December 2026 and updated on <time datetime="2027-01-01">1 January 2027</time>. We make Tockodile, one of the options here.</p>
+<p class="lead">GitHub has blocked access to Keepalive Workflow, a well-known action that stops schedules being turned off in quiet public repositories. If your workflow still uses it, that step can fail. You can replace it with one line of your own, or remove the need for it.</p>
 <p>If GitHub has already turned your schedule off, <a href="/blog/scheduled-workflow-disabled-60-days">turn it back on first</a>. That guide also covers what the 60-day rule says.</p>
 
 <h2>What happened to Keepalive Workflow</h2>
 <p>On 31 December 2026, <a href="https://github.com/gautamkrishnar/keepalive-workflow">the page for gautamkrishnar/keepalive-workflow</a> said: “Access to this repository has been disabled by GitHub Staff due to a violation of GitHub’s terms of service.” GitHub’s API gives the reason as <code>tos</code>, dated 21 April 2025. You can check whether that’s changed:</p>
 <pre tabindex="0"><code>gh api repos/gautamkrishnar/keepalive-workflow</code></pre>
-<p>Neither says which term, and we don’t know. It’s not evidence that other keepalive actions, or people who used this one, have broken a rule.</p>
+<p>Neither says which term it broke, and we don’t know. That doesn’t mean other keepalive actions, or people who used this one, have broken a rule.</p>
 <p>GitHub Actions downloads an action from its repository, so a job that uses this one can stop with <a href="https://github.com/creativecommons/ccos-scripts/issues/229">“Repository access blocked”</a> or <a href="https://github.com/ddev/github-action-add-on-test/issues/41">“Missing download info”</a>.</p>
 
 <h2>Find where you use it</h2>
 <p>In a copy of the repository:</p>
 <pre tabindex="0"><code>grep -rni keepalive .github/workflows</code></pre>
-<p>Take out the step or job that uses it. Don’t swap in a copy of the action from an account you don’t know: it would run with whatever permissions the job has.</p>
+<p>Take out the step or job that uses it. Don’t swap in a copy of the action from an account you don’t know, because it would run with whatever permissions the job has.</p>
 
 <h2>Check that you need a replacement</h2>
 <p>GitHub’s rule covers <a href="https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows">scheduled workflows in public repositories</a>. You don’t need a keepalive if:</p>
@@ -102,7 +102,8 @@
 <p>Remove <code>schedule</code>, keep <code>workflow_dispatch</code>, and have something else start the workflow:</p>
 <pre tabindex="0"><code>on:
   workflow_dispatch:</code></pre>
-<p>You can use cron on a server you already run, <a href="/vs/cron-job-org">cron-job.org</a>, <a href="/vs/cloudflare-worker">a Cloudflare Worker</a> or <a href="/">Tockodile</a>. <a href="/blog/trigger-github-actions-workflow-api">How to call the API</a>. This also avoids <a href="/blog/github-actions-cron-delayed">late scheduled runs</a>. But it’s one more thing to look after, so if a late run does no harm, the job above is simpler.</p>
+<p>You can use cron on a server you already run, <a href="/vs/cron-job-org">cron-job.org</a>, <a href="/vs/cloudflare-worker">a Cloudflare Worker</a> or <a href="/">Tockodile</a>. Here’s <a href="/blog/trigger-github-actions-workflow-api">how to call the API</a>.</p>
+<p>This also avoids <a href="/blog/github-actions-cron-delayed">late scheduled runs</a>, which are common. Daily jobs in most smaller public projects typically start <a href="/blog/github-actions-scheduler-study">about 7 hours late</a>. But it’s one more thing to look after, so if a late run does no harm, the job above is simpler.</p>
 
 <h3 id="commit">Commit the job’s results</h3>
 <p>If the job makes something worth keeping, such as a daily data file, commit it. <a href="https://stackoverflow.com/questions/67184368/prevent-scheduled-github-actions-from-becoming-disabled">People report</a> that commits count as activity, though GitHub doesn’t define the word. We’d avoid empty commits made only to reset the count.</p>
@@ -112,8 +113,8 @@
 
 <h2>Does the 60-day rule affect workflow_dispatch?</h2>
 <ul>
-<li><b>If it’s the only trigger:</b> GitHub’s docs say that <a href="https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows">“scheduled workflows”</a> are turned off, and don’t mention any others. So the rule as written doesn’t cover it. The docs don’t promise that in so many words.</li>
-<li><b>If the file has <code>schedule</code> as well:</b> it’s a scheduled workflow, so the rule applies. GitHub turns off the whole workflow, not one trigger, and then <a href="/blog/workflow-dispatch-api-errors#disabled">refuses to start it</a> through the API too. That’s why the outside option removes <code>schedule</code>.</li>
+<li>If it’s the only trigger, the rule as written doesn’t cover it. GitHub’s docs say that <a href="https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows">“scheduled workflows”</a> are turned off, and don’t mention any others. They don’t promise it in so many words, though.</li>
+<li>If the file has <code>schedule</code> as well, it’s a scheduled workflow, so the rule applies. GitHub turns off the whole workflow, including the other trigger, and then <a href="/blog/workflow-dispatch-api-errors#disabled">refuses to start it</a> through the API too. That’s why the outside option removes <code>schedule</code>.</li>
 </ul>
 </article>
 <div class="side">
